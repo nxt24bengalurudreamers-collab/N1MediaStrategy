@@ -1,0 +1,5 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-04 00:05:00 UTC,Insertion Order,29727528,GGF_IN_UF_UpperFunnelReach_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-04 00:05:00 UTC,Insertion Order,83652777,GGF_IN_RX_ReachExtension_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-25 09:12:00 UTC,Insertion Order,29727528,GGF_IN_UF_UpperFunnelReach_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-26 14:40:00 UTC,Creative,810129094,GGF_CTV_30sTV_1920x1080_v1,Click-through URL,...?utm_campaign=ggf,...?utm_campaign=ggf&utm_content=v1,adops.r@agency.example

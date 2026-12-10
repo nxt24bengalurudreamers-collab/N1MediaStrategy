@@ -1,0 +1,45 @@
+id,priority,area,question,why_it_matters,ask_whom,needed_for,answer,status
+Q-001,P0,Business,Who are the primary end users for V1 (media planners, campaign managers, account leads, client-side marketers)?,Defines screens and roles in platform_svc,Product owner and media director,Gate A,,open
+Q-002,P0,Business,Which markets are in scope for the demo (IN only, or also US and UK)?,Drives market rules and channel availability,Product owner and media director,Gate A,,open
+Q-003,P0,Business,Which decisions must the Strategy use case output for a planner to act on (channel mix, budget split, flighting, KPI targets)?,Fixes the UC-1 output contract,Media director,Gate A,,open
+Q-004,P0,Business,Confirm the success KPI per objective (awareness: vCPM or reach; consideration: CPCV or CTR; conversion: CPA or ROAS).,Primary KPI logic in the engine,Media director,Gate A,,open
+Q-005,P0,Legal,Which privacy regimes apply to the pack and to real client data (GDPR, UK GDPR, India DPDP, US state laws, client contract terms)?,Sets consent and retention rules,Legal and privacy,Gate A,,open
+Q-006,P0,Legal,Do we have data-processing terms that allow sending campaign data (aggregated) to the chosen LLM provider?,Gate G-B; blocks real-data use,Legal and procurement,Gate A,,open
+Q-007,P0,Security,Which LLM providers are approved for client data (Dentsu GPT-compatible API, AWS Bedrock, Azure OpenAI, other)? Which region?,Selects LLM_PROVIDER and endpoint,Security and AI governance,Gate A,,open
+Q-008,P0,Security,Which identity provider should SSO use (Okta, Azure AD, other)? Can we get a dev client registration and redirect URLs?,Enables AUTH_MODE=oidc,IT security,Phase 2 cloud,,open
+Q-009,P0,Cloud,Which cloud account, region and owner should dev and demo use? Is AWS the approved cloud?,Deployment target and cost ownership,IT or cloud platform team,Gate A,,open
+Q-010,P0,Cloud,Are ECS Fargate, RDS PostgreSQL, ALB, S3, Secrets Manager and CloudWatch allowed? Any mandatory base images or VPC rules?,Confirms deployment plan doc 10,IT or cloud platform team,Gate A,,open
+Q-011,P1,Cloud,Which CI/CD tool is standard (GitHub Actions, another)? Is the repository on GitHub or another host?,Pipeline definitions in deployement/pipelines,IT or engineering lead,Phase 2,,open
+Q-012,P1,Security,Is a security review needed before a demo on a cloud URL? Who signs it off and how long does it take?,Plans gate G-D,Security,Phase 2 cloud,,open
+Q-013,P0,Rules,Confirm pacing band (90 to 110 percent) and KPI index good threshold (0.95) for V1.,Quadrant classification,Media director,Phase 2,,open
+Q-014,P0,Rules,Confirm the approval matrix thresholds (25k, 100k, 20 percent bid change) and approver roles for this client.,Approvals and separation of duties,Media director and client lead,Gate A,,open
+Q-015,P1,Rules,Confirm the step size limit of 20 percent per budget or bid change and the learning-phase rule (about 50 events a week).,Guardrails G-10 and G-12,Media director,Phase 2,,open
+Q-016,P1,Rules,Confirm the minimum viable spend per channel and the volume floor (30 conversions or about 1,000 in account currency).,Guardrails G-03 and G-09,Media director,Phase 2,,open
+Q-017,P0,Governance,List restricted categories and client exclusions (for example alcohol, pharma, gambling, political, financial products) for the markets in scope.,Guardrail G-14; the domain guardrail list on the whiteboard,Governance officer and legal,Gate A,,open
+Q-018,P1,Governance,What frequency caps apply when the IO has none? Is there a default weekly cap by channel?,Guardrail G-07,Media director,Phase 2,,open
+Q-019,P1,Governance,Beyond the IO workbook, what brand-safety and viewability rules must apply for each channel?,Guardrails G-04 to G-06,Media director and ad ops,Phase 2,,open
+Q-020,P1,AI quality,Is rounded-to-displayed precision acceptable for the grounding check, or must numbers match exactly?,Grounding rule G-15,Product owner and SME,Phase 2,,open
+Q-021,P1,AI quality,Confirm the currency basis of the spend floor and whether conversions or spend is the primary volume floor.,Guardrail G-09,Media director,Phase 2,,open
+Q-022,P1,Governance,How long must we keep uploaded files, traces, LLM logs and audit events? Any company retention policy?,Retention rules in 12 and 14,Governance officer and legal,Gate A,,open
+Q-023,P1,Governance,Should audit events go to a central SIEM or log store? Is there a required retention period?,Audit design,IT security,Phase 2 cloud,,open
+Q-024,P2,Security,Is an antivirus or malware scan required for uploaded files? Which tool is approved?,Upload security,IT security,Phase 2 cloud,,open
+Q-025,P0,Governance,Does the company require an AI impact assessment or governance board sign-off before a pilot? Who approves?,Gate G-C,AI governance lead,Gate A,,open
+Q-026,P1,Deliverables,Confirm the one-page recommendation format and whether the pitch deck must use the Dentsu PowerPoint template (V4 Aptos).,Challenge deliverables D-B and D-F,Product owner and marketing,Phase 3,,open
+Q-027,P1,Data,Which dataset will be the first real or pilot dataset after the pack? Who owns it and can we use it?,Choice of real data source,Client account lead,Phase 3,,open
+Q-028,P1,Data,Which ad platforms and reports will be used in real life (DV360, Meta, Google Ads, CM360, verification, GA4)? Which report exports exist today?,Connector priority in V2,Ad ops lead,Phase 3,,open
+Q-029,P1,Cost,What is the monthly budget for cloud and LLM use during the hackathon and demo? Who approves over-spend?,Cost caps and alerts,Product owner and finance,Phase 2,,open
+Q-030,P2,Data,Is there a time zone and fiscal calendar standard for reporting (IST, UTC, client local)?,Date handling in all tables,Media director,Phase 2,,open
+Q-031,P1,Business,Are there rate cards or CPM and CPC benchmarks by channel and market we can use as planning references?,Costing engine inputs and the planning reference dataset,Media planning lead,Phase 2,,open
+Q-032,P1,SME,Name at least three SMEs (planners or account leads) for rating sessions S1 and S2, with their availability in the next two weeks.,Validation plan in doc 15,Product owner,Phase 3,,open
+Q-033,P1,SME,Do we have past media plans with known outcomes that can be used as gold references for back-testing?,Validation of UC-1 and UC-2,Media director,Phase 3,,open
+Q-034,P0,Scope,Confirm the third use case behind the whiteboard line "3 cases x 5 feedback = 15 scenarios" (open item C-02).,Scenario set and test IDs UC3-R1..R5,Product owner,Phase 1 close,,open
+Q-035,P1,Scope,Confirm the V1 demo date and audience, and whether the 24-hour challenge prototype is a separate milestone (open item C-01).,Plan of Phase 2 and Gate B,Product owner,Phase 1 close,,open
+Q-036,P1,Scope,Confirm the folder name deployement (typo of deployment) and whether the svc names are final (open item C-03).,Repository structure,Product owner,Phase 1 close,,open
+Q-037,P2,Business,Which client-facing outputs are needed in V2 (client summary view, exports, dashboards)?,V2 PRD inputs,Product owner and account lead,Phase 4,,open
+Q-038,P2,Business,Should the engine ever write back to ad platforms (automatic execution), and under what approval rule?,Feature switch FEATURE_WRITEBACK; currently blocked,Media director and governance officer,Phase 4,,open
+Q-039,P2,AI,Which languages must the explanations support in V1 and V2 (English only, or local languages)?,Prompt and UI scope,Product owner,Phase 4,,open
+Q-040,P2,Governance,Who is the data steward for the client's campaign data, and who signs data-use decisions?,Data governance ownership in project record,Governance officer,Gate A,,open
+Q-041,P1,Design,"Flow 1 whiteboard shows a loop from the extracted info back into the LLM (handwriting reads Value or Valum). Does it mean re-running with refined inputs in V1, or learning from past runs (V2 memory)?",Decides whether the loop is V1 or V2 (D-022),Product owner,Phase 1 close,,open
+Q-042,P1,Design,"Flow 2 ends in an optimization plan sent to ad platforms (handwriting unclear: possibly IO and line items). Is V1 manual apply with an Excel plan, or does the client need a direct push to DV360 or Google Ads?",Determines write-back scope (FEATURE_WRITEBACK stays false in V1),Media director and product owner,Phase 1 close,,open
+Q-043,P1,Data,"Which brief formats must be accepted in V1: IO workbook only, or also client brief in Word (docx) and PDF? Are brief texts shared with the LLM?",Upload types and privacy review (D-023),Client account lead and governance officer,Phase 2,,open
+Q-044,P1,Deliverables,"Which Excel layouts are needed for the final strategy plan and the optimization plan (sheet names and columns)? Is there an existing template the planners use today?",Export contract for FEATURE_EXPORT_XLSX (D-020),Media planning lead,Phase 2,,open

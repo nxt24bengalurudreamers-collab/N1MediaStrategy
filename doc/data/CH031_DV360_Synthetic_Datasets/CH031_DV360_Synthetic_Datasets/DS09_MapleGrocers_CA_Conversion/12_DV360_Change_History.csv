@@ -1,0 +1,6 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-05 00:05:00 UTC,Insertion Order,37248241,MPG_CA_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-05 00:05:00 UTC,Insertion Order,33502886,MPG_CA_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-26 08:30:00 UTC,Line Item,531474097,MPG_CA_PR_PMP_PremiumPublishers_Display,Inventory Source Targeting - Include,Open auction + deals,Deals only,trader.m@agency.example
+2026-11-27 09:12:00 UTC,Insertion Order,37248241,MPG_CA_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-28 14:40:00 UTC,Creative,909315066,MPG_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=mpg,...?utm_campaign=mpg&utm_content=v1,adops.r@agency.example
