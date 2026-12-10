@@ -212,26 +212,20 @@ def test_optimization_flow_ds01(client, planner):
     final = _poll(client, planner, "optimization", run_id)
     assert final["status"] == "succeeded", final
     names = [s["name"] for s in final["stages"]]
-    assert names == ["uploading", "extracting_data", "building_pivots", "analysing", "building_kpis", "calling_llm",
-                     "parsing_llm_output", "validating", "saved"]
+    assert names == ["uploading", "extracting_data", "building_pivots", "analysing", "loading_context",
+                     "calling_llm", "parsing_llm_output", "validating", "saved"]
 
     pivots = client.get(f"/api/optimization/v1/runs/{run_id}/pivots", headers=planner).json()["items"]
-    assert {p["name"] for p in pivots} == {"pivot_line_item", "pivot_day", "pivot_channel"}
+    assert {"pivot_creative", "pivot_device", "pivot_geography", "pivot_line_item"} <= {p["name"] for p in pivots}
 
     plan = client.get(f"/api/optimization/v1/runs/{run_id}/plan", headers=planner).json()
-    assert plan["use_case"] == "optimization" and plan["channel_split"] is None
-    assert len(plan["diagnosis"]) == 4
-    for action in plan["actions"]:
-        assert abs(action["change_pct"]) <= 20.0 + 0.01
-        if any(d["tracking_break"] for d in plan["diagnosis"] if d["line_item_id"] == action["line_item_id"]):
-            assert action["action_type"] != "shift_budget"
-    assert plan["budget"]["allocated"] <= plan["budget"]["total"]
-    assert plan["optimization_window"]["analysis_days"] == 10  # DS01 file holds 10 days
-    for d in plan["diagnosis"]:
-        assert d["quadrant"] in ("Q1", "Q2", "Q3", "Q4", "not_classified")
+    assert plan["use_case"] == "optimization" and plan["schema_version"] == "optimization.v1"
+    assert plan["verdict"]["level"] in ("very_necessary", "can_optimize", "no_need")
+    assert plan["analysis_to_date"]["as_of"]["days_elapsed"] == 10  # DS01 files hold 10 days
+    assert abs(plan["budget"]["allocated"] - plan["budget"]["total"]) <= 0.5
 
     chat = client.post(f"/api/optimization/v1/runs/{run_id}/chat", headers=planner,
-                       json={"message": "Reduce the shift by 5%"}).json()
+                       json={"message": "Decrease YouTube InStream by 5%"}).json()
     assert chat["regenerated"] is True and chat["plan_version"] == 2
 
     preview = client.post(f"/api/optimization/v1/runs/{run_id}/approval/preview", headers=planner).json()
@@ -241,6 +235,7 @@ def test_optimization_flow_ds01(client, planner):
     assert approved.status_code == 201, approved.text
     export = client.get(f"/api/optimization/v1/runs/{run_id}/export", headers=planner)
     assert export.status_code == 200 and export.content[:2] == b"PK"
+    assert approved.json()["memory_id"]
 
 
 def test_cross_environment_runs_are_hidden(client, planner, target_planner):

@@ -294,7 +294,11 @@ def _highlights(plan: dict) -> list[str]:
 def build_router(service: str, stage_names: list[tuple[str, str]], pipeline: PipelineFn,
                  chat_handler: Callable[[RunContext, dict, str, list[dict], dict], dict],
                  excel_writer: Callable[[dict, dict], bytes],
-                 prepare_params: Callable[[Settings, RunCreate], dict]) -> APIRouter:
+                 prepare_params: Callable[[Settings, RunCreate], dict],
+                 on_approved: Callable[[RunContext, dict, dict], dict] | None = None) -> APIRouter:
+    """on_approved(ctx, plan, approval) runs after the approval row and the export are stored. It returns extra
+    fields for the approval response (optimization: the memory row it added). A failure there is logged and audited,
+    and never undoes the approval."""
     router = APIRouter(prefix=f"/api/{service}/v1", tags=[service])
 
     def ctx_for(run: dict, principal: Principal, request: Request) -> RunContext:
@@ -484,8 +488,19 @@ def build_router(service: str, stage_names: list[tuple[str, str]], pipeline: Pip
         add_link(engine, run_id, run["environment_id"], "plan_version", version_row["plan_version_id"], "approved_as", "approval", approval_id, principal.user_id)
         add_link(engine, run_id, run["environment_id"], "approval", approval_id, "exported_as", "export", f"final_plan_{run_id}.xlsx", principal.user_id)
         file_name = f"{service}_final_plan_{run_id}.xlsx"
+        extra = {}
+        if on_approved is not None:
+            try:
+                extra = on_approved(ctx, plan, {"approval_id": approval_id, "environment_id": run["environment_id"],
+                                                "approved_by": principal.username, "comment": body.comment,
+                                                "plan_version": body.plan_version}) or {}
+            except Exception as exc:  # the approval stands; the follow-up failure is visible in log and audit
+                log_event("on_approved_failed", run_id=run_id, error_type=type(exc).__name__)
+                ctx.audit("post_approval_failed", "run", run_id, {"error_type": type(exc).__name__})
+                extra = {"post_approval_error": "the follow-up step after approval failed; see the audit log"}
         return {"approval_id": approval_id, "plan_version": body.plan_version,
-                "export": {"file_name": file_name, "download_url": f"/api/{service}/v1/runs/{run_id}/export"}}
+                "export": {"file_name": file_name, "download_url": f"/api/{service}/v1/runs/{run_id}/export"},
+                **extra}
 
     @router.get("/runs/{run_id}/export")
     def export(run_id: str, request: Request, principal: Principal = Depends(current_principal)):

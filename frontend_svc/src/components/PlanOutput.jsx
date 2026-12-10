@@ -3,12 +3,8 @@ import { isTerminal } from '../state/useRunState.js';
 import { ErrorAlert } from './Alert.jsx';
 import FourLayers from './FourLayers.jsx';
 import StrategyPlan from './StrategyPlan.jsx';
-import {
-  BudgetSection,
-  GuardrailsSection,
-  OptimizationSections,
-  ProjectionsBox,
-} from './PlanSections.jsx';
+import OptimizationOutput from './OptimizationOutput.jsx';
+import { BudgetSection, GuardrailsSection, ProjectionsBox } from './PlanSections.jsx';
 
 function ValidationWarnings({ run, plan }) {
   const warnings = plan?.warnings ?? run.warnings ?? [];
@@ -39,7 +35,7 @@ function PlanBody({ service, plan }) {
   return (
     <div className="plan-body">
       <BudgetSection budget={plan.budget} />
-      {service === 'strategy' ? <StrategyPlan plan={plan} /> : <OptimizationSections plan={plan} />}
+      {service === 'strategy' ? <StrategyPlan plan={plan} /> : <OptimizationOutput plan={plan} />}
       {service !== 'strategy' && <GuardrailsSection guardrails={plan.guardrails} />}
       <ProjectionsBox projections={plan.projections} />
       <section className="plan-section">

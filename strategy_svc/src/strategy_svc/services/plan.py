@@ -36,12 +36,30 @@ def _lower_keys(value):
     return {str(k).strip().lower(): v for k, v in value.items()} if isinstance(value, dict) else value
 
 
+def as_text(value) -> str:
+    """A justification may come as text, or as named one-sentence slots that code joins into one paragraph.
+
+    Slots make smaller models write every part of the reasoning (decision D-067).
+    """
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        parts = []
+        for item in value:
+            s = as_text(item).strip()
+            if s:
+                parts.append(s if s[-1] in ".!?" else s + ".")
+        return " ".join(parts)
+    return "" if value is None else str(value).strip()
+
+
 def sentences(text: str) -> int:
     return len([s for s in re.split(r"(?<=[.!?])\s+", str(text or "").strip()) if len(s.strip()) > 3])
 
 
 # ---- body checks (before any money is set) -------------------------------------------------------------
-def body_errors(body: dict, cfg: StrategyConfig) -> list[str]:
+def strategy_errors(body: dict, cfg: StrategyConfig) -> list[str]:
+    """Checks the plan part of the body: matrix, 15 justifications, cell changes, layers (not the line items)."""
     errors: list[str] = []
     matrix = _lower_keys(body.get("matrix_pct"))
     if not isinstance(matrix, dict):
@@ -61,21 +79,9 @@ def body_errors(body: dict, cfg: StrategyConfig) -> list[str]:
     if not isinstance(just, dict):
         errors.append("matrix_justification must be an object with one text per cell and per total")
     else:
-        missing = [k for k in cfg.io_keys + cfg.total_keys if not str(just.get(k) or "").strip()]
+        missing = [k for k in cfg.io_keys + cfg.total_keys if not as_text(just.get(k))]
         if missing:
             errors.append(f"matrix_justification is missing: {', '.join(missing)}")
-    lines = body.get("line_items")
-    if not isinstance(lines, list):
-        errors.append("line_items must be a list")
-    else:
-        for key in cfg.io_keys:
-            mine = [li for li in lines if isinstance(li, dict) and str(li.get("io_key", "")).lower() == key]
-            if len(mine) < cfg.lines_per_io:
-                errors.append(f"insertion order {key} needs {cfg.lines_per_io} line items, got {len(mine)}")
-            for li in mine[:cfg.lines_per_io]:
-                empty = [f for f in TEXT_FIELDS if not str(li.get(f) or "").strip()]
-                if empty:
-                    errors.append(f"line item of {key} is missing: {', '.join(empty)}")
     if not isinstance(body.get("cell_changes", []), list):
         errors.append("cell_changes must be a list")
     layers = body.get("layers") or {}
@@ -87,13 +93,64 @@ def body_errors(body: dict, cfg: StrategyConfig) -> list[str]:
     return errors[:12]
 
 
-def parse_body(text: str, cfg: StrategyConfig) -> tuple[dict | None, list[str]]:
+def line_item_errors(lines, cfg: StrategyConfig) -> list[str]:
+    if not isinstance(lines, list):
+        return ["line_items must be a list"]
+    errors = []
+    for key in cfg.io_keys:
+        mine = [li for li in lines if isinstance(li, dict) and str(li.get("io_key", "")).lower() == key]
+        if len(mine) < cfg.lines_per_io:
+            errors.append(f"insertion order {key} needs {cfg.lines_per_io} line items, got {len(mine)}")
+        for li in mine[:cfg.lines_per_io]:
+            empty = [f for f in TEXT_FIELDS if not as_text(li.get(f))]
+            if empty:
+                errors.append(f"line item of {key} is missing: {', '.join(empty)}")
+    return errors[:12]
+
+
+def body_errors(body: dict, cfg: StrategyConfig) -> list[str]:
+    """The whole body: plan part and line items."""
+    return (strategy_errors(body, cfg) + line_item_errors(body.get("line_items"), cfg))[:12]
+
+
+def parse_json(text: str, check) -> tuple[dict | None, list[str]]:
+    """Parse a model answer and run `check(body) -> errors` on it."""
     try:
         body = extract_json(text)
     except (ValueError, json.JSONDecodeError) as exc:
         return None, [f"output is not a JSON object: {exc}"]
-    errors = body_errors(body, cfg)
+    errors = check(body)
     return (body, []) if not errors else (None, errors)
+
+
+def parse_body(text: str, cfg: StrategyConfig) -> tuple[dict | None, list[str]]:
+    return parse_json(text, lambda b: body_errors(b, cfg))
+
+
+def apply_requested_totals(body: dict, cfg: StrategyConfig) -> str | None:
+    """When the planner stated exact channel totals, code rescales each channel row to them (the model's stage mix
+    inside the row is kept; an empty row is split evenly). Returns a note, or None when nothing was requested."""
+    requested = _lower_keys(body.get("requested_channel_totals"))
+    if not isinstance(requested, dict):
+        return None
+    wanted = {c: _num(requested.get(c)) for c in cfg.channels}
+    if any(v is None or v < 0 for v in wanted.values()) or abs(sum(wanted.values()) - 100) > 0.5:
+        return None
+    matrix = _lower_keys(body["matrix_pct"])
+    for c in cfg.channels:
+        row = {s: _num(_lower_keys(matrix[c]).get(s)) or 0.0 for s in cfg.stages}
+        row_sum = sum(row.values())
+        matrix[c] = {s: (row[s] * wanted[c] / row_sum if row_sum > 0 else wanted[c] / len(cfg.stages))
+                     for s in cfg.stages}
+    body["matrix_pct"] = matrix
+    return "channel totals set to the planner's request: " + ", ".join(f"{c} {wanted[c]:g}%" for c in cfg.channels)
+
+
+def matrix_preview(body: dict, total: float, cfg: StrategyConfig) -> dict:
+    """Normalised percent and budget per insertion order key, for the line-item call."""
+    pct = matrix_pct(_lower_keys(body["matrix_pct"]), cfg)
+    budget = split_amount(total, pct)
+    return {k: {"pct": pct[k], "budget": budget[k]} for k in pct}
 
 
 # ---- money ------------------------------------------------------------------------------------------------
@@ -115,6 +172,25 @@ def split_amount(total: float, pct: dict[str, float]) -> dict[str, float]:
     out = {k: round(total * v / 100, 2) for k, v in pct.items()}
     largest = max(pct, key=pct.get)
     out[largest] = round(out[largest] + total - sum(out.values()), 2)
+    return out
+
+
+def matrix_pct(raw_matrix: dict, cfg: StrategyConfig) -> dict[str, float]:
+    """3x3 percentages with 2 decimals: row totals first (they add to 100), then the cells inside each row (they add
+    to their row total). A row total the planner stated (25, 40, 35) therefore comes out exactly."""
+    raw = {f"{c}_{s}": max(_num(_lower_keys(raw_matrix[c]).get(s)) or 0.0, 0.0) for c in cfg.channels for s in cfg.stages}
+    rows = normalise_pct({c: sum(raw[f"{c}_{s}"] for s in cfg.stages) for c in cfg.channels})
+    out: dict[str, float] = {}
+    for c in cfg.channels:
+        cells = {s: raw[f"{c}_{s}"] for s in cfg.stages}
+        if rows[c] == 0:
+            out.update({f"{c}_{s}": 0.0 for s in cfg.stages})
+            continue
+        shares = normalise_pct(cells)
+        part = {s: round(rows[c] * shares[s] / 100, 2) for s in cfg.stages}
+        largest = max(part, key=part.get)
+        part[largest] = round(part[largest] + rows[c] - sum(part.values()), 2)
+        out.update({f"{c}_{s}": part[s] for s in cfg.stages})
     return out
 
 
@@ -152,8 +228,10 @@ def check_cell_changes(changes: list, extract, budget_cell: str | None) -> tuple
         new = _value_like(old, change.get("new_value"))
         if new == old or new is None:
             continue
+        if isinstance(old, (int, float)) and old > 0 and new == 0:
+            warnings.append(f"{sheet}!{cell} is set to 0 (was {old}); check that the line is meant to stop")
         kept.append({"sheet": sheet, "cell": cell, "old_value": old, "new_value": new,
-                     "reasoning": str(change.get("reasoning") or "").strip(),
+                     "reasoning": as_text(change.get("reasoning")),
                      "touches_total_budget": budget_cell == f"{sheet}!{cell}"})
     return kept, warnings
 
@@ -163,9 +241,7 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
              ai_initial: dict | None = None, client: dict | None = None) -> tuple[dict, list[str]]:
     """Returns (plan document, warnings from assembly). `ref` is the code-made reference saved in run params."""
     total = float(ref["total_budget"])
-    matrix_raw = _lower_keys(body["matrix_pct"])
-    flat_raw = {f"{c}_{s}": _num(_lower_keys(matrix_raw[c])[s]) or 0.0 for c in cfg.channels for s in cfg.stages}
-    pct = normalise_pct(flat_raw)
+    pct = matrix_pct(_lower_keys(body["matrix_pct"]), cfg)
     budget = split_amount(total, pct)
     row_pct = {c: round(sum(pct[f"{c}_{s}"] for s in cfg.stages), 2) for c in cfg.channels}
     col_pct = {s: round(sum(pct[f"{c}_{s}"] for c in cfg.channels), 2) for s in cfg.stages}
@@ -178,15 +254,15 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
         for s in cfg.stages:
             key = f"{c}_{s}"
             explanations.append({"element": key, "label": f"{c.title()} x {s.title()}", "kind": "cell",
-                                 "pct": pct[key], "budget": budget[key], "justification": str(just[key]).strip()})
+                                 "pct": pct[key], "budget": budget[key], "justification": as_text(just[key])})
     for c in cfg.channels:
         explanations.append({"element": f"total_{c}", "label": f"Total {c.title()}", "kind": "channel_total",
                              "pct": row_pct[c], "budget": row_budget[c],
-                             "justification": str(just[f"total_{c}"]).strip()})
+                             "justification": as_text(just[f"total_{c}"])})
     for s in cfg.stages:
         explanations.append({"element": f"total_{s}", "label": f"Total {s.title()}", "kind": "stage_total",
                              "pct": col_pct[s], "budget": col_budget[s],
-                             "justification": str(just[f"total_{s}"]).strip()})
+                             "justification": as_text(just[f"total_{s}"])})
 
     ios = []
     for c in cfg.channels:
@@ -202,7 +278,7 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
                               "geography": str(li["geography"]).strip(), "device": str(li["device"]).strip(),
                               "creative": str(li["creative"]).strip(), "share_of_io_pct": shares[str(i)],
                               "budget": amounts[str(i)], "kpi": str(li.get("kpi") or "").strip(),
-                              "justification": str(li["justification"]).strip()})
+                              "justification": as_text(li["justification"])})
             ios.append({"io_id": f"IO-{c.upper()}-{s.upper()}", "io_key": key, "channel": c, "stage": s,
                         "name": f"{ref['profile'].get('brand') or 'Campaign'} | {c.title()} | {s.title()}",
                         "pct": pct[key], "budget": budget[key], "status": "funded" if budget[key] > 0 else "not funded",
@@ -260,13 +336,15 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
                          "memory": {"basis": ref["memory"]["basis"], "domains": ref["memory"]["domains"],
                                     "campaign_ids": [m["campaign_id"] for m in ref["memory"]["campaigns"]]},
                          "playbook": ref["playbook"]},
-            "analysed": {"client_split_pct": client, "ai_initial_split_pct": initial, "current_split_pct": current,
+            "analysed": {"memory_benchmark_pct": (ref["memory"].get("benchmark") or {}),
+                         "client_split_pct": client, "ai_initial_split_pct": initial, "current_split_pct": current,
                          "change_vs_client_points": {c: round(current[c] - client[c], 2) for c in cfg.channels},
                          "stage_totals_pct": col_pct,
                          "budget_check": f"9 cells add to {sum(pct.values()):.2f}% and {allocated:,.2f} of {total:,.2f}",
                          "cells_changed_in_brief": len(changes)},
             "proposed": proposed,
-            "justified": justified,
+            "justified": {**justified, "evidence_summary": body.get("evidence_summary")}
+            if body.get("evidence_summary") else justified,
         },
         "validation": {"schema_valid": True, "budget_check": False, "grounding_check": True, "warnings": [],
                        "checked_by": "code"},

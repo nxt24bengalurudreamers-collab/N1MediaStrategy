@@ -138,6 +138,9 @@ def parse_brief(data: bytes) -> dict:
     conv_pick = pick("Conversion counting", required=False)
     campaign_id_pick = pick("Campaign ID", required=False)
     adv_id_pick = pick("Advertiser ID", required=False)
+    vertical_pick = pick("Vertical", required=False) or pick("Domain", required=False)
+    subdomain_pick = pick("Subdomain", required=False) or pick("Sub-vertical", required=False)
+    brand_pick = pick("Brand", required=False)
 
     total_budget = _number(total_value, total_label)
     facts_rows = {
@@ -242,6 +245,9 @@ def parse_brief(data: bytes) -> dict:
         "dataset_id": _text(dataset_id) or None,
         "advertiser": _text(advertiser),
         "advertiser_id": _text(adv_id_pick[1]) if adv_id_pick else None,
+        "vertical": _text(vertical_pick[1]) if vertical_pick else None,
+        "subdomain": _text(subdomain_pick[1]) if subdomain_pick else None,
+        "brand": _text(brand_pick[1]) if brand_pick else None,
         "market": _text(market),
         "currency": currency,
         "objective": _text(objective).lower(),

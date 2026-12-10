@@ -73,6 +73,9 @@ class OptimizationConfig:
     memory_max_rows: int = field(default_factory=lambda: int(_env("OPTIMIZATION_MEMORY_MAX_ROWS", "8")))
     # Share of the remaining budget a model allocation may differ by before code rescales it with a warning.
     rescale_warn_pct: float = field(default_factory=lambda: float(_env("OPTIMIZATION_RESCALE_WARN_PCT", "1")))
+    # KPI index below this, or pacing this many points outside the band, makes the code signal 'very_necessary'.
+    severe_kpi_index: float = field(default_factory=lambda: float(_env("OPTIMIZATION_SEVERE_KPI_INDEX", "0.85")))
+    severe_pacing_points: float = field(default_factory=lambda: float(_env("OPTIMIZATION_SEVERE_PACING_POINTS", "15")))
     reasoning_min_lines: int = field(default_factory=lambda: int(_env("OPTIMIZATION_REASONING_MIN_LINES", "5")))
     reasoning_max_lines: int = field(default_factory=lambda: int(_env("OPTIMIZATION_REASONING_MAX_LINES", "10")))
 

@@ -1,12 +1,14 @@
 """Strategy pipeline: uploaded media brief to plan version 1 (doc/flowDetails/strategy_run_flow.md).
 
 Stages after 'uploading' (which the route marks done): extracting_text, loading_context, calling_llm,
-parsing_llm_output, validating, saved. One repair retry when the model output misses required parts. A plan that
-fails the code checks is saved as an invalid version and the run ends in needs_review.
+parsing_llm_output, validating, saved. Two model calls (decision D-066): the plan (matrix, justifications, brief cell
+changes, layers), then the line items for the decided matrix, one slot per line item. Each call has one repair retry.
+A plan that fails the code checks is saved as an invalid version and the run ends in needs_review.
 """
 from __future__ import annotations
 
 import json
+from typing import Callable
 
 from platform_svc.llm import LLMFailed, call_llm
 from platform_svc.services.plan_runs import NeedsReview, RunContext
@@ -14,15 +16,52 @@ from platform_svc.services.plan_runs import NeedsReview, RunContext
 from ..ingest.brief_reader import ingest_brief
 from ..models.constants import PROMPT_VERSION
 from . import mock_responder
-from .config import strategy_config
+from .config import StrategyConfig, strategy_config
 from .context import load_playbook
 from .memory import fetch, load_memory
-from .payload import plan_payload, prompt_text
-from .plan import _num, assemble, checks, parse_body
+from .payload import line_items_payload, plan_payload, prompt_text
+from .plan import _num, assemble, checks, line_item_errors, matrix_preview, parse_json, strategy_errors
+
+
+class ModelOutputInvalid(Exception):
+    def __init__(self, purpose: str, errors: list[str], call_ids: list[str]):
+        super().__init__("; ".join(errors[:3]))
+        self.purpose, self.errors, self.call_ids = purpose, errors, call_ids
 
 
 def provider_info(result) -> dict:
     return {"name": result.provider, "model": result.model, "fallback": bool(result.fallback)}
+
+
+def ask(ctx: RunContext, purpose: str, system: str, user_text: str, check: Callable[[dict], list[str]]):
+    """One model call plus one repair retry. Returns (body, result, llm_call_ids). LLMFailed propagates."""
+    calls: list[str] = []
+    try:
+        result = call_llm(ctx.settings, system, user_text, mock_responder.respond, purpose)
+    except LLMFailed as exc:
+        ctx.record_llm(purpose, PROMPT_VERSION, system, user_text, failure=exc)
+        raise
+    calls.append(ctx.record_llm(purpose, PROMPT_VERSION, system, user_text, result=result, output_text=result.text))
+    body, errors = parse_json(result.text, check)
+    if errors:
+        repair = user_text + ("\n\nYour previous answer was rejected: " + "; ".join(errors[:8])
+                              + ". Return the corrected answer as one JSON object with every required part.")
+        result = call_llm(ctx.settings, system, repair, mock_responder.respond, purpose)
+        calls.append(ctx.record_llm(purpose, PROMPT_VERSION, system, repair, result=result, output_text=result.text))
+        body, errors = parse_json(result.text, check)
+        if errors:
+            raise ModelOutputInvalid(purpose, errors, calls)
+    return body, result, calls
+
+
+def generate_line_items(ctx: RunContext, ref: dict, brief_text: str, playbook_text: str, cfg: StrategyConfig,
+                        body: dict, previous: list[dict] | None = None) -> tuple[list[dict], list[str]]:
+    preview = matrix_preview(body, float(ref["total_budget"]), cfg)
+    user_text = json.dumps(line_items_payload(ref, brief_text, playbook_text, cfg, body, preview, previous),
+                           default=str, ensure_ascii=False)
+    answer, _, calls = ask(ctx, "strategy_line_items", prompt_text("strategy_line_items.md"), user_text,
+                           lambda b: line_item_errors(b.get("line_items"), cfg))
+    return answer["line_items"], calls
 
 
 def resolve_total(ref: dict, body: dict, brief) -> None:
@@ -33,36 +72,13 @@ def resolve_total(ref: dict, body: dict, brief) -> None:
     total, cell = _num(profile.get("total_budget")), str(profile.get("total_budget_cell") or "")
     if total and "!" in cell:
         sheet, address = cell.rsplit("!", 1)
-        if _num(brief.cell(sheet.strip("'\""), address.replace("$", ""))) == total:
+        sheet = sheet.strip("'\"")
+        if _num(brief.cell(sheet, address.replace("$", ""))) == total:
             ref["total_budget"] = total
             ref["profile"]["total_budget"] = total
-            ref["profile"]["sources"]["total_budget"] = f"{sheet.strip(chr(39) + chr(34))}!{address.upper()}"
+            ref["profile"]["sources"]["total_budget"] = f"{sheet}!{address.upper()}"
             return
     raise NeedsReview("BUDGET_NOT_FOUND", "no total budget was found in the brief; add a 'Total budget' label and value")
-
-
-def call_and_parse(ctx: RunContext, system: str, user_text: str, purpose: str, cfg):
-    """One model call plus one repair retry. Returns (body, result) or raises NeedsReview."""
-    try:
-        result = call_llm(ctx.settings, system, user_text, mock_responder.respond, purpose)
-    except LLMFailed as exc:
-        ctx.record_llm(purpose, PROMPT_VERSION, system, user_text, failure=exc)
-        raise
-    ctx.record_llm(purpose, PROMPT_VERSION, system, user_text, result=result, output_text=result.text)
-    ctx.done("calling_llm", f"{result.provider}{' (fallback)' if result.fallback else ''}, {result.latency_ms} ms")
-    ctx.start("parsing_llm_output", "JSON, 3x3 matrix, 15 justifications, line items per order")
-    body, errors = parse_body(result.text, cfg)
-    if errors:
-        repair = user_text + ("\n\nYour previous answer was rejected: " + "; ".join(errors[:8])
-                              + ". Return the corrected answer as one JSON object with every required key.")
-        result = call_llm(ctx.settings, system, repair, mock_responder.respond, purpose)
-        ctx.record_llm(purpose, PROMPT_VERSION, system, repair, result=result, output_text=result.text)
-        body, errors = parse_body(result.text, cfg)
-        if errors:
-            ctx.failed("parsing_llm_output", "; ".join(errors[:3]))
-            raise NeedsReview("LLM_INVALID_OUTPUT", "the model output missed required parts after one repair: "
-                              + "; ".join(errors[:3]))
-    return body, result
 
 
 def run_pipeline(ctx: RunContext, case: dict) -> None:
@@ -85,15 +101,24 @@ def run_pipeline(ctx: RunContext, case: dict) -> None:
     ctx.done("loading_context", f"playbook {playbook['slides']} slides; memory {len(memory['campaigns'])} campaigns "
                                 f"({', '.join(memory['domains']) or 'no domain match'})")
 
-    system = prompt_text("strategy_plan.md")
+    ctx.start("calling_llm", f"provider {ctx.settings.llm_provider}: plan, then line items")
     user_text = json.dumps(plan_payload(ref, brief_text, playbook["text"], cfg), default=str, ensure_ascii=False)
-    ctx.start("calling_llm", f"provider {ctx.settings.llm_provider}")
-    body, result = call_and_parse(ctx, system, user_text, "strategy_plan", cfg)
     try:
-        resolve_total(ref, body, brief)
-    except NeedsReview:
-        ctx.failed("parsing_llm_output", "total budget not found")
-        raise
+        body, result, _ = ask(ctx, "strategy_plan", prompt_text("strategy_plan.md"), user_text,
+                              lambda b: strategy_errors(b, cfg))
+        try:
+            resolve_total(ref, body, brief)
+        except NeedsReview:
+            ctx.failed("calling_llm", "total budget not found")
+            raise
+        body["line_items"], _ = generate_line_items(ctx, ref, brief_text, playbook["text"], cfg, body)
+    except ModelOutputInvalid as exc:
+        ctx.failed("calling_llm", f"{exc.purpose}: {exc}")
+        raise NeedsReview("LLM_INVALID_OUTPUT", f"the {exc.purpose} answer missed required parts after one repair: "
+                          + "; ".join(exc.errors[:3]))
+    ctx.done("calling_llm", f"{result.provider}{' (fallback)' if result.fallback else ''}, model {result.model}")
+
+    ctx.start("parsing_llm_output", "matrix to 100%, budgets from the total, cell changes against the file")
     plan, warnings = assemble(body, ref, brief, provider_info(result), ctx.run_id, cfg)
     ctx.update_params({"reference": ref, "ai_initial_split": plan["split_journey"]["current"]})
     ctx.done("parsing_llm_output", f"{len(plan['insertion_orders'])} insertion orders, "

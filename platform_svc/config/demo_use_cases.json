@@ -1,453 +1,470 @@
 {
-    "_note":  "Use cases are configuration. Add a dataset by adding an entry. ${DEMO_DATA_ROOT} is expanded from the environment at load time.",
-    "use_cases":  [
-                      {
-                          "use_case_id":  "strategy_ds01_northwind_us_awareness",
-                          "service":  "strategy",
-                          "label":  "Strategy: Northwind Snacks, US, awareness (DS01)",
-                          "dataset_id":  "DS01",
-                          "accepts":  [
-                                          ".xlsx"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "strategy_ds02_lumora_uk_conversion",
-                          "service":  "strategy",
-                          "label":  "Strategy: Lumora Skincare, UK, conversion (DS02)",
-                          "dataset_id":  "DS02",
-                          "accepts":  [
-                                          ".xlsx"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds01_northwind_us_awareness",
-                          "service":  "optimization",
-                          "label":  "Optimization: Northwind Snacks, US, awareness (DS01)",
-                          "dataset_id":  "DS01",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  "${DEMO_DATA_ROOT}/DS01_NorthwindSnacks_US_Awareness/00_Media_Brief_IO.xlsx",
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds02_lumora_uk_conversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Lumora Skincare, UK, conversion (DS02)",
-                          "dataset_id":  "DS02",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  "${DEMO_DATA_ROOT}/DS02_LumoraSkincare_UK_Conversion/00_Media_Brief_IO.xlsx",
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds03_kaitomotorsjpconsideration",
-                          "service":  "optimization",
-                          "label":  "Optimization: Kaito Motors, JP, consideration (DS03)",
-                          "dataset_id":  "DS03",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds04_saffronhomeloansinleadgen",
-                          "service":  "optimization",
-                          "label":  "Optimization: Saffron Home Loans, IN, lead gen (DS04)",
-                          "dataset_id":  "DS04",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds05_coralcoasttravelauconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Coral Coast Travel, AU, conversion (DS05)",
-                          "dataset_id":  "DS05",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds06_brightwavetelecomdeconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Brightwave Telecom, DE, conversion (DS06)",
-                          "dataset_id":  "DS06",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds07_maisonclairfrconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Maison Clair, FR, conversion (DS07)",
-                          "dataset_id":  "DS07",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds08_lionfishpaysgappinstalls",
-                          "service":  "optimization",
-                          "label":  "Optimization: Lionfish Pay, SG, app installs (DS08)",
-                          "dataset_id":  "DS08",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds09_maplegrocerscaconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Maple Grocers, CA, conversion (DS09)",
-                          "dataset_id":  "DS09",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds10_verdeenergiabrvideoviews",
-                          "service":  "optimization",
-                          "label":  "Optimization: Verde Energia, BR, video views (DS10)",
-                          "dataset_id":  "DS10",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds11_summitoutdoorcousconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Summit Outdoor Co, US, conversion (DS11)",
-                          "dataset_id":  "DS11",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds12_kestrelbankukleadgen",
-                          "service":  "optimization",
-                          "label":  "Optimization: Kestrel Bank, UK, lead gen (DS12)",
-                          "dataset_id":  "DS12",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds13_sakurabeveragesjpawareness",
-                          "service":  "optimization",
-                          "label":  "Optimization: Sakura Beverages, JP, awareness (DS13)",
-                          "dataset_id":  "DS13",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds14_pulsemobileinappinstalls",
-                          "service":  "optimization",
-                          "label":  "Optimization: Pulse Mobile, IN, app installs (DS14)",
-                          "dataset_id":  "DS14",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds15_kookaburrapetfoodsauconsideration",
-                          "service":  "optimization",
-                          "label":  "Optimization: Kookaburra Pet Foods, AU, consideration (DS15)",
-                          "dataset_id":  "DS15",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds16_nordlichtversicherungdeleadgen",
-                          "service":  "optimization",
-                          "label":  "Optimization: Nordlicht Versicherung, DE, lead gen (DS16)",
-                          "dataset_id":  "DS16",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds17_bellerivecosmeticsfrawareness",
-                          "service":  "optimization",
-                          "label":  "Optimization: Belle Rive Cosmetics, FR, awareness (DS17)",
-                          "dataset_id":  "DS17",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds18_merlioneatssgappinstalls",
-                          "service":  "optimization",
-                          "label":  "Optimization: Merlion Eats, SG, app installs (DS18)",
-                          "dataset_id":  "DS18",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds19_aurorahomefurnishingscaconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Aurora Home Furnishings, CA, conversion (DS19)",
-                          "dataset_id":  "DS19",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds20_riovivotelecombrconsideration",
-                          "service":  "optimization",
-                          "label":  "Optimization: Rio Vivo Telecom, BR, consideration (DS20)",
-                          "dataset_id":  "DS20",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds21_atlasstreamingplususvideoviews",
-                          "service":  "optimization",
-                          "label":  "Optimization: Atlas Streaming Plus, US, video views (DS21)",
-                          "dataset_id":  "DS21",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds22_thamesandcoukconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Thames and Co, UK, conversion (DS22)",
-                          "dataset_id":  "DS22",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds23_hikarielectronicsjpconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Hikari Electronics, JP, conversion (DS23)",
-                          "dataset_id":  "DS23",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds24_gangafreshinawareness",
-                          "service":  "optimization",
-                          "label":  "Optimization: Ganga Fresh, IN, awareness (DS24)",
-                          "dataset_id":  "DS24",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds25_southernsparkenergyauleadgen",
-                          "service":  "optimization",
-                          "label":  "Optimization: Southern Spark Energy, AU, lead gen (DS25)",
-                          "dataset_id":  "DS25",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds26_alpenglowtraveldeconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Alpenglow Travel, DE, conversion (DS26)",
-                          "dataset_id":  "DS26",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds27_lumiereautofrconsideration",
-                          "service":  "optimization",
-                          "label":  "Optimization: Lumiere Auto, FR, consideration (DS27)",
-                          "dataset_id":  "DS27",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds28_pampasportswearbrconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Pampa Sportswear, BR, conversion (DS28)",
-                          "dataset_id":  "DS28",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds29_citylinerealtysgleadgen",
-                          "service":  "optimization",
-                          "label":  "Optimization: Cityline Realty, SG, lead gen (DS29)",
-                          "dataset_id":  "DS29",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      },
-                      {
-                          "use_case_id":  "optimization_ds30_gullwingaircaconversion",
-                          "service":  "optimization",
-                          "label":  "Optimization: Gullwing Air, CA, conversion (DS30)",
-                          "dataset_id":  "DS30",
-                          "accepts":  [
-                                          ".csv"
-                                      ],
-                          "reference_brief":  null,
-                          "enabled_environments":  [
-                                                       "nike",
-                                                       "target"
-                                                   ]
-                      }
-                  ]
+    "_note": "Use cases are configuration. Add a dataset by adding an entry. ${DEMO_DATA_ROOT} is expanded from the environment at load time.",
+    "use_cases": [
+        {
+            "use_case_id": "strategy_any_media_brief",
+            "service": "strategy",
+            "label": "Strategy: any client media brief (Excel)",
+            "dataset_id": null,
+            "accepts": [
+                ".xlsx",
+                ".xlsm"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "strategy_ds01_northwind_us_awareness",
+            "service": "strategy",
+            "label": "Strategy: Northwind Snacks, US, awareness (DS01)",
+            "dataset_id": "DS01",
+            "accepts": [
+                ".xlsx",
+                ".xlsm"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "strategy_ds02_lumora_uk_conversion",
+            "service": "strategy",
+            "label": "Strategy: Lumora Skincare, UK, conversion (DS02)",
+            "dataset_id": "DS02",
+            "accepts": [
+                ".xlsx",
+                ".xlsm"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds01_northwind_us_awareness",
+            "service": "optimization",
+            "label": "Optimization: Northwind Snacks, US, awareness (DS01)",
+            "dataset_id": "DS01",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": "${DEMO_DATA_ROOT}/DS01_NorthwindSnacks_US_Awareness/00_Media_Brief_IO.xlsx",
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds02_lumora_uk_conversion",
+            "service": "optimization",
+            "label": "Optimization: Lumora Skincare, UK, conversion (DS02)",
+            "dataset_id": "DS02",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": "${DEMO_DATA_ROOT}/DS02_LumoraSkincare_UK_Conversion/00_Media_Brief_IO.xlsx",
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds03_kaitomotorsjpconsideration",
+            "service": "optimization",
+            "label": "Optimization: Kaito Motors, JP, consideration (DS03)",
+            "dataset_id": "DS03",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds04_saffronhomeloansinleadgen",
+            "service": "optimization",
+            "label": "Optimization: Saffron Home Loans, IN, lead gen (DS04)",
+            "dataset_id": "DS04",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds05_coralcoasttravelauconversion",
+            "service": "optimization",
+            "label": "Optimization: Coral Coast Travel, AU, conversion (DS05)",
+            "dataset_id": "DS05",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds06_brightwavetelecomdeconversion",
+            "service": "optimization",
+            "label": "Optimization: Brightwave Telecom, DE, conversion (DS06)",
+            "dataset_id": "DS06",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds07_maisonclairfrconversion",
+            "service": "optimization",
+            "label": "Optimization: Maison Clair, FR, conversion (DS07)",
+            "dataset_id": "DS07",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds08_lionfishpaysgappinstalls",
+            "service": "optimization",
+            "label": "Optimization: Lionfish Pay, SG, app installs (DS08)",
+            "dataset_id": "DS08",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds09_maplegrocerscaconversion",
+            "service": "optimization",
+            "label": "Optimization: Maple Grocers, CA, conversion (DS09)",
+            "dataset_id": "DS09",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds10_verdeenergiabrvideoviews",
+            "service": "optimization",
+            "label": "Optimization: Verde Energia, BR, video views (DS10)",
+            "dataset_id": "DS10",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds11_summitoutdoorcousconversion",
+            "service": "optimization",
+            "label": "Optimization: Summit Outdoor Co, US, conversion (DS11)",
+            "dataset_id": "DS11",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds12_kestrelbankukleadgen",
+            "service": "optimization",
+            "label": "Optimization: Kestrel Bank, UK, lead gen (DS12)",
+            "dataset_id": "DS12",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds13_sakurabeveragesjpawareness",
+            "service": "optimization",
+            "label": "Optimization: Sakura Beverages, JP, awareness (DS13)",
+            "dataset_id": "DS13",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds14_pulsemobileinappinstalls",
+            "service": "optimization",
+            "label": "Optimization: Pulse Mobile, IN, app installs (DS14)",
+            "dataset_id": "DS14",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds15_kookaburrapetfoodsauconsideration",
+            "service": "optimization",
+            "label": "Optimization: Kookaburra Pet Foods, AU, consideration (DS15)",
+            "dataset_id": "DS15",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds16_nordlichtversicherungdeleadgen",
+            "service": "optimization",
+            "label": "Optimization: Nordlicht Versicherung, DE, lead gen (DS16)",
+            "dataset_id": "DS16",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds17_bellerivecosmeticsfrawareness",
+            "service": "optimization",
+            "label": "Optimization: Belle Rive Cosmetics, FR, awareness (DS17)",
+            "dataset_id": "DS17",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds18_merlioneatssgappinstalls",
+            "service": "optimization",
+            "label": "Optimization: Merlion Eats, SG, app installs (DS18)",
+            "dataset_id": "DS18",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds19_aurorahomefurnishingscaconversion",
+            "service": "optimization",
+            "label": "Optimization: Aurora Home Furnishings, CA, conversion (DS19)",
+            "dataset_id": "DS19",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds20_riovivotelecombrconsideration",
+            "service": "optimization",
+            "label": "Optimization: Rio Vivo Telecom, BR, consideration (DS20)",
+            "dataset_id": "DS20",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds21_atlasstreamingplususvideoviews",
+            "service": "optimization",
+            "label": "Optimization: Atlas Streaming Plus, US, video views (DS21)",
+            "dataset_id": "DS21",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds22_thamesandcoukconversion",
+            "service": "optimization",
+            "label": "Optimization: Thames and Co, UK, conversion (DS22)",
+            "dataset_id": "DS22",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds23_hikarielectronicsjpconversion",
+            "service": "optimization",
+            "label": "Optimization: Hikari Electronics, JP, conversion (DS23)",
+            "dataset_id": "DS23",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds24_gangafreshinawareness",
+            "service": "optimization",
+            "label": "Optimization: Ganga Fresh, IN, awareness (DS24)",
+            "dataset_id": "DS24",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds25_southernsparkenergyauleadgen",
+            "service": "optimization",
+            "label": "Optimization: Southern Spark Energy, AU, lead gen (DS25)",
+            "dataset_id": "DS25",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds26_alpenglowtraveldeconversion",
+            "service": "optimization",
+            "label": "Optimization: Alpenglow Travel, DE, conversion (DS26)",
+            "dataset_id": "DS26",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds27_lumiereautofrconsideration",
+            "service": "optimization",
+            "label": "Optimization: Lumiere Auto, FR, consideration (DS27)",
+            "dataset_id": "DS27",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds28_pampasportswearbrconversion",
+            "service": "optimization",
+            "label": "Optimization: Pampa Sportswear, BR, conversion (DS28)",
+            "dataset_id": "DS28",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds29_citylinerealtysgleadgen",
+            "service": "optimization",
+            "label": "Optimization: Cityline Realty, SG, lead gen (DS29)",
+            "dataset_id": "DS29",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        },
+        {
+            "use_case_id": "optimization_ds30_gullwingaircaconversion",
+            "service": "optimization",
+            "label": "Optimization: Gullwing Air, CA, conversion (DS30)",
+            "dataset_id": "DS30",
+            "accepts": [
+                ".csv"
+            ],
+            "reference_brief": null,
+            "enabled_environments": [
+                "nike",
+                "target"
+            ]
+        }
+    ]
 }

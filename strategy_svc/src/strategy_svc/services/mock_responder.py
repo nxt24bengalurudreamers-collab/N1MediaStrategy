@@ -2,7 +2,7 @@
 
 It answers the same payload a model gets: the matrix is the average of the memory campaigns with the same objective
 (or the objective default), the client split is read from the brief's line items, and one brief budget cell is
-changed so the refined-brief path is exercised. Chat: "search 25, social 40, programmatic 35" regenerates the plan
+changed so the refined-brief path is exercised. Line items fill the slots of the second call. Chat: "search 25, social 40, programmatic 35" regenerates the plan
 with those channel totals; anything else is answered without a new version.
 """
 from __future__ import annotations
@@ -88,22 +88,11 @@ def _text(n: int, subject: str) -> str:
 def _body(payload: dict, matrix: dict) -> dict:
     channels = payload["matrix_definition"]["channels"]
     stages = payload["matrix_definition"]["funnel_stages"]
-    per_io = payload["matrix_definition"]["line_items_per_insertion_order"]
     profile = payload["brief_profile_read_by_code"]
     memory_ids = [c["campaign_id"] for c in payload["historical_memory"]["campaigns"]][:3]
     just = {f"{c}_{s}": _text(4, f"{c.title()} at the {s} stage") for c in channels for s in stages}
     just.update({f"total_{c}": _text(3, f"The {c} total") for c in channels})
     just.update({f"total_{s}": _text(3, f"The {s} total") for s in stages})
-    lines = []
-    for c in channels:
-        for s in stages:
-            for i in range(per_io):
-                lines.append({"io_key": f"{c}_{s}", "name": f"{c.title()} {s} {i + 1}",
-                              "geography": GEO[i % 2], "device": DEVICE.get(c, ["All", "All"])[i % 2],
-                              "creative": CREATIVE.get(c, ["Standard", "Standard"])[i % 2],
-                              "share_of_io_pct": 60 if i == 0 else 40,
-                              "kpi": {"awareness": "vCPM", "consideration": "CTR", "conversion": "CPA"}.get(s, "CPM"),
-                              "justification": _text(3, f"This {c} line item")})
     changes = []
     cell = _budget_cell(payload["media_brief_text"])
     if cell:
@@ -117,7 +106,6 @@ def _body(payload: dict, matrix: dict) -> dict:
         "client_split": _client_split(payload["media_brief_text"]),
         "matrix_pct": matrix,
         "matrix_justification": just,
-        "line_items": lines,
         "cell_changes": changes,
         "projections": [{"metric": "Blended CPM", "value": "about 8 in the brief currency",
                          "basis": "assumption: memory campaigns in the same domain"}],
@@ -132,6 +120,20 @@ def _body(payload: dict, matrix: dict) -> dict:
     }
 
 
+def _line_items(payload: dict) -> list[dict]:
+    lines = []
+    for slot in payload["slots_to_fill"]:
+        c, s = slot["io_key"].split("_", 1)
+        i = slot["slot"] - 1
+        lines.append({"io_key": slot["io_key"], "name": f"{c.title()} {s} {i + 1}",
+                      "geography": GEO[i % 2], "device": DEVICE.get(c, ["All", "All"])[i % 2],
+                      "creative": CREATIVE.get(c, ["Standard", "Standard"])[i % 2],
+                      "share_of_io_pct": 60 if i == 0 else 40,
+                      "kpi": {"awareness": "vCPM", "consideration": "CTR", "conversion": "CPA"}.get(s, "CPM"),
+                      "justification": _text(3, f"This {c} line item")})
+    return lines
+
+
 def _requested_totals(message: str, channels: list[str]) -> dict:
     found = {}
     for ch in channels:
@@ -144,6 +146,8 @@ def _requested_totals(message: str, channels: list[str]) -> dict:
 def respond(payload: dict) -> str:
     if payload.get("task") == "strategy_plan":
         return json.dumps(_body(payload, _matrix(payload)))
+    if payload.get("task") == "strategy_line_items":
+        return json.dumps({"line_items": _line_items(payload)})
     if payload.get("task") == "strategy_chat":
         channels = payload["matrix_definition"]["channels"]
         totals = _requested_totals(payload["user_message"], channels)

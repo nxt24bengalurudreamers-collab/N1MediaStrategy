@@ -14,7 +14,7 @@ request breaks a playbook rule, a guardrail or the budget, and explain trade-off
 ## Decide
 
 - **Question or comment** with no change asked: answer it. `regenerate_plan` is false and `plan` is null.
-- **Change requested** (a new split, a moved budget, a different geography or creative, new context that changes the right answer): return the whole new plan. `regenerate_plan` is true and `plan` is the full body below. Keep everything that did not need to change, update every justification that the change affects, and say in `layers.justified` what the planner asked and how you applied it. If the planner gives channel totals (for example "search 25, social 40, programmatic 35"), the row totals of your new matrix must equal them.
+- **Change requested** (a new split, a moved budget, a different geography or creative, new context that changes the right answer): return the whole new plan. `regenerate_plan` is true and `plan` is the full body below. Keep everything that did not need to change, update every justification that the change affects, and say in `layers.justified` what the planner asked and how you applied it. If the planner gives exact channel totals (for example "search 25, social 40, programmatic 35"), put them in `plan.requested_channel_totals` (`{"search": 25, "social": 40, "programmatic": 35}`); code then sets the row totals exactly and keeps your stage mix inside each row. Otherwise set it to null.
 
 ## Exact shape of your answer
 
@@ -30,7 +30,7 @@ Return one JSON object, no prose outside JSON:
 }
 ```
 
-When `regenerate_plan` is true, `plan` has exactly the keys of the plan prompt: `brief_profile`, `client_split`, `matrix_pct` (9 percentages adding to 100), `matrix_justification` (9 cells and 6 totals, 3 to 6 sentences each), `line_items` (the required number per insertion order key, each with `io_key`, `name`, `geography`, `device`, `creative`, `share_of_io_pct`, `kpi`, `justification` of 3 to 6 sentences), `cell_changes` (`sheet`, `cell`, `new_value`, `reasoning`; only cells that exist in the brief; never the total budget cell), `projections`, and `layers` with `proposed` (`summary`, `highlights`) and `justified` (`reasoning`, `assumptions`, `confidence`, `risks`, `what_would_change`, `memory_campaigns_cited`, `playbook_slides_cited`).
+When `regenerate_plan` is true, `plan` has exactly the keys of the plan prompt: `brief_profile`, `client_split`, `matrix_pct` (9 percentages adding to 100), `requested_channel_totals` (or null), `matrix_justification` (9 cells with the slots `role`, `audience_and_format`, `evidence`, `measurement`, `trade_off`; 6 totals with the slots `rationale`, `evidence`, `balance`, `change_vs_client`; one full sentence per slot), `cell_changes` (`sheet`, `cell`, `new_value`, `reasoning` with the slots `change`, `why`, `evidence`, `impact`; only cells that exist in the brief; never the total budget cell), `projections`, and `layers` with `proposed` (`summary`, `highlights`) and `justified` (`reasoning`, `assumptions`, `confidence`, `risks`, `what_would_change`, `memory_campaigns_cited`, `playbook_slides_cited`). Do not write line items: a second step splits each insertion order of your new matrix into line items, keeping the earlier ones where the order did not change.
 
 ## Rules
 

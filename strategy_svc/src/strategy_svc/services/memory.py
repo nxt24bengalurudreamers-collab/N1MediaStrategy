@@ -51,8 +51,28 @@ def load_memory(memory_file: str) -> list[dict]:
     return [dict(r) for r in _load(str(path), path.stat().st_mtime)]
 
 
+def benchmark(campaigns: list[dict], objective) -> dict:
+    """Average allocation matrix (percent) of the fetched campaigns, and of those with the brief's objective.
+
+    Computed by code for the analysed layer; the model sees it as evidence, not as an answer.
+    """
+    def average(items: list[dict]) -> dict | None:
+        if not items:
+            return None
+        matrices = [c["allocation_matrix_pct"] for c in items]
+        channels = matrices[0].keys()
+        stages = next(iter(matrices[0].values())).keys()
+        cells = {ch: {st: round(sum(m[ch][st] for m in matrices) / len(matrices), 2) for st in stages}
+                 for ch in channels}
+        return {"campaigns": len(items), "matrix_pct": cells,
+                "channel_totals_pct": {ch: round(sum(cells[ch].values()), 2) for ch in channels}}
+
+    same = [c for c in campaigns if _norm(c["objective"]) == _norm(objective)]
+    return {"all_fetched": average(campaigns), "same_objective": average(same), "objective": objective}
+
+
 def fetch(rows: list[dict], profile: dict, brief_text: str, max_rows: int) -> dict:
-    """Returns {basis, domain_value, domains, campaigns}. campaigns is empty when nothing matches."""
+    """Returns {basis, domain_value, domains, campaigns, benchmark}. campaigns is empty when nothing matches."""
     wanted = [_norm(profile.get("domain")), _norm(profile.get("subdomain"))]
     wanted = [w for w in wanted if w]
     domains = {r["domain"] for r in rows if _norm(r["domain"]) in wanted or _norm(r["subdomain"]) in wanted}
@@ -64,7 +84,7 @@ def fetch(rows: list[dict], profile: dict, brief_text: str, max_rows: int) -> di
         basis = "memory domain or subdomain named in the brief text"
     if not domains:
         return {"basis": "no memory domain matches this brief", "domain_value": profile.get("domain"),
-                "domains": [], "campaigns": []}
+                "domains": [], "campaigns": [], "benchmark": benchmark([], profile.get("objective"))}
 
     def same_sub(r: dict) -> bool:
         sub = _norm(r["subdomain"])
@@ -73,5 +93,6 @@ def fetch(rows: list[dict], profile: dict, brief_text: str, max_rows: int) -> di
     hits = [r for r in rows if r["domain"] in domains]
     hits.sort(key=lambda r: r["end_date"], reverse=True)
     hits.sort(key=lambda r: not same_sub(r))   # stable: same subdomain first, newest first inside each group
-    return {"basis": basis, "domain_value": profile.get("domain"), "domains": sorted(domains),
-            "campaigns": hits[:max_rows]}
+    chosen = hits[:max_rows]
+    return {"basis": basis, "domain_value": profile.get("domain"), "domains": sorted(domains), "campaigns": chosen,
+            "benchmark": benchmark(chosen, profile.get("objective"))}

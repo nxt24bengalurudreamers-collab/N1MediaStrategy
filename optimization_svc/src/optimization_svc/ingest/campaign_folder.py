@@ -21,6 +21,7 @@ from platform_svc.services.pii import scan_table
 
 BRIEF_PATTERN = "*Media_Brief*.xlsx"
 DATE_PATTERN = r"^\d{4}[/-]\d{2}[/-]\d{2}$"
+# Office lock files (~$name.xlsx) are skipped wherever the brief is looked up.
 _FOLDER_ID = re.compile(r"^(DS\d+)_")
 
 
@@ -34,7 +35,7 @@ def sha256_of(data: bytes) -> str:
 
 
 def find_brief(folder: Path) -> Path | None:
-    matches = sorted(p for p in folder.glob(BRIEF_PATTERN) if p.is_file())
+    matches = sorted(p for p in folder.glob(BRIEF_PATTERN) if p.is_file() and not p.name.startswith("~$"))
     if len(matches) > 1:
         raise ApiError(422, "BRIEF_INVALID", "the folder holds more than one media brief",
                        {"files": [m.name for m in matches]})
@@ -49,7 +50,7 @@ def list_folders(root: Path) -> list[Path]:
     for path in sorted(root.iterdir()):
         if not path.is_dir() or path.name.startswith("_"):
             continue
-        if any(p.is_file() for p in path.glob(BRIEF_PATTERN)):
+        if any(p.is_file() and not p.name.startswith("~$") for p in path.glob(BRIEF_PATTERN)):
             folders.append(path)
     return folders
 
@@ -133,3 +134,29 @@ def read_brief(folder: Path) -> tuple[dict, bytes, str]:
 
 def frame_csv(frame: pd.DataFrame) -> bytes:
     return frame.to_csv(index=False).encode("utf-8")
+
+
+def find_file(folder: Path, pattern: str) -> Path | None:
+    """The first CSV of the folder matching a glob pattern (case as on disk), or None."""
+    matches = sorted(p for p in folder.glob(pattern) if p.is_file())
+    return matches[0] if matches else None
+
+
+SDF_LI_FIELDS = ("Bid Strategy Type", "Bid Strategy Unit", "Bid Strategy Value", "Frequency Exposures",
+                 "Frequency Period", "Pacing", "Pacing Rate", "Creative Assignments", "Geography Targeting - Include",
+                 "Viewability Targeting Active View", "Inventory Source Targeting - Include",
+                 "Audience Targeting - Include", "Brand Safety Custom Settings", "Status")
+SDF_IO_FIELDS = ("Status", "Pacing", "Pacing Rate", "Kpi Type", "Kpi Value", "Frequency Exposures", "Frequency Period",
+                 "Budget Segments", "Auto Budget Allocation")
+
+
+def sdf_settings(frame: pd.DataFrame | None, id_column: str, fields: tuple[str, ...]) -> dict[str, dict]:
+    """{id: {field: value}} for the SDF settings the model may change (bid, frequency, targeting). Empty if no file."""
+    if frame is None or id_column not in frame.columns:
+        return {}
+    out = {}
+    for record in frame.to_dict(orient="records"):
+        key = str(record.get(id_column, "")).strip().replace(".0", "")
+        if key:
+            out[key] = {f: str(record[f]).strip() for f in fields if f in record and str(record[f]).strip()}
+    return out

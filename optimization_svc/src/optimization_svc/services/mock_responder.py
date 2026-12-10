@@ -1,220 +1,182 @@
-"""Deterministic offline responder for optimization (LLM_PROVIDER=mock; decision D-032).
+"""Deterministic offline responder for optimization v1 (LLM_PROVIDER=mock; decision D-032).
 
-Same input, same output. It receives the payload the model would receive (diagnosis, envelopes, the brief's insertion
-orders, the KPI view, constraints) and returns the body the model must return: insertion_orders, actions, projections,
-layers.proposed, layers.justified.
+Same input, same output. It reads the payload the model would read and returns a body that follows the output
+contract: the verdict follows the code signal; a line failing a guardrail gives 15% of its remaining budget, a line
+with a low KPI gives 10%; the freed money goes to lines with a good KPI index, in proportion to their index.
+Chat: "increase|decrease <line item words> by N%" regenerates the plan; "no change|keep" returns the baseline;
+anything else is answered without a new plan.
 """
 from __future__ import annotations
 
 import json
 import re
 
-QUADRANT_STEP = {"Q1": 0.10, "Q3": 0.10, "Q4": -0.10, "Q2": 0.0, "not_classified": 0.0}
-_WORDS = {"Q1": "protect and scale", "Q2": "fix efficiency", "Q3": "unlock delivery",
-          "Q4": "rebuild or reallocate", "not_classified": "not classified"}
-PACING_VALUES = ("even", "front_loaded", "back_loaded")
+
+def _slide(playbook: str, words: tuple[str, ...]) -> str:
+    for block in (playbook or "").split("\n\n"):
+        head, _, body = block.partition("\n")
+        if any(w in body.lower() for w in words):
+            return f"{head.strip(':')}: {body.strip().splitlines()[0][:140]}"
+    return "Slide 1: playbook guidance"
 
 
-def _money(v: float, currency: str) -> str:
-    return f"{v:,.0f} {currency}"
+def _allocation(payload: dict, nudges: dict[str, float] | None = None) -> dict[str, float]:
+    an = payload["analysis_to_date"]
+    lines = an["line_items"]
+    alloc = {l["line_item_id"]: float(l["remaining_budget"] or 0) for l in lines}
+    if an["code_signal"] == "no_need" and not nudges:
+        return alloc
+    freed = 0.0
+    for l in lines:
+        cut = 0.0
+        if (l.get("viewability_guardrail") or {}).get("status") == "fail":
+            cut = 0.15
+        elif l["kpi"]["status"] == "low":
+            cut = 0.10
+        if nudges and l["line_item_id"] in nudges:
+            cut = -nudges[l["line_item_id"]]
+        delta = alloc[l["line_item_id"]] * cut
+        alloc[l["line_item_id"]] -= delta
+        freed += delta
+    receivers = [l for l in lines if l["kpi"]["status"] == "good" and not (l.get("viewability_guardrail") or {})
+                 .get("status") == "fail" and not (nudges and l["line_item_id"] in nudges)]
+    if not receivers:
+        receivers = [l for l in lines if not (nudges and l["line_item_id"] in nudges)] or lines
+    weights = {l["line_item_id"]: max(l["kpi"]["index_to_date"] or 1.0, 0.1) for l in receivers}
+    total_w = sum(weights.values())
+    for lid, w in weights.items():
+        alloc[lid] += freed * w / total_w
+    return {k: round(max(v, 0.0), 2) for k, v in alloc.items()}
 
 
-def _action_for(diag: dict, env: dict, step_limit: float, index: int) -> dict:
-    line = diag["line_item_id"]
-    quadrant = diag["quadrant"]
-    if diag["tracking_break"]:
-        kind, target = "fix_tracking", env["from"]
-        why = "Conversions are missing while clicks hold: fix tracking first. No budget action (G-11)."
-    elif quadrant == "not_classified":
-        kind, target = "keep", env["from"]
-        why = "Not classified (missing data or KPI). Keep the line and review the data."
-    else:
-        kind = {"Q1": "shift_budget", "Q3": "shift_budget", "Q4": "shift_budget", "Q2": "rotate_creative"}[quadrant]
-        step = QUADRANT_STEP[quadrant]
-        target = env["from"] * (1 + step)
-        why = (f"{quadrant} ({_WORDS[quadrant]}). Pacing {diag['pacing_pct']}%, KPI index {diag['kpi_index']}. "
-               + ("Move budget within the 20% step." if kind == "shift_budget" else
-                  "Budget unchanged. Test creative and audience (efficiency is the issue)."))
-    target = min(max(target, env["low"]), env["high"], env["remaining"]) if kind != "fix_tracking" else env["from"]
-    target = round(target, 2)
-    change = round((target - env["from"]) / env["from"] * 100, 2) if env["from"] else 0.0
-    if abs(change) > step_limit:
-        target = round(env["from"] * (1 + (step_limit if change > 0 else -step_limit) / 100), 2)
-        change = round((target - env["from"]) / env["from"] * 100, 2) if env["from"] else 0.0
-    return {"action_id": f"ACT-{index:02d}", "line_item_id": line, "action_type": kind, "quadrant": quadrant,
-            "from_amount": round(env["from"], 2), "to_amount": target, "change_pct": change,
-            "rationale": why, "approval_required": True}
-
-
-def build_insertion_orders(payload: dict, actions: list[dict]) -> list[dict]:
-    """The brief's insertion orders with the horizon budget of each line. Only lines that have an action are kept,
-    so the totals equal the actions total (checked by code)."""
-    by_line = {a["line_item_id"]: a for a in actions}
-    horizon = payload["window"]
-    orders = []
-    for io in payload.get("current_insertion_orders") or []:
-        lines = []
-        for li in io["line_items"]:
-            action = by_line.get(li["line_item_id"])
-            if action is None:
-                continue
-            changed = abs(action["to_amount"] - action["from_amount"]) > 0.005
-            lines.append({
-                "line_item_id": li["line_item_id"], "name": li["name"], "channel": li["channel"],
-                "platform": "DV360", "type": li["type"], "budget": round(action["to_amount"], 2),
-                "status": "resized" if changed else "existing",
-                "kpi": {"name": li["kpi_name"], "target": li["kpi_target"], "direction": li["kpi_direction"]},
-                "frequency_cap_per_week": li.get("frequency_cap_per_week"),
-                "start_date": horizon["horizon_start"], "end_date": horizon["horizon_end"], "basis": "brief"})
-        if not lines:
-            continue
-        orders.append({
-            "io_id": io["io_id"], "name": io["name"], "budget": round(sum(x["budget"] for x in lines), 2),
-            "pacing": io["pacing"] if io["pacing"] in PACING_VALUES else "even",
-            "status": "resized" if any(x["status"] == "resized" for x in lines) else "existing",
-            "line_items": lines})
-    return orders
-
-
-def fit_to_remaining(actions: list[dict], remaining: float, envelopes: dict) -> None:
-    """Keep the horizon total within the campaign remainder by cutting shift_budget lines only, in proportion to
-    their headroom above the step floor (envelope low). Keep and fix-tracking lines do not move. If the headroom is
-    too small, nothing more is cut and the code check reports BUDGET_EXCEEDED."""
-    total = sum(a["to_amount"] for a in actions)
-    excess = round(total - remaining, 2)
-    if excess <= 0:
-        return
-    movers = [a for a in actions if a["action_type"] == "shift_budget"]
-    headroom = {a["action_id"]: max(0.0, a["to_amount"] - envelopes[a["line_item_id"]]["low"]) for a in movers}
-    total_headroom = sum(headroom.values())
-    if total_headroom <= 0:
-        return
-    for a in movers:
-        share = headroom[a["action_id"]] / total_headroom
-        a["to_amount"] = round(a["to_amount"] - min(headroom[a["action_id"]], excess * share), 2)
-    for a in actions:
-        if a["from_amount"]:
-            a["change_pct"] = round((a["to_amount"] - a["from_amount"]) / a["from_amount"] * 100, 2)
-
-def build_body(payload: dict) -> dict:
-    step_limit = payload["constraints"]["max_step_size_pct"]
-    currency = payload["campaign"]["currency"]
-    actions = [_action_for(d, payload["envelopes"][d["line_item_id"]], step_limit, i + 1)
-               for i, d in enumerate(payload["diagnosis"]) if d["line_item_id"] in payload["envelopes"]]
-    fit_to_remaining(actions, payload["campaign_remaining"], payload["envelopes"])
-    horizon_total = round(sum(a["to_amount"] for a in actions), 2)
-    counts = payload["counts"]
-    q_text = ", ".join(f"{k} {v}" for k, v in counts.items() if v)
-    orders = build_insertion_orders(payload, actions)
-    objective = (payload.get("kpi_view") or {}).get("objective") or "not recognised"
+def build_body(payload: dict, nudges: dict[str, float] | None = None, planner_note: str | None = None) -> dict:
+    an = payload["analysis_to_date"]
+    c, asof = an["campaign"], an["as_of"]
+    cur = payload["campaign"].get("currency") or ""
+    lines = an["line_items"]
+    alloc = _allocation(payload, nudges)
+    level = an["code_signal"] if not nudges else ("can_optimize" if an["code_signal"] == "no_need" else an["code_signal"])
+    memory = payload["historical_memory"]["rows"]
+    mem_ids = [m["memory_id"] for m in memory[:2]]
+    guard_fail = [g for g in an["guardrails"] if g["status"] == "fail"]
+    pb_guard = _slide(payload.get("playbook_text", ""), ("guardrail", "viewab", "brand safety"))
+    pb_opt = _slide(payload.get("playbook_text", ""), ("optimi", "pacing", "reallocat"))
+    summary = [
+        f"Day {asof['days_elapsed']} of {asof['flight_days']}: spent {c['spend_to_date']:,.0f} of {c['budget']:,.0f} {cur} "
+        f"({c['share_spent_pct']}%), {c['remaining_budget']:,.0f} {cur} left for {asof['days_remaining']} days.",
+        f"Campaign pacing is {c['pacing_pct']}% of even delivery ({c['pace_status']}); trailing daily spend "
+        f"{c['trailing_avg_daily_spend']:,.0f} vs required {c['required_daily_spend'] or 0:,.0f}.",
+    ]
+    for io in an["insertion_orders"]:
+        summary.append(f"{io['name']} ({io['stage']}): {io['spend_to_date']:,.0f} of {io['budget']:,.0f} spent, "
+                       f"pacing {io['pacing_pct']}%.")
+    for l in lines:
+        k = l["kpi"]
+        summary.append(f"{l['name']}: {k['name']} {k['actual_to_date']} vs target {k['target']} "
+                       f"(index {k['index_to_date']}, {k['status']}).")
+    working = [{"item": w["line_item_id"], "evidence": w["fact"]} for w in an["working_well"]]
+    not_working = [{"item": w["line_item_id"], "evidence": w["fact"] + " | " + ", ".join(w["issues"])}
+                   for w in an["not_working"]]
+    highlights = payload.get("dimension_highlights", [])
+    reasoning = [f"Spend to date {c['spend_to_date']:,.0f} {cur} is {c['pacing_pct']}% of the even-pacing expectation "
+                 f"{c['expected_spend_to_date']:,.0f}, so total delivery is {c['pace_status'].replace('_', ' ')}."]
+    for g in guard_fail:
+        reasoning.append(f"Guardrail '{g['metric']}' (minimum {g['threshold']}) fails on "
+                         f"{', '.join(g['failing_line_items'])}; per {pb_guard.split(':')[0]} guardrails are fixed "
+                         f"before efficiency, so that line gives 15% of its remaining budget.")
+    for l in lines:
+        k = l["kpi"]
+        if k["status"] == "good":
+            reasoning.append(f"{l['name']} beats its {k['name']} target ({k['actual_to_date']} vs {k['target']}, "
+                             f"index {k['index_to_date']}) and paces at {l['pacing_pct']}%: protect and receive budget.")
+        elif k["status"] == "low":
+            reasoning.append(f"{l['name']} misses its {k['name']} target (index {k['index_to_date']}): reduce by 10%.")
+    for h in highlights[:2]:
+        reasoning.append(f"{h['dimension'].title()} '{h['value']}' is the {h['rank']} on {h['kpi']} "
+                         f"({h['kpi_value']} vs file total {h['file_total']}, index {h['index_vs_total']}).")
+    if mem_ids:
+        reasoning.append(f"Memory {mem_ids[0]} ({memory[0]['checkpoint_label']}, {memory[0]['verdict_level']}): "
+                         f"{memory[0]['action_taken'][:160]}")
+    reasoning.append(f"{pb_opt.split(':')[0]} guides re-allocation toward lines with the best KPI index within the step "
+                     f"guideline of {payload['constraints']['step_guideline_pct']}%.")
+    if planner_note:
+        reasoning.insert(0, f"Planner context applied: {planner_note[:200]}")
+    reasoning = reasoning[:10]
+    while len(reasoning) < 5:
+        reasoning.append(f"The trailing {len(asof['trailing_days'])}-day trend is read alongside the to-date figures.")
+    dim_actions = []
+    for h in highlights:
+        if h["rank"] == "best" and len(dim_actions) < 3:
+            dim_actions.append({"dimension": h["dimension"], "value": h["value"],
+                                "change": "+10% bid adjustment within the existing line items",
+                                "evidence": f"{h['kpi']} index {h['index_vs_total']} vs file total"})
+    items = []
+    for l in lines:
+        base = float(l["remaining_budget"] or 0)
+        new = alloc[l["line_item_id"]]
+        changes = []
+        if (l.get("viewability_guardrail") or {}).get("status") == "fail":
+            changes.append(f"set Active View viewability targeting to {l['viewability_guardrail']['threshold']:.0%}")
+        items.append({"line_item_id": l["line_item_id"], "new_remaining_budget": new, "settings_changes": changes,
+                      "reason": f"Baseline remaining {base:,.0f}; proposed {new:,.0f}. KPI index "
+                                f"{l['kpi']['index_to_date']}, pacing {l['pacing_pct']}%."})
+    headline = {"very_necessary": "Fix the failing guardrail and move budget toward the strongest lines now.",
+                "can_optimize": "The plan works; a measured re-allocation can lift results.",
+                "no_need": "Every line is on track; keep the plan and watch the next checkpoint."}[level]
     return {
-        "insertion_orders": orders,
-        "actions": actions,
-        "projections": [{
-            "projection_id": "P-01", "metric": "Revenue over the horizon, all lines", "unit": currency,
-            "low": round(horizon_total * 0.9, 2), "high": round(horizon_total * 1.1, 2),
-            "basis": "assumption", "assumption_ids": ["AS-01"]}],
-        "layers": {
-            "proposed": {
-                "summary": (f"Next {payload['window']['horizon_days']} days ({objective} objective): "
-                            f"{_money(horizon_total, currency)} across {len(orders)} insertion order(s) and "
-                            f"{sum(len(o['line_items']) for o in orders)} line item(s). Quadrants: {q_text}."),
-                "highlights": [
-                    f"Horizon plan {_money(horizon_total, currency)} against the remaining "
-                    f"{_money(payload['campaign_remaining'], currency)}.",
-                    f"Shift budget on {sum(1 for a in actions if a['action_type'] == 'shift_budget')} line(s), each within the 20% step.",
-                    f"Fix tracking on {sum(1 for a in actions if a['action_type'] == 'fix_tracking')} line(s) before any budget move.",
-                    "Every action needs human approval. The engine does not apply changes.",
-                ],
-                "changes": [{"ref": a["action_id"], "description": f"{a['action_type']} {a['line_item_id']}: "
-                                                                  f"{a['from_amount']:,.2f} to {a['to_amount']:,.2f} "
-                                                                  f"({a['change_pct']:+.2f}%)"} for a in actions],
-            },
-            "justified": {
-                "reasoning": [
-                    "O-01 and A-99 give the campaign budget and what remains. The horizon plan stays inside it.",
-                    "A-*a gives pacing % per line; A-*b gives the KPI index over the last three days (brief rule).",
-                    "The quadrant follows the glossary: pace in 90 to 110% and KPI index at least 0.95 is Q1.",
-                    "Step size is capped at 20% per change (G-10). Lines with a tracking break get no budget action (G-11).",
-                    "The KPI view (kpi_view rows) gives the objective's suggested metrics; the insertion orders follow the brief's structure.",
-                ],
-                "assumptions": [
-                    {"assumption_id": "AS-01", "statement": "Projected horizon revenue is the planned amount plus or minus 10%. This is a planning band, not a forecast model.",
-                     "basis": "optimization_svc/services/mock_responder.py band", "confidence": "low"},
-                    {"assumption_id": "AS-02", "statement": "Recent run rate (revenue per day in the window) continues for the horizon.",
-                     "basis": "analysis window", "confidence": "medium"},
-                ],
-                "confidence": "medium",
-                "risks": ["Three days of KPI data is a short read; creative fatigue can change the index fast.",
-                          "Verification data (IVT, brand safety) may be missing from the folder, so those guardrails may not be evaluated."],
-                "what_would_change_the_answer": ["A longer analysis window.", "Verification data (file 11).",
-                                                 "A change in the flight budget or end date."],
-            },
-        },
+        "analysis_summary": {"summary_lines": summary[:8], "working_well": working, "not_working": not_working},
+        "verdict": {"level": level, "headline": headline},
+        "reasoning": {"lines": reasoning, "playbook_refs": [pb_guard, pb_opt], "memory_refs": mem_ids,
+                      "assumptions": ["Assumption: KPI efficiency of receiving lines holds at higher spend."],
+                      "confidence": "medium", "risks": ["Receiving lines may see CPM rise as spend scales."],
+                      "what_would_change": ["A trailing KPI index drop below the good threshold on a receiving line."]},
+        "proposal": {"line_items": items, "dimension_actions": dim_actions},
+        "projections": [{"metric": "end-of-flight spend", "value": f"{c['budget']:,.0f} {cur}",
+                         "basis": "assumption: required daily spend is delivered"}],
     }
 
 
-def _parse_change(message: str) -> tuple[str, float] | None:
-    text = message.lower()
-    match = re.search(r"(\d+(?:\.\d+)?)\s*%", text)
-    if not match:
-        return None
-    pct = float(match.group(1))
-    if re.search(r"\b(reduce|cut|lower|decrease|less)\b", text):
-        return "down", pct
-    if re.search(r"\b(increase|raise|boost|more|add)\b", text):
-        return "up", pct
-    return None
+_CHANGE = re.compile(r"\b(increase|raise|boost|decrease|reduce|cut|lower)\b\s+(.+?)\s+by\s+(\d+(?:\.\d+)?)\s*%", re.I)
 
 
 def respond_chat(payload: dict) -> dict:
-    change = _parse_change(payload["user_message"])
-    current = payload["current_plan"]
-    if change:
-        direction, pct = change
-        limit = payload["constraints"]["max_step_size_pct"]
-        pct = min(pct, limit)
-        factor = 1 + (pct / 100 if direction == "up" else -pct / 100)
-        body = build_body(payload)
-        for action in body["actions"]:
-            if action["action_type"] == "shift_budget":
-                to = round(action["from_amount"] * (1 + (QUADRANT_STEP[action["quadrant"]]) + (factor - 1)), 2)
-                env = payload["envelopes"][action["line_item_id"]]
-                to = min(max(to, env["low"]), env["high"], env["remaining"])
-                action["to_amount"] = round(to, 2)
-                action["change_pct"] = round((to - action["from_amount"]) / action["from_amount"] * 100, 2) \
-                    if action["from_amount"] else 0.0
-                action["rationale"] += f" Planner asked to {direction} by {pct:g}%, capped at the step limit."
-        fit_to_remaining(body["actions"], payload["campaign_remaining"], payload["envelopes"])
-        orders = build_insertion_orders(payload, body["actions"])
-        return {
-            "reply": (f"Applied a {direction} of {pct:g}% on the budget-moving lines, within the step limit. "
-                      f"Every line stays inside its envelope and the campaign remainder. The insertion orders "
-                      f"and line items were rebuilt from the new budgets."),
-            "layers": {"observed": ["O-01 and A-99 (budget remaining) are unchanged."],
-                       "analysed": ["Envelope bounds (A-*c) were applied to each line."],
-                       "proposed": [f"Planner-requested {direction} {pct:g}%."],
-                       "justified": ["The request is capped at 20% per change (G-10), so the plan stays auditable."]},
-            "regenerate_plan": True,
-            "plan": {"insertion_orders": orders, "actions": body["actions"], "projections": body["projections"],
-                     "layers": body["layers"]},
-        }
-    return {
-        "reply": (f"Current proposal: {current['summary']} The tracking, pacing and KPI logic is in the "
-                  f"analysed layer. Ask for a change in percent (for example 'reduce shift by 5%') to regenerate."),
-        "layers": {"observed": ["O-01 and the campaign folder files."],
-                   "analysed": ["Pacing %, KPI index and quadrant per line (see the analysed layer)."],
-                   "proposed": [current["summary"]],
-                   "justified": current["justified"]["reasoning"][:3]},
-        "regenerate_plan": False,
-        "plan": None,
-    }
+    message = payload["user_message"]
+    lines = payload["analysis_to_date"]["line_items"]
+    match = _CHANGE.search(message)
+    layers = {"observed": [f"current plan version {payload['current_plan']['version']}"],
+              "analysed": [], "proposed": [], "justified": []}
+    if match:
+        verb, words, pct = match.group(1).lower(), match.group(2).lower(), float(match.group(3)) / 100
+        tokens = [t for t in re.split(r"[^a-z0-9]+", words) if len(t) > 2]
+        target = next((l for l in lines if all(t in l["name"].lower() for t in tokens)), None) \
+            or next((l for l in lines if any(t in l["name"].lower() for t in tokens)), None)
+        if target:
+            sign = 1 if verb in ("increase", "raise", "boost") else -1
+            body = build_body(payload, {target["line_item_id"]: sign * pct}, planner_note=message)
+            layers["proposed"] = [f"{verb} {target['name']} by {pct:.0%}, rebalanced across the other lines"]
+            layers["justified"] = ["planner instruction, applied within the remaining budget"]
+            return {"reply": f"Done: {target['name']} {verb}d by {pct:.0%} of its remaining budget; the other lines "
+                             f"were rebalanced so the plan still adds to the remaining budget.",
+                    "layers": layers, "regenerate_plan": True, "plan": body}
+    if re.search(r"\b(no change|keep (the )?baseline|keep everything)\b", message, re.I):
+        payload = json.loads(json.dumps(payload))
+        payload["analysis_to_date"]["code_signal"] = "no_need"
+        body = build_body(payload, planner_note=message)
+        layers["proposed"] = ["baseline allocation kept"]
+        return {"reply": "Understood: the baseline allocation is kept for the remaining days.", "layers": layers,
+                "regenerate_plan": True, "plan": body}
+    c = payload["analysis_to_date"]["campaign"]
+    layers["analysed"] = [f"pacing {c['pacing_pct']}%", f"remaining {c['remaining_budget']:,.0f}"]
+    layers["justified"] = payload["current_plan"].get("reasoning", [])[:3]
+    return {"reply": (f"The current proposal is version {payload['current_plan']['version']} "
+                      f"({payload['current_plan']['verdict']}). Campaign pacing is {c['pacing_pct']}% with "
+                      f"{c['remaining_budget']:,.0f} left. Ask me to 'increase <line item> by N%' to change it."),
+            "layers": layers, "regenerate_plan": False, "plan": None}
 
 
 def respond(payload: dict) -> str:
     if payload.get("task") == "optimization_plan":
         return json.dumps(build_body(payload), ensure_ascii=False)
     if payload.get("task") == "optimization_chat":
-        answer = respond_chat(payload)
-        return json.dumps(answer, ensure_ascii=False)
+        return json.dumps(respond_chat(payload), ensure_ascii=False)
     raise ValueError("unknown task")

@@ -38,10 +38,41 @@ def plan_payload(ref: dict, brief_text: str, playbook_text: str, cfg: StrategyCo
         "media_brief_text": brief_text,
         "playbook": {"file": ref["playbook"]["file"], "text": playbook_text},
         "historical_memory": {"match_basis": ref["memory"]["basis"], "domains": ref["memory"]["domains"],
+                              "benchmark_computed_by_code": ref["memory"].get("benchmark"),
                               "campaigns": _memory_for_prompt(ref["memory"]["campaigns"])},
-        "output_contract": "Return one JSON object with the keys of strategy_plan.v2 exactly as the system prompt "
-                           "shows. Percentages only; code computes every amount.",
+        "output_contract": "Return one JSON object with the keys shown in the system prompt. No line items in this "
+                           "answer. Percentages only; code computes every amount.",
     }
+
+
+def line_items_payload(ref: dict, brief_text: str, playbook_text: str, cfg: StrategyConfig, body: dict,
+                       preview: dict, previous: list[dict] | None = None) -> dict:
+    """Second call: one slot per line item of every insertion order, with the decided percent and budget."""
+    slots = [{"io_key": key, "slot": n + 1, "io_share_of_total_pct": preview[key]["pct"],
+              "io_budget": preview[key]["budget"]}
+             for key in cfg.io_keys for n in range(cfg.lines_per_io)]
+    payload = {
+        "task": "strategy_line_items",
+        "prompt_version": PROMPT_VERSION,
+        "brief_profile_read_by_code": {k: v for k, v in ref["profile"].items() if k != "sources"},
+        "total_budget": ref["total_budget"],
+        "media_brief_text": brief_text,
+        "insertion_orders": [{"io_key": key, "share_of_total_pct": preview[key]["pct"],
+                              "budget": preview[key]["budget"],
+                              "why_this_order": (body.get("matrix_justification") or {}).get(key)}
+                             for key in cfg.io_keys],
+        "slots_to_fill": slots,
+        "plan_summary": ((body.get("layers") or {}).get("proposed") or {}).get("summary"),
+        "playbook": {"file": ref["playbook"]["file"], "text": playbook_text},
+        "historical_memory": {"campaigns": [{k: c.get(k) for k in ("campaign_id", "brand_name", "subdomain",
+                                                                    "objective", "kpi_results", "learnings")}
+                                            for c in ref["memory"]["campaigns"]]},
+        "output_contract": f"Return {{\"line_items\": [...]}} with exactly {len(slots)} items, one per slot, in "
+                           "slot order.",
+    }
+    if previous:
+        payload["previous_line_items"] = previous
+    return payload
 
 
 def current_plan_for_prompt(plan: dict) -> dict:
@@ -68,6 +99,7 @@ def chat_payload(ref: dict, brief_text: str, playbook_text: str, cfg: StrategyCo
     payload["current_plan"] = current_plan_for_prompt(current)
     payload["history"] = history
     payload["user_message"] = message
-    payload["output_contract"] = ("Return {reply, layers, regenerate_plan, plan}. plan is the full strategy_plan.v2 "
-                                  "body when regenerate_plan is true, else null.")
+    payload["output_contract"] = ("Return {reply, layers, regenerate_plan, plan}. plan is the strategy_plan.v2 body "
+                                  "without line items when regenerate_plan is true, else null. Code regenerates the "
+                                  "line items for the new matrix.")
     return payload

@@ -16,8 +16,8 @@ from strategy_svc.services import mock_responder
 from strategy_svc.services.config import strategy_config
 from strategy_svc.services.context import load_playbook
 from strategy_svc.services.memory import fetch, load_memory
-from strategy_svc.services.payload import plan_payload
-from strategy_svc.services.plan import assemble, body_errors, checks, normalise_pct, split_amount
+from strategy_svc.services.payload import line_items_payload, plan_payload
+from strategy_svc.services.plan import assemble, body_errors, checks, matrix_preview, normalise_pct, split_amount
 
 from api_helpers import DS01_BRIEF
 
@@ -45,7 +45,12 @@ def ref(brief):
 @pytest.fixture(scope="module")
 def body(brief, ref):
     payload = json.loads(json.dumps(plan_payload(ref, brief.text(), ref["_playbook_text"], CFG), default=str))
-    return json.loads(mock_responder.respond(payload))
+    body = json.loads(mock_responder.respond(payload))
+    preview = matrix_preview(body, ref["total_budget"], CFG)
+    second = line_items_payload(ref, brief.text(), ref["_playbook_text"], CFG, body, preview)
+    assert len(second["slots_to_fill"]) == 18
+    body["line_items"] = json.loads(mock_responder.respond(json.loads(json.dumps(second, default=str))))["line_items"]
+    return body
 
 
 def test_every_worksheet_becomes_one_data_frame(brief):
@@ -87,6 +92,8 @@ def test_memory_has_50_campaigns_and_fetches_by_domain():
     fmcg = fetch(rows, {"domain": "FMCG", "subdomain": None}, "Northwind Snacks", 15)
     assert fmcg["domains"] == ["FMCG"] and len(fmcg["campaigns"]) == 8
     assert fmcg["campaigns"][0]["subdomain"] == "Snacks"          # named in the brief text, so ranked first
+    bench = fmcg["benchmark"]["all_fetched"]
+    assert bench["campaigns"] == 8 and abs(sum(bench["channel_totals_pct"].values()) - 100) < 0.1
     banking = fetch(rows, {"domain": "Banking", "subdomain": None}, "", 15)
     assert banking["domains"] == ["Financial services"]
     none = fetch(rows, {"domain": "Entertainment", "subdomain": None}, "Atlas Streaming", 15)
@@ -154,3 +161,41 @@ def test_workbook_has_the_brief_sheets_plus_two(brief, ref, body):
     lines = book[LINES_SHEET]
     assert lines.max_row == 20                                        # header, 18 lines, total
     assert round(lines.cell(row=20, column=10).value, 2) == 235300
+
+
+def test_reply_layers_in_the_plan_shape_are_flattened():
+    from strategy_svc.services.chat import normalise_reply
+    answer = normalise_reply({"reply": "ok", "regenerate_plan": False, "plan": None,
+                              "layers": {"observed": "one fact", "analysed": [],
+                                         "proposed": {"summary": "s", "highlights": ["a", "b"]},
+                                         "justified": [{"why": "because"}]}})
+    assert answer["layers"]["observed"] == ["one fact"]
+    assert answer["layers"]["proposed"] == ["summary: s", "highlights: a. b."]
+    assert answer["layers"]["justified"] == ["because."]
+
+
+def test_planner_totals_are_applied_exactly(body):
+    from strategy_svc.services.plan import apply_requested_totals
+    changed = json.loads(json.dumps(body))
+    changed["requested_channel_totals"] = {"search": 25, "social": 40, "programmatic": 35}
+    assert apply_requested_totals(changed, CFG)
+    rows = {c: sum(changed["matrix_pct"][c].values()) for c in CFG.channels}
+    assert {c: round(v, 6) for c, v in rows.items()} == {"search": 25, "social": 40, "programmatic": 35}
+
+
+def test_slot_justifications_are_joined_into_sentences():
+    from strategy_svc.services.plan import as_text, sentences
+    text = as_text({"role": "Leads awareness", "evidence": "HM-2025-001 showed it.", "measurement": "Judged on vCPM"})
+    assert text == "Leads awareness. HM-2025-001 showed it. Judged on vCPM."
+    assert sentences(text) == 3
+
+
+def test_matrix_rows_come_out_exactly_as_requested():
+    from strategy_svc.services.plan import matrix_pct
+    raw = {"search": {"awareness": 3.333, "consideration": 13.334, "conversion": 8.333},
+           "social": {"awareness": 20, "consideration": 13.333, "conversion": 6.667},
+           "programmatic": {"awareness": 17.5, "consideration": 11.667, "conversion": 5.833}}
+    pct = matrix_pct(raw, CFG)
+    rows = {c: round(sum(pct[f"{c}_{s}"] for s in CFG.stages), 2) for c in CFG.channels}
+    assert rows == {"search": 25.0, "social": 40.0, "programmatic": 35.0}
+    assert round(sum(pct.values()), 2) == 100
