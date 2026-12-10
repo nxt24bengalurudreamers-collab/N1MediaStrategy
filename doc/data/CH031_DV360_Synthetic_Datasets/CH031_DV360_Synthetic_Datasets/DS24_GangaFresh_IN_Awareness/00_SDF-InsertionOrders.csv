@@ -1,0 +1,3 @@
+Io Id,Campaign Id,Name,Timestamp,Status,Io Type,Pacing,Pacing Rate,Pacing Amount,Frequency Enabled,Frequency Exposures,Frequency Period,Frequency Amount,Kpi Type,Kpi Value,Budget Type,Budget Segments,Auto Budget Allocation,Billable Outcome
+29727528,39392420,GGF_IN_UF_UpperFunnelReach_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,Video completion rate,0.913,Amount,(2740000.00; 11/04/2026; 12/03/2026; ; ;);,FALSE,Impression
+83652777,39392420,GGF_IN_RX_ReachExtension_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPV,0.592,Amount,(2480000.00; 11/04/2026; 12/03/2026; ; ;);,FALSE,Impression

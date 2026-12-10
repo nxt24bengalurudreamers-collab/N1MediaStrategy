@@ -1,0 +1,5 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-05 00:05:00 UTC,Insertion Order,86581636,SKB_JP_UF_UpperFunnelReach_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-05 00:05:00 UTC,Insertion Order,71355665,SKB_JP_RX_ReachExtension_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-26 09:12:00 UTC,Insertion Order,86581636,SKB_JP_UF_UpperFunnelReach_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-27 14:40:00 UTC,Creative,791016248,SKB_CTV_30sTV_1920x1080_v1,Click-through URL,...?utm_campaign=skb,...?utm_campaign=skb&utm_content=v1,adops.r@agency.example
