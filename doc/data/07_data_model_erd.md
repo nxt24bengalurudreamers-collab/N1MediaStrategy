@@ -145,3 +145,7 @@ Polymorphic links (`approvals`, `pushbacks`, `feedback_ratings`, `reasoning_trac
 - Whether `daily_performance` holds one row per line item per day only, or per dimension (creative, geo, device). V1: per line item per day. Dimensions go in V2 tables.
 - Whether `channel_allocations` needs a version history. V1: `strategy_recommendations.version` only.
 - Retention periods for `dataset_files`, `reasoning_traces` and `llm_calls` (CSV Q-022).
+
+## V1 demo tables (2026-12-10)
+
+The V1 demo uses one control store with `environment_id` on every tenant table. The tables are `environments`, `users`, `sessions`, `uploads`, `runs`, `plan_versions`, `chat_messages`, `reasoning_traces`, `llm_calls`, `approvals`, `feedback_ratings` and `audit_events`. Columns, primary and foreign keys, check constraints and indexes are in `architecture/12_v1_demo_build_spec.md` section 12. The migration is `platform_svc/migrations/0001_v1.sql`. The plan document stored in `plan_versions` is described in `data/plan_json_contract_v1.md`.

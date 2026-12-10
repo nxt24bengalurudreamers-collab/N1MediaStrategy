@@ -67,3 +67,18 @@ Every folder has a README that says what belongs in it and what does not. Start 
 | Domain questions | 40 in CSV, awaiting answers |
 | Decisions | D-001 to D-019, all `Proposed` or `Open` |
 | Product code | Not started (Phase 2) |
+
+## V1 demo: run locally
+
+Run these from the repository root in PowerShell (once, then each time):
+
+```powershell
+scripts\setup_local.ps1
+scripts\run_backend.ps1
+scripts\run_frontend.ps1
+```
+
+- The API runs on http://127.0.0.1:8000 and the UI on http://127.0.0.1:5190.
+- Demo sign-in names: `admin` (platform admin), `nike.admin`, `nike.planner`, `target.admin`, `target.planner`. Their passwords are generated into `.env` by the setup script. `.env` is git-ignored.
+- Tests: `.venv\Scripts\python.exe -m pytest tests -q`. They use the mock LLM and their own database.
+- The design is in `doc/architecture/12_v1_demo_build_spec.md`. The plan document is in `doc/data/plan_json_contract_v1.md`.

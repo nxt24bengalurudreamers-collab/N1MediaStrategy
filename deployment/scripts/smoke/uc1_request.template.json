@@ -1,0 +1,16 @@
+{
+  "project_id": "REPLACED_BY_SCRIPT",
+  "dataset_version_id": "REPLACED_BY_SCRIPT",
+  "objective": "awareness",
+  "primary_kpi_code": "vcpm",
+  "budget": {"amount": "5220000.00", "currency": "INR", "basis": "net"},
+  "flight": {"start": "2026-11-04", "end": "2026-12-03"},
+  "markets": ["IN"],
+  "constraints": {
+    "min_channel_spend": "100000.00",
+    "max_channel_share": "0.45",
+    "blocked_channels": ["TikTok"],
+    "frequency_cap_weekly": 5,
+    "brand_safety": {"unsafe_max": 0.005, "ivt_max": 0.02}
+  }
+}

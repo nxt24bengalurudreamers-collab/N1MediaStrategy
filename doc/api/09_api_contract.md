@@ -172,3 +172,7 @@ In V1 these are synchronous calls. Names are fixed now so the V2 move to a queue
 - Additive changes (new optional fields, new endpoints) stay in `v1`.
 - Breaking changes create `v2` alongside. `v1` stays for at least one release.
 - Every response includes `api_version`.
+
+## V1 demo endpoints (2026-12-10)
+
+The V1 demo implements a smaller set of paths, grouped as in this file: `/api/platform/v1` (auth, environments, session, use cases, uploads, feedback, admin), `/api/strategy/v1` and `/api/optimization/v1` (runs, plan, versions, chat, approval preview, approval, export; optimization also has `pivots`). The V1 paths and payloads are in `architecture/12_v1_demo_build_spec.md` section 11. The error envelope in this file is the one used. Where the full contract above differs (for example `dataset-versions` in the earlier design), the V1 demo uses `uploads`, and the difference is recorded here until the V2 contract is approved.

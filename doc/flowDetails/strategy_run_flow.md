@@ -1,54 +1,65 @@
-# Flow — Strategy run (UC-1)
+# Flow — Strategy run (V1 demo)
 
-Status: **Proposal for Gate A.** Diagram: `doc/flowDetails/strategy_run_flow.drawio`. Containers: `frontend_svc`, `platform_svc`, `strategy_svc`.
+Status: **Proposal under Gate A waiver D-028.** Diagram: `doc/flowDetails/strategy_run_flow.drawio`. Build spec: `doc/architecture/12_v1_demo_build_spec.md` sections 4, 7.1, 7.3, 7.4 and 11. Contract: `doc/data/plan_json_contract_v1.md`. Containers: `frontend_svc`, `platform_svc`, `strategy_svc`.
 
 ## Trigger
 
-Planner submits a strategy request in the UI and clicks "Run strategy".
+A planner in the Strategy tab chooses a use case, picks an Excel brief from their computer, and clicks **Upload and run**.
 
 ## Steps
 
 | # | UI action | API (method, path) | Handler and service | Writes | Reads |
 |---|---|---|---|---|---|
-| 1 | Upload IO workbook and planning references | `POST /api/platform/v1/dataset-versions` | platform: dataset upload service | `platform.dataset_versions`, `platform.dataset_files`, `platform.pii_scan_results`, `platform.audit_events` | Object store |
-| 2 | See validation result | `GET /api/platform/v1/dataset-versions/{id}` | platform | — | `platform.dataset_versions` |
-| 3 | Create request | `POST /api/strategy/v1/requests` | strategy: request service | `strategy.strategy_requests`, `platform.audit_events` | `platform.projects`, `platform.dataset_versions` |
-| 4 | Click Run | `POST /api/strategy/v1/requests/{id}/runs` (202) | strategy: run orchestrator | `strategy.strategy_runs` (queued) | — |
-| 5 | Extract brief fields | (internal) | Brief extractor (IO parse in code; text via LLM) | `platform.reasoning_traces` (observed), `platform.llm_calls` | `platform.dataset_files` (object store) |
-| 6 | Check constraints and budget | (internal) | Constraint checker, G-01 and G-02 | `platform.guardrail_violations` (if any) | `strategy.strategy_requests` |
-| 7 | Check availability | (internal) | Availability checker (rules) | `platform.reasoning_traces` (analysed) | Market and channel config |
-| 8 | Cost channels | (internal) | Costing engine (formulas) | `strategy.channel_allocations` (projected fields), `platform.reasoning_traces` (analysed) | Rate assumptions (config) |
-| 9 | Propose mix and flighting | (internal) | Mix proposer (LLM) | `strategy.flighting_plan`, `strategy.strategy_recommendations` (draft), `platform.reasoning_traces` (proposed, justified), `platform.llm_calls` | — |
-| 10 | Validate output | (internal) | Grounding check (G-15), budget sum (G-01), layer completeness (G-08) | `strategy.strategy_runs` → `succeeded` or `needs_review` | — |
-| 11 | View four layers | `GET /api/platform/v1/runs/{trace_id}/traces` | platform | — | `platform.reasoning_traces` |
-| 12 | Pushback on a layer (optional) | `POST /api/platform/v1/pushbacks` then `POST /api/strategy/v1/runs/{run_id}/rerun` | platform: pushback service; strategy: re-run | `platform.pushbacks`, `strategy.strategy_runs` (new, with `parent_run_id`) | Original run |
-| 13 | Submit for approval | `POST /api/strategy/v1/recommendations/{id}/submit` | strategy → platform approvals | `platform.approvals` (pending), `strategy.strategy_recommendations` (pending_approval) | Approval matrix |
-| 14 | Approver decides | `POST /api/platform/v1/approvals/{id}/decision` | platform: approval service | `platform.approvals`, `strategy.strategy_recommendations` (approved or rejected), `platform.audit_events` | — |
-| 15 | Export final plan as Excel (after approval) | `GET /api/strategy/v1/runs/{run_id}/export?format=xlsx` | strategy: plan writer (`FEATURE_EXPORT_XLSX`) | `platform.audit_events` (export event) | `strategy.strategy_recommendations` (approved only) |
-| 16 | Rate the run | `POST /api/platform/v1/feedback` | platform | `platform.feedback_ratings` | — |
+| 1 | Upload brief | `POST /api/platform/v1/uploads` (multipart `file`, `use_case_id`) | platform: upload, PII scan | `uploads` (sha256, pii_status, pii_findings), `audit_events` (`upload_stored` or `pii_blocked`) | Local form. Writes the file to the object store: `<env>/strategy/input/<upload_id>/` |
+| 2 | Start run | `POST /api/strategy/v1/runs` (202) | strategy: run engine, background thread | `runs` (status `queued`, stages), `audit_events` (`run_started`) | `uploads`, `demo_use_cases.json` |
+| 3 | Watch stages | `GET /api/strategy/v1/runs/{run_id}` (polled every second) | platform: run engine | — | `runs.stages_json` |
+| 4 | Extracting text | (internal, stage `extracting_text`) | `platform_svc.brief`: parse IO Summary, Insertion Orders, Line Items, Guardrails by label; check IO and line budgets reconcile (G-01) | `runs.params_json` (brief, reference, priors) | Object store input file |
+| 5 | Calling LLM | (internal, stage `calling_llm`) | `platform_svc.llm`: provider from `LLM_PROVIDER`, fallback from `LLM_FALLBACK_PROVIDER` | `llm_calls` (provider, model, latency, status, fallback), `<env>/strategy/output/<run_id>/llm/` (prompt and response) | Prompt `strategy_svc/prompts/strategy_plan.md`; payload is aggregated facts only |
+| 6 | Parsing LLM output | (internal, stage `parsing_llm_output`) | JSON extract, assemble document in code, schema check. One repair retry | `llm_calls` (repair call, if any) | `platform_svc/schemas/plan_schema_v1.json` |
+| 7 | Validating | (internal, stage `validating`) | Budget sums, IO and line reconciliation, flight dates, identifiers (brief ids or `PROP-`) | `plan_versions` (version 1, `valid`, `validation_json`), `reasoning_traces` (four layers) | — |
+| 8 | Saved | (internal, stage `saved`) | Writes plan JSON | `<env>/strategy/output/<run_id>/plan_v1.json`; `runs.status` = `succeeded` | — |
+| 9 | View plan and versions | `GET /api/strategy/v1/runs/{run_id}/plan`, `GET .../versions` | strategy: run engine | — | `plan_versions`, object store |
+| 10 | Ask or change in chat | `POST /api/strategy/v1/runs/{run_id}/chat` (`{message}`) | strategy: chat. Reasoning-only reply, or a regenerated plan body that goes through steps 6 and 7 | `chat_messages` (user and assistant, four layers), `plan_versions` (new version, if regenerated), `llm_calls`, `audit_events` (`chat_turn`) | `chat_messages` (last 10), current plan |
+| 11 | Preview approval | `POST /api/strategy/v1/runs/{run_id}/approval/preview` | platform | — | latest valid plan |
+| 12 | Approve | `POST /api/strategy/v1/runs/{run_id}/approval` (`{plan_version, decision: "approve"}`, 201) | platform: approval; strategy: Excel writer | `approvals` (plan_version, plan sha256, approved_by), `runs.approval_status` = `approved`, object store `<env>/strategy/output/<run_id>/final_plan_<run_id>.xlsx`, `audit_events` (`plan_approved`, `export_created`) | latest valid plan |
+| 13 | Download | `GET /api/strategy/v1/runs/{run_id}/export` | platform (`export_downloaded` audit) | `audit_events` (`export_downloaded`) | Excel file |
+| 14 | Rate the run (optional) | `POST /api/platform/v1/feedback` (`{run_id, rating 1 to 5, comment}`, 201) | platform | `feedback_ratings`, `audit_events` (`feedback_recorded`) | `runs` (must be in env) |
 
 ## Decision gates
 
 | Gate | Yes | No |
 |---|---|---|
-| Brief fields complete? | Continue to step 6 | Stop with `VALIDATION_FAILED`; list missing fields |
-| Budget and constraints satisfied (G-01, G-02)? | Continue to step 7 | Stop with `BUDGET_EXCEEDED` or `GUARDRAIL_BLOCKED`; show the rule; offer re-run with new budget |
-| Channel available in market (G-18)? | Keep channel | Drop channel; explain in layer 2 |
-| Minimum spend met for lead and support roles (G-03)? | Keep | Warning; drop with explanation |
-| Output valid JSON and grounded (G-15)? | Succeeded | One retry; then `needs_review` with raw output in trace |
-| Pushback open? | Block submission (`STATE_CONFLICT`) | Submission allowed |
+| Upload contains direct identifiers? (PII scan) | Continue (stored clean) | `422 PII_BLOCKED`, columns named, upload not stored, audit `pii_blocked` |
+| File under `_answer_key`? | — | `422 ANSWER_KEY_FILE_REJECTED` |
+| Brief has the required sheets and labels? | Continue | `run failed` with `BRIEF_INVALID` at `extracting_text` |
+| IO budgets add to total; line budgets add to IO (G-01)? | Continue | `run failed` with `BUDGET_MISMATCH` |
+| Output is valid JSON and passes the schema? | Continue | One repair retry; if still invalid, `run needs_review` with `LLM_INVALID_OUTPUT` |
+| Allocated ≤ budget total? | Continue | Version saved as invalid, `run needs_review` with `BUDGET_EXCEEDED` |
+| Identifiers all from the brief (or `PROP-`)? | Continue | Version saved as invalid, `needs_review` with `GROUNDING_FAILED` |
+| Chat change makes a valid version? | New version, `run succeeded` | Version saved as invalid, `run needs_review`; the planner is told why |
+| Latest version valid and run `succeeded` at approval? | Approve | `409 STATE_CONFLICT`; or `409 STALE_PLAN_VERSION` if a newer version exists |
 
 ## Error exits
 
 | Error | Caller-visible shape | Retry |
 |---|---|---|
-| `LLM_TIMEOUT` / `LLM_PROVIDER_ERROR` | Run `failed`, `error_code` set, error envelope on status | Manual retry button |
-| `LLM_INVALID_OUTPUT` | Run `needs_review` | Pushback or re-run |
-| `LLM_COST_CAP` | Run `failed` with partial trace | Raise cap in config (admin) |
-| Dataset rejected | At step 1, `DATASET_REJECTED` with checks | Re-upload |
+| `PII_BLOCKED` | `422` envelope with `details.columns` | Remove the identifiers and upload again |
+| `FILE_TYPE_NOT_ALLOWED` | `422` | Upload the accepted type |
+| `BRIEF_INVALID`, `BUDGET_MISMATCH` | Run `failed` with code and message | Fix the brief and upload again |
+| `LLM_TIMEOUT`, `LLM_PROVIDER_ERROR`, `LLM_NOT_CONFIGURED` | Run `failed` (`calling_llm`); chat returns `502` and the plan is unchanged | Run again or change provider; fallback applies only if `LLM_FALLBACK_PROVIDER` is set, and is labelled `fallback=true` |
+| `LLM_INVALID_OUTPUT` | Run `needs_review` | Ask in chat or run again |
+| `STATE_CONFLICT` | `409` | Wait until the run is ready |
+| `STALE_PLAN_VERSION` | `409` | Review the latest version and approve it |
+| `APPROVAL_REQUIRED` | `409` on export | Approve first |
+
+## Background and state
+
+- The run executes in a background thread started by step 2. The API returns `202` at once.
+- Stage state is written to `runs.stages_json` at each change. The UI polls it. A process restart in V1 leaves a run `running`; re-run from the upload (see open items).
+- Chat is synchronous. It is refused (`409`) while the run is `queued` or `running`.
 
 ## Not verified in V1
 
-- Behaviour with several runs in parallel on one request.
-- Actual provider latency for the proposal step (mock in local).
-- Quality of the mix proposals against SME expectations (Phase 3 validation).
+- Behaviour with the live Dentsu or Bedrock endpoint (the demo uses the mock provider; `LLM_PROVIDER=mock`).
+- Quality of the split against an SME playbook (Q-058).
+- Several runs in parallel on the same upload.

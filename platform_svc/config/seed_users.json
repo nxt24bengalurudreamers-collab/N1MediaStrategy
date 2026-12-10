@@ -1,0 +1,10 @@
+{
+  "_note": "Passwords are never stored here. Each entry names the environment variable that holds its password (set in the git-ignored .env file).",
+  "users": [
+    { "username": "admin", "role": "admin", "environment_id": null, "password_env": "SEED_PASSWORD_ADMIN" },
+    { "username": "nike.admin", "role": "admin", "environment_id": "nike", "password_env": "SEED_PASSWORD_NIKE_ADMIN" },
+    { "username": "nike.planner", "role": "end_user", "environment_id": "nike", "password_env": "SEED_PASSWORD_NIKE_PLANNER" },
+    { "username": "target.admin", "role": "admin", "environment_id": "target", "password_env": "SEED_PASSWORD_TARGET_ADMIN" },
+    { "username": "target.planner", "role": "end_user", "environment_id": "target", "password_env": "SEED_PASSWORD_TARGET_PLANNER" }
+  ]
+}

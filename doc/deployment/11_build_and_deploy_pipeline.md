@@ -1,174 +1,196 @@
 # 11 — Build and Deploy Pipeline
 
-Status: **Proposal for Gate A.** No Terraform or workflow file is written until the product owner approves this document, `10_cloud_deployment_plan.md` and decision D-024 (I-02, I-26). Flow: `doc/flowDetails/build_deploy_flow.drawio` (diagram) and `doc/flowDetails/build_deploy_flow.md` (step table).
+Status: **Accepted for the deployment area** (product owner approval, 2026-12-10, decisions D-024 to D-027). This approval covers deployment only. Product code still waits for the product owner's "start" and Gate A on the product contract (I-02). Flow: `doc/flowDetails/build_deploy_flow.drawio` (diagram) and `doc/flowDetails/build_deploy_flow.md` (step table).
 
-Folder name: the contract uses `deployement/` (C-03 open). On disk the folder currently exists as `deployment/`. Paths below use the contract name until the product owner decides.
+Code: `deployment/` (D-026). Infrastructure: `deployment/infra/aws/` and `deployment/infra/gcp/`. Pipeline scripts: `deployment/pipelines/`. Workflows: `.github/workflows/`. Written, but not yet run in a cloud account. Nothing has been pushed to GitHub.
 
 ## 1. Scope
 
 | In V1 | Not in V1 |
 |---|---|
-| Tests and image build on every change | Production (`prod`, see `10_...` section 3) |
-| Push of four images to ECR, tagged with the git commit | Write-back to ad platforms (D-004) |
-| Database migrations per schema, before deploy | Blue/green or canary releases |
-| Deploy to `dev` on every push to `main` | Multi-region or disaster recovery |
-| Manual promotion of the same image tag to `demo` | Self-hosted runners (see Q-047) |
-| Rollback to a previous image tag | Automatic promotion from `dev` to `demo` |
-| Terraform plan on pull request; manual apply for `dev` and `demo` | Applying infrastructure on push |
+| Tests and pack checks on every pull request and on every push to `main` | Production (`prod`, `10_...` section 3) |
+| Build and push of four images, tagged with the 12-character commit SHA | Write-back to ad platforms (D-004) |
+| Scan gate on push | Blue/green or canary releases |
+| Three schema migrations before deploy | Multi-region or disaster recovery |
+| Deploy to `dev` on every push to `main` | Automatic promotion from `dev` to `demo` |
+| Manual promotion of a tag live in `dev` to `demo`, behind a reviewer | Self-hosted runners (Q-047) |
+| Rollback to an earlier tag | Kubernetes |
+| Terraform plan on pull request; manual plan and apply per environment | Applying infrastructure on push |
 
 ## 2. Principles
 
-1. **Build once, promote the same image.** `dev` and `demo` run identical images. Only environment variables and sizes differ (`10_...` section 1).
-2. **Immutable tags.** Image tag = first 12 characters of the git commit SHA. ECR tags are immutable. No `latest` tag.
-3. **No long-lived AWS keys.** GitHub Actions assumes an IAM role through OpenID Connect (`id-token: write`). The role trust is limited to this repository and the GitHub Environment named in the job.
-4. **Infrastructure is not applied by a push.** Terraform plan runs on pull request; apply needs a manual run and an environment reviewer.
-5. **Config by environment variables (I-09).** GitHub Environment variables hold non-secret values. Real secrets stay in AWS Secrets Manager and are read by the ECS task role, never stored in GitHub.
-6. **Workflows are thin.** Logic lives in scripts under `deployement/pipelines/` and `deployement/scripts/`. Files under `.github/workflows/` only call those scripts (`.github/workflows/README.md`).
-7. **Fail closed.** Any failed gate stops the run. Nothing is promoted past a failed gate.
+1. **Build once, promote the same image.** `dev` and `demo` run identical images. Only variables and sizes differ (`10_...` section 1).
+2. **Immutable tags.** Tag = first 12 characters of the commit SHA. Registry tags are immutable. No `latest`.
+3. **Cloud chosen per environment (D-025).** The GitHub Environment variable `CLOUD_PROVIDER` is `aws` or `gcp`. Both clouds implement the same contract: same images, same migration command, same health paths, same smoke test.
+4. **No stored cloud keys.** GitHub Actions gets short-lived credentials through OpenID Connect: an AWS IAM role, or Google Workload Identity Federation. No access key or service-account key is created.
+5. **Infrastructure is never applied by a push.** Terraform plan runs on pull request (format and validate only) and on manual request (plan). Apply uses the saved plan from the plan job, after a reviewer approves.
+6. **Config by environment variables (I-09).** GitHub Environment variables hold non-secret values. Secret values stay in AWS Secrets Manager or Google Secret Manager and are read by the runtime identity.
+7. **Thin workflows.** Logic lives in `deployment/pipelines/*.sh`. Workflows call those scripts with `bash`.
+8. **Fail closed.** Any failed gate stops the run. A container without tests, a missing Dockerfile, a missing harness, or a missing smoke step makes the pipeline fail. It never passes silently.
 
-## 3. Workflow files
+## 3. Workflows (as written)
 
-| File | Trigger | Runs | Purpose | Human gate |
+| File | Trigger | Gates | Environment | Notes |
 |---|---|---|---|---|
-| `.github/workflows/ci.yml` | `pull_request` on any branch | GitHub-hosted runner | Lint, unit and API tests, build images (no push) | None |
-| `.github/workflows/deploy-dev.yml` | `push` to `main` | GitHub-hosted runner | Tests, build, push to ECR, migrate, deploy to `dev`, smoke test | None (automatic) |
-| `.github/workflows/deploy-demo.yml` | `workflow_dispatch` with input `image_tag` | GitHub-hosted runner | Migrate, deploy, smoke test on `demo` using an existing tag | GitHub Environment `demo` reviewer |
-| `.github/workflows/infra.yml` | `pull_request` touching `deployement/infra/**` (plan); `workflow_dispatch` with `env` and `action=apply` | GitHub-hosted runner | Terraform fmt, validate, plan; apply on request | Environment reviewer for apply |
+| `ci.yml` | `pull_request` | G1 | none | Tests and pack checks. No cloud access, no push |
+| `deploy-dev.yml` | `push` to `main`; manual `workflow_dispatch` with `image_tag` and `run_migrations` | G1 to G7 (push); G5 to G7 (manual) | `dev` (no reviewer) | Manual run redeploys or rolls back a given tag |
+| `deploy-demo.yml` | `workflow_dispatch` with `image_tag` and `mode` (`promote` or `rollback`) | G9, then G8 (reviewer), G5 to G7 | `dev` for the check, `demo` for the deploy | Promote runs migrations. Rollback does not |
+| `infra.yml` | `pull_request` touching `deployment/infra/**` (validate both clouds); `workflow_dispatch` with `env` and `action` (`plan` or `apply`) | G10 | `dev` or `demo` | Apply runs the saved plan. Reviewer approves plan and apply |
 
-`infra.yml` is added to the README list in `.github/workflows/README.md` when this design is approved. Its flow diagram is not drawn yet; it follows section 7 and is drawn after approval.
+## 4. Deploy steps (`deploy-dev.yml`; demo uses the same steps)
 
-## 4. Deploy steps (dev, and the same steps for demo)
+| Step | Script | Action | Cloud calls | Pass condition | Timeout |
+|---|---|---|---|---|---|
+| D1 Test | `test.sh` | Tests for each API container, frontend tests, pack checks | none | All green; `tests/` present; harness present | 30 min job |
+| D2 Build | `build_push.sh` | `docker build` each `<svc>_svc/Dockerfile`, tag with SHA | none | Build exit 0 | 90 min job |
+| D3 Push | `build_push.sh` | `docker push` to the registry | ECR `PutImage` (AWS) or Artifact Registry (GCP) | Push exit 0 | in job |
+| D4 Scan gate | `build_push.sh` | AWS: wait for ECR scan, read counts. GCP: wait `SCAN_WAIT_SECONDS` (default 300), read vulnerability list | ECR scan API; `gcloud artifacts docker images list-vulnerabilities` | No finding at or above `SCAN_FAIL_SEVERITY` | 10 min (AWS wait) |
+| D5 Migrate | `deploy.sh` | One run per schema: `platform`, `strategy`, `optimization`. Each uses its own service image with command `migrate` | AWS: register task revision, `RunTask`, wait stopped, check exit code. GCP: `jobs update`, `jobs execute --wait`, check `succeededCount` | Each run exit 0 | 10 min per run; no retry |
+| D6 Deploy | `deploy.sh` | Point all four services at the tag | AWS: register revision, `UpdateService`, `services-stable` wait (10 min). GCP: `services update --image` | Services ready | see G6 |
+| D7 Smoke | `smoke.sh` | Health of three APIs and frontend; UC-1 run and four-layer check; UC-2 (blocked, see section 11) | HTTPS to `SERVICE_URL` | All pass | 10 min poll |
+| D8 Record | all | Job summary lines (`GITHUB_STEP_SUMMARY`) | none | always | — |
 
-| Step | Action | Writes or calls | Pass condition | Timeout |
-|---|---|---|---|---|
-| D1 Test | Run unit and API tests for the four containers, then the pack checks against the answer keys (Phase 2 harness) | Runner only | All suites green | 20 min |
-| D2 Build | `docker build` for `platform_svc`, `strategy_svc`, `optimization_svc`, `frontend_svc` using each `Dockerfile`; tag with SHA | Runner only | Build exits 0 | 20 min |
-| D3 Push | `docker push` to ECR repository per service; ECR scan on push | ECR (4 repositories) | Push exits 0 | 10 min; 2 retries for network errors only |
-| D4 Scan gate | Read scan result; fail if any finding is at or above `ECR_SCAN_FAIL_SEVERITY` | ECR API (read) | No finding at or above threshold | 10 min wait for scan |
-| D5 Migrate | Run one ECS one-off task per schema (`platform`, `strategy`, `optimization`) with the new image; command `migrate --schema <name>` | ECS `RunTask`; RDS schema DDL (owner: each service's migration folder) | Each task exits 0 | 10 min per task; no automatic retry |
-| D6 Deploy | Register a new task definition revision with the image digest pinned; update each ECS service; circuit breaker with rollback on | ECS `RegisterTaskDefinition`, `UpdateService` | Services reach steady state | 15 min |
-| D7 Smoke | `GET /api/<svc>/health` on the four services through the ALB; submit one UC-1 and one UC-2 run on the dataset named by `SMOKE_DATASET_ID`; poll the run status | ALB HTTP; service API (`10_...` and `api/09_api_contract.md`) | Health 200 on all four; both runs complete; each result has the four layers (`05_...`, `14_...`) | 10 min; poll every 10 s |
-| D8 Record | Write the job summary: tag, image digests, environment, ALB URL, run ids | GitHub job summary | Always runs | — |
+Migrations run before services are updated. A failed migration stops the run, so live services keep the old image and the old schema. Migrations are forward-only and additive in V1 (`10_...` section 5).
 
-Migrations run before the services are updated. A failed migration stops the run, so live services keep the old image and old schema. Migrations are forward-only and additive in V1 (`10_...` section 5).
+## 5. Demo promotion (`deploy-demo.yml`)
 
-## 5. Demo promotion
+1. A team member starts the workflow with `image_tag` and `mode=promote`.
+2. Job `check` runs in the `dev` environment. It refuses unless the tag exists in the registry for all four containers and is the tag running in `dev` on all four services (G9).
+3. Job `deploy` waits for a reviewer on the `demo` environment (G8). The approval is recorded in GitHub deployment history (assumption A1).
+4. After approval: migrations, deploy and smoke test against `demo` (two tasks per service in demo, `10_...` section 3).
 
-1. A team member starts `deploy-demo.yml` with `image_tag` (the 12-character SHA).
-2. The job waits for a reviewer on GitHub Environment `demo` (approval recorded in GitHub deployment history).
-3. The job checks two rules before any change: the tag exists in ECR; the tag is the one currently running in `dev` (read from the `dev` ECS task definition). A tag that is not live in `dev` is refused.
-4. Steps D5 to D8 run against `demo` (two tasks per service, `10_...` section 3).
-
-Assumption A1: deployment approvals are recorded in GitHub. They are separate from the application `approvals` table, which governs recommendations to ad platforms (`13_hitl_pushback_approval.md`). Q-046 asks the product owner to confirm this.
+Rollback: `mode=rollback` skips the live-tag rule and skips migrations. The tag must still exist in the registry.
 
 ## 6. Rollback
 
-- Start `deploy-dev.yml` or `deploy-demo.yml` (manual dispatch for `dev`) with `image_tag` set to the previous tag and input `run_migrations=false`.
-- Migrations are not run on rollback. Schema changes are additive, so the older image runs on the newer schema.
-- ECS circuit breaker rolls a failed deploy back to the last steady task definition automatically (D6). The workflow then fails so the team sees it.
-- A failed smoke test (D7) does not roll back by itself. The team runs the rollback above (`runbooks/rollback.md`, to be written).
+- Demo: `deploy-demo.yml`, `mode=rollback`, `image_tag` = previous tag.
+- Dev: `deploy-dev.yml` by manual run, `image_tag` = previous tag, `run_migrations=false`.
+- Migrations are never rolled back. Schema changes are additive, so an older image runs on a newer schema.
+- AWS: the ECS deployment circuit breaker rolls a failed deploy back to the last steady revision (G6). GCP: Cloud Run keeps traffic on the previous revision until the new one is ready.
+- A failed smoke test (G7) does not roll back by itself. The team runs the rollback above (`deployment/runbooks/rollback.md`).
 
-## 7. Terraform layout and state
+## 7. Terraform
 
 | Item | Design |
 |---|---|
-| Path | `deployement/infra/modules/` (vpc, alb, ecs_service, rds, s3, ecr, secrets, logs, iam_oidc); `deployement/infra/envs/dev/` and `envs/demo/` (`main.tf`, `variables.tf`, `terraform.tfvars` with non-secret values, `backend.hcl`) |
-| Versions | `required_version` and provider versions pinned in `versions.tf` |
-| State | S3 bucket per account, versioning on, encryption on, block public access on. Key per environment: `dev/terraform.tfstate`, `demo/terraform.tfstate` |
-| Locking | S3 native lock file (`use_lockfile = true`), Terraform 1.10 or later |
-| Database password | RDS managed master password in Secrets Manager (`manage_master_user_password = true`), so no password value is written to state or git |
-| Secret containers | Terraform creates the Secrets Manager entries. Values for the LLM key and OIDC client secret are set once by the team, outside git, and recorded in `runbooks/rotate-secret.md` |
-| Plan | On pull request, `infra.yml` runs `fmt -check`, `validate` and `plan`, and posts the plan summary to the job summary |
-| Apply | `workflow_dispatch` with `env` and `action=apply`. Environment reviewer approves before the job runs. The job runs `plan` first and prints it. V1 accepts that the reviewer approves the run, not a saved plan file |
-| Outputs | ALB DNS name, ECR repository URLs, cluster and service names are printed in the job summary. The team copies them into GitHub Environment variables (section 8) |
-| Console changes | Not allowed. Record every change in Terraform (`infra/README.md`) |
+| Roots | `deployment/infra/aws/` and `deployment/infra/gcp/`. One root per cloud, no modules in V1 (D-027) |
+| Per environment | `envs/<env>.tfvars` (non-secret values) and `envs/<env>.backend.hcl` (state location). Environments are `dev` and `demo` |
+| Versions | Terraform 1.10 or later (S3 native locking). Providers pinned in `versions.tf` |
+| State | AWS: S3 bucket, versioned, encrypted, key `<env>/terraform.tfstate`, `use_lockfile = true`. GCP: GCS bucket, prefix `<env>`, locking automatic. The state bucket is created once by hand (`deployment/runbooks/first-apply.md`, Q-045) |
+| Database password | Generated by Terraform (`random_password`) and written only into the `database-url` secret (D-027). The password is in the encrypted, access-restricted state. This replaces the RDS-managed password in the earlier draft |
+| Secret containers | Terraform creates `database-url` (value set by Terraform), `llm-api-key` and `oidc-client-secret` (values set by the team, `deployment/runbooks/rotate-secret.md`) |
+| Image ownership | Terraform sets a placeholder image and ignores later image changes. The pipeline owns the image |
+| Shared resources | Dev creates the image registry (`create_ecr` / `create_registry`). Demo reads it. Both environments in one account or project share images (assumption A3) |
+| Identities | AWS: `<project>-<env>-github-deployer` and `<project>-<env>-github-terraform` roles, trust limited to the GitHub Environment. GCP: `<project>-<env>-deployer` and `<project>-<env>-terraform` service accounts, bound to the Workload Identity pool of the environment |
+| Terraform identity | Broad (`AdministratorAccess` on AWS, `roles/owner` on GCP) in V1. To narrow with the security team (Q-050) |
+| Console changes | Not allowed. Record every change in Terraform |
 
 ## 8. GitHub configuration
 
-GitHub Environments `dev` and `demo`. `demo` has required reviewers (Q-046). `main` branch protection requires `ci.yml` to pass before merge.
+GitHub Environments: `dev` and `demo`. `demo` has required reviewers. `main` branch protection requires `ci.yml` to pass.
 
-| Name | Kind | Value source | Used by |
+| Name | Kind | Used by | Value source |
 |---|---|---|---|
-| `AWS_REGION` | Environment variable | Q-009 | All AWS steps |
-| `AWS_ROLE_ARN` | Environment variable (ARN is not a secret) | `iam_oidc` module output | OIDC login |
-| `ECR_REGISTRY` | Environment variable | ECR output | Build and push |
-| `ECS_CLUSTER`, `ECS_SERVICE_<SVC>` (4) | Environment variable | ECS output | Deploy |
-| `ALB_URL` | Environment variable | ALB output | Smoke test |
-| `ECR_SCAN_FAIL_SEVERITY` | Environment variable, default `CRITICAL` | Team choice (Q-048) | D4 |
-| `SMOKE_DATASET_ID` | Environment variable | Pack dataset id (`08_dataset_contract_dv360.md`) | D7 |
+| `CLOUD_PROVIDER` | Variable (`aws` or `gcp`) | all jobs | Q-049 |
+| `IMAGE_REGISTRY` | Variable | build, deploy | `image_registry` output |
+| `SCAN_FAIL_SEVERITY` | Variable, default `CRITICAL` | build | Q-048 |
+| `AWS_REGION` | Variable | AWS jobs | Q-009 |
+| `AWS_DEPLOYER_ROLE_ARN`, `AWS_TERRAFORM_ROLE_ARN` | Variable (ARN is not a secret) | login | `deployer_role_arn`, `terraform_role_arn` outputs |
+| `GCP_PROJECT_ID`, `GCP_REGION` | Variable | GCP jobs | `gcp_project_id`, `gcp_region` outputs |
+| `GCP_WORKLOAD_IDENTITY_PROVIDER` | Variable | login | `workload_identity_provider` output |
+| `GCP_DEPLOYER_SA`, `GCP_TERRAFORM_SA` | Variable | login | `deployer_service_account`, `terraform_service_account` outputs |
+| `SERVICE_URL` | Variable | smoke | `service_url` output |
+| `SMOKE_PROJECT_ID`, `SMOKE_DATASET_VERSION_ID` | Variable | smoke | Seeded dev records (Q-045 team task) |
 
-GitHub secrets: none in V1. The LLM key and the OIDC client secret live in AWS Secrets Manager only.
+GitHub secrets: none. The LLM key and the OIDC client secret live in the cloud secret store only.
 
-Workflow permissions: `contents: read` and `id-token: write` only. Other permissions are not granted.
+Workflow permissions: `contents: read` by default. `id-token: write` only in jobs that log in to a cloud.
 
 ## 9. Persistence and ownership
 
 | Store | Written by | Read by | Notes |
 |---|---|---|---|
-| ECR repositories (4) | D3 push | ECS, deploy job | Immutable tags; scan on push |
-| ECS task definitions and services | D6 deploy; Terraform (initial) | ECS | Revisions kept for rollback |
-| RDS schemas `platform`, `strategy`, `optimization` | D5 migration task (each schema owned by its service) | All services | Forward-only |
-| S3 state bucket and lock file | `infra.yml` | `infra.yml` | Versioned |
-| CloudWatch log groups | ECS (service logs); Terraform (log group creation) | Team | JSON lines (`10_...` section 7) |
-| GitHub job summaries and deployment history | Workflows | Team | Deployment and approval record for V1 |
+| Image registry (AWS ECR repos `media-engine/<svc>`; GCP Artifact Registry repo `media-engine`) | D3 push | ECS, Cloud Run | Immutable tags (ECR); scan on push |
+| ECS task definitions and services (AWS) / Cloud Run services and jobs (GCP) | Terraform (initial); D5 and D6 (revisions) | the cloud runtime | Revisions kept for rollback |
+| RDS or Cloud SQL, schemas `platform`, `strategy`, `optimization` | D5 migration run (each schema by its own service image) | all services | Forward-only |
+| Terraform state (S3 or GCS) | `infra.yml` | `infra.yml` | Versioned, encrypted, access-restricted |
+| Secret stores | Terraform (`database-url`); team (LLM key, OIDC secret) | runtime identities | Values never in git or GitHub |
+| Logs | runtime (CloudWatch or Cloud Logging) | team | JSON lines (`10_...` section 7) |
+| GitHub job summaries and deployment history | workflows | team | V1 deployment and approval record (A1) |
 
-The pipeline writes no application rows. CI logs carry no client data, only the aggregated pack and the run ids (privacy rule in `12_compliance_privacy_security.md`).
+The pipeline writes no application rows. CI logs carry no client data, only the aggregated pack and run ids (`12_compliance_privacy_security.md`).
 
 ## 10. Asynchronous boundaries
 
 | Boundary | Behaviour |
 |---|---|
-| Registry network calls (D3) | Up to 2 retries with back-off, for network errors only |
-| ECR scan wait (D4) | Poll up to 10 min; no result in time = gate fails |
-| Migration task (D5) | No retry. Team fixes and re-runs the workflow |
-| ECS deploy (D6) | Wait up to 15 min for steady state; circuit breaker rolls back |
-| Smoke run (D7) | Poll every 10 s, stop after 10 min |
-| Demo approval | Waits for a reviewer; the reviewer can reject, which ends the run with nothing deployed |
-| Cancel | A maintainer can cancel a run. Cancel during D5 can leave a partly applied migration; the runbook then says how to check the schema before a re-run |
+| Registry network calls (D3) | Docker retries are the tool's default. No extra retry in the scripts |
+| Scan wait (D4) | AWS: `ecr wait image-scan-complete` (default limit). GCP: fixed `SCAN_WAIT_SECONDS` |
+| Migration run (D5) | No retry. Team fixes the cause and re-runs the workflow |
+| Service rollout (D6) | AWS: `services-stable` waiter (10 min); circuit breaker rolls back. GCP: `services update` waits for readiness |
+| Smoke run (D7) | Health: retries 6 times, 10 s apart. UC-1 run: poll every 10 s, up to 10 min |
+| Demo approval (G8) | Waits for a reviewer. Rejection ends the run with nothing deployed |
+| Plan to apply (infra) | The saved plan artifact is kept 1 day. Apply stops if the plan is stale (Terraform refuses) |
+| Cancel | A maintainer can cancel. Concurrency groups (`deploy-dev`, `deploy-demo`) never overlap two deploys to one environment |
 
 ## 11. Gates and error exits
 
-| Gate | Pass | Exit on failure | What is live afterwards |
+| Gate | Pass | Exit on failure | Live afterwards |
 |---|---|---|---|
-| G1 Tests (D1) | All suites green | Stop. Job summary lists failing suites | Unchanged |
-| G2 Build (D2) | All four images built | Stop | Unchanged |
-| G3 Push (D3) | All four images in ECR | Stop | Unchanged |
-| G4 Scan (D4) | No finding at or above threshold | Stop. Images stay in ECR but are not deployed | Unchanged |
-| G5 Migrations (D5) | Each schema exit 0 | Stop before deploy | Old image, old schema |
-| G6 Services stable (D6) | Steady state in 15 min | Circuit breaker rollback. Workflow fails | Previous revision |
-| G7 Smoke (D7) | Health 200 on four services; UC-1 and UC-2 complete with four layers | Fail. Team runs rollback (section 6) | New image, rollback is manual |
-| G8 Demo approval (section 5) | Reviewer approves | Run ends with nothing deployed | Unchanged |
-| G9 Tag live in dev (section 5) | Tag exists and equals dev live tag | Refuse | Unchanged |
-| G10 Terraform plan (infra) | `fmt`, `validate` and `plan` succeed | Stop; PR cannot merge if required | Unchanged |
+| G1 Tests (D1) | Tests, pack checks and `tests/` folders present | Stop; nothing pushed | Unchanged |
+| G2 Build (D2) | Four images built | Stop; nothing pushed | Unchanged |
+| G3 Push (D3) | Four images in registry | Stop | Unchanged |
+| G4 Scan (D4) | No finding at or above `SCAN_FAIL_SEVERITY` | Stop; images stay in the registry, not deployed | Unchanged |
+| G5 Migrations (D5) | Each schema run exits 0 | Stop before deploy | Old image, old schema |
+| G6 Services ready (D6) | Steady state (AWS, 10 min) or ready revision (GCP) | Rollback (circuit breaker on AWS; previous revision kept on GCP); job fails | Previous revision |
+| G7 Smoke (D7) | Health on four endpoints; UC-1 completes with four layers; UC-2 (blocked) | Fail; team runs rollback | New image; rollback is manual |
+| G8 Demo approval | Reviewer approves on `demo` | Run ends, nothing deployed | Unchanged |
+| G9 Tag check (demo) | Tag in registry; promote: tag live in `dev` on all four services | Refuse | Unchanged |
+| G10 Terraform | `fmt`, `validate`; for runs: `plan` succeeds, then apply after reviewer | Stop | Unchanged |
 
-Failure report: GitHub job summary and the failed workflow status. There is no application API for pipeline errors in V1.
+Failure report: job summary and failed workflow status. There is no application API for pipeline errors in V1.
 
 ## 12. Environment sizes (values only)
 
-| Env | Tasks per service | Database | Notes |
+| Env | Tasks or instances | Database | Notes |
 |---|---|---|---|
-| `dev` | 1 | Single-AZ, smallest class | Scale-to-zero script in `deployement/scripts/` (`10_...` section 9) |
-| `demo` | 2 | Single-AZ, smallest class | Same modules; different `terraform.tfvars` |
+| `dev` | AWS 1 task per service; GCP scale to zero (`min_instances = 0`) | smallest class | Scale-to-zero script for AWS is still to be written (`10_...` section 9) |
+| `demo` | AWS 2 tasks per service; GCP `min_instances = 1` | smallest class, deletion protected | Same modules, different `tfvars` |
 
-Sizes are variables in `terraform.tfvars`, not hard-coded in modules.
+Sizes are variables, not hard-coded values.
 
-## 13. Open items
+## 13. Gaps and assumptions
+
+| ID | Gap or assumption | Effect | Owner |
+|---|---|---|---|
+| G-API-1 | `doc/api/09_api_contract.md` has no endpoint that starts an optimization run. UC-2 smoke cannot run. `smoke.sh` stops on purpose | Dev and demo deploys fail at G7 until the contract is extended | Product owner, then API contract (Gate A) |
+| G-RUN-1 | Terminal run status values are not in doc 09 (only `queued` is shown). Script accepts `completed` or `succeeded`, fails on `failed` or `error` | Confirm when the first run is observed | Product owner |
+| G-HEALTH-1 | Health path is `GET /api/<svc>/v1/health` (doc 09 section 1). Services must answer under their path prefix because ALB and the URL map forward paths unchanged | Container code must serve `/api/<svc>/v1/...` | Engineering |
+| G-STORE-1 | The object store adapter must work with S3 (AWS) and with Cloud Storage (GCP). `OBJECT_STORE_ENDPOINT` differs per cloud. The GCP path uses the native SDK, not HMAC keys | Product code item in Phase 2 | Engineering |
+| A1 | Deployment approvals are recorded in GitHub deployment history, not in the application `approvals` table (`13_hitl_pushback_approval.md`) | Audit: needs confirmation | Product owner (Q-046) |
+| A2 | Gcloud and AWS CLI calls in the scripts are written from documentation and have not been run against a live account. Marked VERIFY in the scripts | First dev run may expose field-name fixes | Engineering |
+| A3 | Dev and demo share one registry (one AWS account and region, or one GCP project and region) | Promotion needs the same registry | IT (Q-045) |
+| A4 | The LLM key is read at run time by name (`LLM_API_KEY_REF`). The product reads it from the secret store | Product code item | Engineering |
+| A5 | Public access on Cloud Run is `allUsers` invoker behind an ingress that accepts only the load balancer. App-level auth (stub in dev, OIDC in demo) is the control (D-016) | Demo must use OIDC before real users | Security (Q-050) |
+
+## 14. Open items
 
 | Item | Owner | Blocks |
 |---|---|---|
-| Q-009 AWS account, region and owner | IT or cloud platform team | Terraform apply; region in `AWS_REGION` |
-| Q-010 Allowed AWS services and base images | IT or cloud platform team | Module choices |
-| Q-011 CI/CD tool and repository host | IT or engineering lead | Whether GitHub Actions is used (assumed in this doc) |
-| Q-045 Who creates the OIDC trust role and the state bucket, and which account is used | IT or cloud platform team | First apply |
-| Q-046 Demo approvers, and whether GitHub approvals count as the deployment record (A1) | Product owner | Demo workflow |
-| Q-047 GitHub-hosted runners allowed, or self-hosted runners in the company network | IT or engineering lead | Runner choice |
-| Q-048 `ECR_SCAN_FAIL_SEVERITY` threshold | Security and AI governance | Scan gate |
-| C-03 Folder name `deployement/` or `deployment/` | Product owner | All paths |
+| Q-009 Region, Q-010 allowed services | IT or cloud platform team | Real plan and apply |
+| Q-045 Account or project, state bucket, OIDC or WIF setup, who runs the first apply | IT or cloud platform team | First apply |
+| Q-046 Demo approvers; GitHub approvals as the record (A1) | Product owner | Demo workflow |
+| Q-047 GitHub-hosted runners or company runners | IT or engineering lead | Runner choice |
+| Q-048 `SCAN_FAIL_SEVERITY` and base images | Security and AI governance | Scan gate |
+| Q-049 Cloud per environment (AWS or GCP for dev; same or different for demo) | Product owner | Which Terraform root runs first |
+| Q-050 Narrow the Terraform identity and the deployer roles | Security | Production-grade access |
+| Q-051 Domain names, certificate and DNS owner | IT | HTTPS and smoke URL |
+| C-03 Folder name `deployement/` (contract) vs `deployment/` (on disk, used now) | Product owner | Only a rename of one folder |
+| Q-011 CI/CD tool | Confirmed by the git remote: the repository is on GitHub, so GitHub Actions is used | Closed by remote |
 
-## 14. Next steps after approval (Phase 2)
+## 15. Next steps
 
-1. Product owner accepts this document and D-024 (Gate A).
-2. Write `deployement/infra/modules` and `envs/dev`; run `plan` in dev with the cloud team present.
-3. Write `deployement/pipelines/` and the four workflow files; run `ci.yml` on a branch.
-4. Run `deploy-dev.yml` on `main`; check the smoke test output in the job summary.
-5. Add `runbooks/rollback.md` and `runbooks/rotate-secret.md`; update `DOC_INDEX.csv` in the same change.
+1. Product owner reviews the files under `deployment/` and this document.
+2. Team creates the state bucket and the cloud identities by hand (`deployment/runbooks/first-apply.md`), then runs `infra.yml` plan for `dev`.
+3. Product code: Dockerfiles, `tests/` folders, `migrate` command, pack checks harness, and the API gap G-API-1 closed in doc 09. Until then the pipeline fails closed by design.
+4. First dev deploy from `main`. Check the job summary; fix the VERIFY items in the scripts.

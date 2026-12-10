@@ -42,7 +42,7 @@ Naming: `UPPER_SNAKE_CASE`. Prefix by container where it is container-specific (
 | `LLM_API_KEY_REF` | `llm-api-key` | Secret name |
 | `LLM_TIMEOUT_SECONDS` | `60` | Per call |
 | `LLM_MAX_RETRIES` | `2` | Transient errors only |
-| `LLM_MAX_OUTPUT_TOKENS` | `2000` | Output cap |
+| `LLM_MAX_OUTPUT_TOKENS` | `8000` | Output cap (V1 raised from 2000: a full plan body needs more; decision D-033) |
 | `LLM_COST_PER_1K_INPUT` | `0` | For cost estimate |
 | `LLM_COST_PER_1K_OUTPUT` | `0` | For cost estimate |
 | `LLM_MOCK_MODE` | `true` | Deterministic responses; blocked in `prod` |
@@ -130,3 +130,13 @@ Each container refuses to start when:
 - a `*_REF` variable is set to a literal secret-looking value (for example a string beginning `sk-`).
 
 The start-up log lists every variable name and whether it is set (values of secrets are never printed).
+
+## V1 demo additions (2026-12-10)
+
+The full V1 variable list, with defaults and the rule for each, is in `architecture/12_v1_demo_build_spec.md` section 13. Variables added in V1: `OBJECT_STORE_BASE_URI` (replaces the bucket and mode pair; a local path or `s3://bucket/prefix`), `LLM_FALLBACK_PROVIDER`, `LLM_API_VERSION`, `LLM_SERVICE_LINE`, `LLM_BRAND`, `LLM_PROJECT`, `AWS_REGION`, `AUTH_PBKDF2_ITERATIONS`, `SESSION_TTL_HOURS`, `LOGIN_MAX_FAILURES`, `MAX_UPLOAD_MB`, `DEFAULT_WINDOW_DAYS`, `DEFAULT_HORIZON_DAYS`, `MAX_STEP_SIZE_PCT`, `PACING_BAND_LOW_PCT`, `PACING_BAND_HIGH_PCT`, `KPI_GOOD_INDEX`, `TRACKING_BREAK_MIN_CLICKS`, `DEMO_DATA_ROOT`, `USE_CASES_FILE`, `ENVIRONMENTS_FILE`, `SEED_USERS_FILE`, `CHANNEL_MIX_PRIORS_FILE`, and one `SEED_PASSWORD_*` per seeded user (secret, read from `.env`).
+
+Rules that apply to every variable:
+
+- A machine-level `DATABASE_URL` is never used by the local runner: `scripts/run_backend.ps1` reads `DATABASE_URL` from `.env` (or uses the SQLite default).
+- Secrets are not written to any tracked file. `.env` is git-ignored. `.env.example` holds placeholders only.
+- Tests set their own values and do not read the machine environment (`tests/conftest.py`).

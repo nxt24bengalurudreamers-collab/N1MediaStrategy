@@ -4,7 +4,7 @@ Product vision and scope,"Problem, two use cases, challenge CH031 mapping, V1 sc
 Development philosophy and phases,"80 percent first approach, phases 0 to 5, gates A and B, roles, definition of done",doc/02_development_philosophy_and_phases.md
 Glossary,"Media and performance terms with formulas, buying terms, four quadrants, guardrail defaults, engine terms",doc/03_glossary.md
 Documentation layout,"Where documents go, how they are named, checklist before adding a document",doc/DOCUMENTATION_LAYOUT.md
-Document hub,"Map of this doc folder and reading order",doc/README.md
+Document hub,Map of this doc folder and reading order,doc/README.md
 System architecture,"Containers, responsibilities, communication rules, shared libraries, stack, platform options for brainstorm",doc/architecture/04_system_architecture.md
 AI agent and LLM layer,"Agent roles, prompt registry, provider configuration, adapter contract, grounding checks, failure behaviour",doc/architecture/05_ai_agent_and_llm_layer.md
 Configuration and environment variables,"Every env var by container with defaults, feature switches, start-up validation",doc/architecture/06_config_env_vars.md
@@ -18,19 +18,19 @@ Governance and guardrails,"Governance model, guardrails G-01 to G-20, approval m
 "Human in the loop, pushback and approval","Recommendation lifecycle, pushback reason codes, approval flow, role visibility, test cases",doc/governance/13_hitl_pushback_approval.md
 "Traceability, explainability and observability","Four-layer reasoning record, audit design, logs and metrics, AI ops practice",doc/governance/14_traceability_explainability_observability.md
 "Testing, validation and feedback loop","Four test layers, 15-scenario rating set, feedback capture, closed improvement loop, acceptance criteria",doc/governance/15_testing_validation_feedback_loop.md
-Suggested additions,"Suggestions for a comprehensive product with version and rationale; challenge deliverables status",doc/governance/16_suggested_additions.md
+Suggested additions,Suggestions for a comprehensive product with version and rationale; challenge deliverables status,doc/governance/16_suggested_additions.md
 Recommendation lifecycle diagram,"Draw.io state flow for draft, pending approval, approved, rejected, applied manually, pushback states",doc/governance/recommendation_lifecycle.drawio
-Decision log,"Numbered decisions D-001 to D-019 with status and links to detail",doc/decisions/decision_log.md
+Decision log,Numbered decisions D-001 to D-019 with status and links to detail,doc/decisions/decision_log.md
 Domain expert questions,"CSV of questions for domain people, priority, owner and answer column",doc/questions/domain_expert_questions.csv
-Strategy run flow,"UC-1 steps per UI action, API, handler, writes and reads; decision gates and error exits",doc/flowDetails/strategy_run_flow.md
-Strategy run flow diagram,"Draw.io flowchart of UC-1 strategy run with gates and error exits",doc/flowDetails/strategy_run_flow.drawio
-Optimization run flow,"UC-2 steps per UI action, API, handler, writes and reads; gates for tracking, volume, freeze rules; error exits",doc/flowDetails/optimization_run_flow.md
-Optimization run flow diagram,"Draw.io flowchart of UC-2 optimization run from file upload to manual application",doc/flowDetails/optimization_run_flow.drawio
+Strategy run flow (V1 demo),"UC-1 V1 steps per UI action, API route, handler, writes and reads; gates, error exits and background state",doc/flowDetails/strategy_run_flow.md
+Strategy run flow diagram (V1),"Draw.io flowchart of the V1 strategy run: upload, PII gate, background pipeline, LLM provider branch, validation, chat, approval, Excel",doc/flowDetails/strategy_run_flow.drawio
+Optimization run flow (V1 demo),"UC-2 V1 steps per UI action, API route, handler, writes and reads; analysis rules (pacing, KPI index, quadrant), gates, error exits",doc/flowDetails/optimization_run_flow.md
+Optimization run flow diagram (V1),"Draw.io flowchart of the V1 optimization run: daily file, pivots, analysis, LLM provider branch, step-size and tracking gates, chat, approval, Excel, external apply",doc/flowDetails/optimization_run_flow.drawio
 Feedback loop flow,"Rating, triage, change, regression and release loop for SME feedback",doc/flowDetails/feedback_loop_flow.md
-Feedback loop flow diagram,"Draw.io flowchart of the feedback and improvement loop",doc/flowDetails/feedback_loop_flow.drawio
+Feedback loop flow diagram,Draw.io flowchart of the feedback and improvement loop,doc/flowDetails/feedback_loop_flow.drawio
 Source inputs register,"Challenge statement, playbook, dataset pack, whiteboard photos and what each contributed",doc/inputs/README.md
 Progress note 2026-12-10,"Phase 1 progress: what was produced, what is pending, what needs the product owner",doc/progress/2026-12-10_progress.md
-"Document index","Columns and rules of this index; one row per document under doc/",doc/DOC_INDEX.csv
+Document index,Columns and rules of this index; one row per document under doc/,doc/DOC_INDEX.csv
 Folder README: api,Human-readable API contracts,doc/api/README.md
 Folder README: architecture,"How the containers fit together: system architecture, AI agent and LLM layer, configuration, and the diagrams that show them",doc/architecture/README.md
 Folder README: data,"The data design: the entity-relationship model, table specifications with primary and foreign keys, and the rules for the DV360 dataset pack.",doc/data/README.md
@@ -45,3 +45,5 @@ Folder README: validation,"Reports from end-user and SME validation rounds: the 
 Build and deploy pipeline,"GitHub Actions workflows, image tagging and promotion, migrations, ECS deploy, smoke tests, rollback, Terraform layout and state, gates and error exits",doc/deployment/11_build_and_deploy_pipeline.md
 Build and deploy flow,"Step table for the build, dev deploy, demo promotion and rollback: trigger, service call, writes, gate, error exit",doc/flowDetails/build_deploy_flow.md
 Build and deploy flow diagram,"Draw.io flowchart of build, test, push, migrate, deploy, smoke test and demo promotion with gates and error exits",doc/flowDetails/build_deploy_flow.drawio
+V1 demo build spec,"Single V1 contract: front-end tabs and layout, environments and admin, local and S3 storage, use-case config, both pipelines, LLM adapters and prompts, auth, compliance controls, API, tables, configuration, acceptance",doc/architecture/12_v1_demo_build_spec.md
+Plan JSON contract v1,"Strategy and optimization plan document: who writes each part, four layers, checks by code, chat response contract, versioning and approval",doc/data/plan_json_contract_v1.md

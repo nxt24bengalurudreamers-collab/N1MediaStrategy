@@ -1,0 +1,4 @@
+[
+  { "environment_id": "nike", "display_name": "Nike", "client_name": "Nike", "status": "active" },
+  { "environment_id": "target", "display_name": "Target", "client_name": "Target", "status": "active" }
+]

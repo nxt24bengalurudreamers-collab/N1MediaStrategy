@@ -1,0 +1,41 @@
+{
+  "_note": "Use cases are configuration. Add a dataset by adding an entry. ${DEMO_DATA_ROOT} is expanded from the environment at load time.",
+  "use_cases": [
+    {
+      "use_case_id": "strategy_ds01_northwind_us_awareness",
+      "service": "strategy",
+      "label": "Strategy: Northwind Snacks, US, awareness (DS01)",
+      "dataset_id": "DS01",
+      "accepts": [".xlsx"],
+      "reference_brief": null,
+      "enabled_environments": ["nike", "target"]
+    },
+    {
+      "use_case_id": "strategy_ds02_lumora_uk_conversion",
+      "service": "strategy",
+      "label": "Strategy: Lumora Skincare, UK, conversion (DS02)",
+      "dataset_id": "DS02",
+      "accepts": [".xlsx"],
+      "reference_brief": null,
+      "enabled_environments": ["nike", "target"]
+    },
+    {
+      "use_case_id": "optimization_ds01_northwind_us_awareness",
+      "service": "optimization",
+      "label": "Optimization: Northwind Snacks, US, awareness (DS01)",
+      "dataset_id": "DS01",
+      "accepts": [".csv"],
+      "reference_brief": "${DEMO_DATA_ROOT}/DS01_NorthwindSnacks_US_Awareness/00_Media_Brief_IO.xlsx",
+      "enabled_environments": ["nike", "target"]
+    },
+    {
+      "use_case_id": "optimization_ds02_lumora_uk_conversion",
+      "service": "optimization",
+      "label": "Optimization: Lumora Skincare, UK, conversion (DS02)",
+      "dataset_id": "DS02",
+      "accepts": [".csv"],
+      "reference_brief": "${DEMO_DATA_ROOT}/DS02_LumoraSkincare_UK_Conversion/00_Media_Brief_IO.xlsx",
+      "enabled_environments": ["nike", "target"]
+    }
+  ]
+}

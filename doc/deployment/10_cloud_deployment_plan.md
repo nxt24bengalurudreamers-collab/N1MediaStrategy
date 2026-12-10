@@ -1,6 +1,6 @@
 # 10 — Cloud Deployment Plan
 
-Status: **Proposal for Gate A.** Written for a team that is not cloud-expert (I-11). The assistant leads the design; the team follows the steps. The folder for all deployment assets is `deployement/` (C-03 open). Recommended cloud is **AWS** because the team's existing setup and the platform work point there; confirm with the product owner (CSV Q-009, Q-010).
+Status: **Accepted for the deployment area** (2026-12-10, I-37). Written for a team that is not cloud-expert (I-11). The cloud is **AWS or Google Cloud, chosen per environment** (D-025; CSV Q-049). The folder for all deployment assets is `deployment/` (D-026). Pipeline design: `11_build_and_deploy_pipeline.md`. Account, region and services: CSV Q-009, Q-010, Q-045.
 
 ## 1. What we deploy
 
@@ -51,22 +51,18 @@ Start-up refuses `stub` auth and `mock` LLM in `prod` (see `06_config_env_vars.m
 ## 4. Repository layout for deployment
 
 ```
-deployement/
+deployment/                     (D-026; the contract name deployement/ is retired)
   README.md                     how to run local, dev, demo (steps for non-experts)
-  docker-compose.local.yml      local stack: postgres, minio, 4 services, frontend
-  env/
-    platform_svc.env.example    variable names only (no secrets)
-    strategy_svc.env.example
-    optimization_svc.env.example
-    frontend_svc.env.example
-    shared.env.example
-  infra/                        cloud infrastructure as code (Terraform, one folder per env)
-    modules/                    vpc, alb, ecs_service, rds, s3, ecr, secrets, logs
-    envs/dev/                   variables and backend config for dev
-    envs/demo/
-  pipelines/                    CI/CD definitions (build, test, push, deploy)
-  scripts/                      helper scripts (create db, seed, run pack checks)
-  runbooks/                     step lists: deploy, roll back, rotate secret, add user
+  docker-compose.local.yml      local stack: postgres, minio, 4 services, frontend (Phase 2)
+  env/                          variable names only (no secrets), Phase 2
+  infra/
+    aws/                        Terraform root for AWS: one root, envs/<env>.tfvars and .backend.hcl (D-027)
+    gcp/                        Terraform root for Google Cloud, same layout
+  pipelines/                    build, test, push, migrate, deploy, smoke scripts (called by the workflows)
+  scripts/                      helper scripts (smoke payload; pack checks and seed in Phase 2)
+  runbooks/                     first apply, deploy and roll back, rotate secret
+
+Workflows live in `.github/workflows/` (ci, deploy-dev, deploy-demo, infra). See `11_...` section 3.
 ```
 
 Choice of Infrastructure as Code: **Terraform** (one language, large community, readable). Alternative: AWS CDK in Python. Decision D-010 in `decision_log.md`.

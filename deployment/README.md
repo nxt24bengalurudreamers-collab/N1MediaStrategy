@@ -1,29 +1,36 @@
-# Deployment (`deployement/`)
+# Deployment (`deployment/`)
 
-Status: **Planned (Phase 2).** This folder will hold everything needed to run and deploy the four containers. The design is in `doc/deployment/10_cloud_deployment_plan.md`. Folder name kept as given (open item C-03 in `doc/00_project_instructions_log.md`).
+Status: **Accepted design, written, not yet run in a cloud account.** Design: `doc/deployment/10_cloud_deployment_plan.md` and `doc/deployment/11_build_and_deploy_pipeline.md`. Decisions D-010, D-024 to D-027.
 
-## Planned contents
+Folder name: `deployment/` (D-026). The contract name `deployement/` is retired.
+
+## What is here
 
 | Path | Purpose |
 |---|---|
-| `docker-compose.local.yml` | One-command local stack: PostgreSQL, MinIO, the four services and the frontend |
-| `env/*.env.example` | Variable names and safe example values for each container (no secrets) |
-| `infra/` | Terraform: modules and one folder per environment (`envs/dev`, `envs/demo`) |
-| `pipelines/` | Build, test, push and deploy definitions |
-| `scripts/` | Helpers: create schemas, seed roles and guardrails, run the pack checks |
-| `runbooks/` | Step lists: first deploy, roll back, rotate a secret, data subject request |
+| `infra/aws/` | Terraform for AWS: ECS Fargate, ALB, RDS PostgreSQL, S3, Secrets Manager, ECR, GitHub OIDC roles |
+| `infra/gcp/` | Terraform for Google Cloud: Cloud Run, HTTPS load balancer, Cloud SQL, Cloud Storage, Secret Manager, Artifact Registry, Workload Identity Federation |
+| `pipelines/` | Shell scripts called by the workflows: `test.sh`, `build_push.sh`, `deploy.sh`, `check_tag.sh`, `smoke.sh`, `lib.sh` |
+| `scripts/smoke/` | Request template for the UC-1 smoke run |
+| `runbooks/` | Step lists: `first-apply.md`, `rollback.md`, `rotate-secret.md` |
+| `env/`, `docker-compose.local.yml` | Local run (Phase 2, not written yet) |
+
+Workflows are in `.github/workflows/`: `ci.yml`, `deploy-dev.yml`, `deploy-demo.yml`, `infra.yml`.
 
 ## Rules
 
-1. Real values live in local `.env` files (ignored by git) or in the cloud secret store. Never commit them.
-2. The same container image is promoted from dev to demo. Only environment variables change.
-3. Each change to deployment behaviour is documented in `doc/deployment/10_...` first.
+1. Secret values never go in git, in these files, or in GitHub. They live in AWS Secrets Manager or Google Secret Manager. Terraform writes only the `database-url` secret value.
+2. The same image tag is promoted from dev to demo. Only variables change.
+3. The cloud is chosen per GitHub Environment with `CLOUD_PROVIDER` (`aws` or `gcp`).
+4. Every change to deployment behaviour is written in `doc/deployment/11_...` first.
+5. `*.tfvars` files hold non-secret values only. Fill the `REPLACE_` values before the first plan.
 
-## Local run (planned, Phase 2)
+## Before the first run
 
-Steps will be written here once the compose file exists. The intent is:
+The pipeline fails closed until the product code exists (Dockerfile per container, `tests/` folder, `migrate` command, pack checks harness, and the UC-2 contract gap G-API-1 closed). See `doc/deployment/11_...` section 13.
 
-1. Install Docker Desktop.
-2. Copy `env/*.env.example` to `*.env` and fill local values (mock LLM is fine for the first run).
-3. Run the compose command from this folder.
-4. Open the frontend in the browser.
+Start with `runbooks/first-apply.md`.
+
+## Run locally
+
+Not written yet (Phase 2). The local stack will use `docker-compose.local.yml` in this folder.

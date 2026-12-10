@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://media-engine.local/schemas/chat_response.v1.json",
+  "title": "HITL chat response contract v1",
+  "description": "What the LLM returns for one chat turn (doc/architecture/12 section 10.4). plan is null unless regenerate_plan is true.",
+  "type": "object",
+  "required": ["reply", "layers", "regenerate_plan", "plan"],
+  "additionalProperties": false,
+  "properties": {
+    "reply": { "type": "string", "minLength": 1 },
+    "layers": {
+      "type": "object",
+      "required": ["observed", "analysed", "proposed", "justified"],
+      "additionalProperties": false,
+      "properties": {
+        "observed": { "type": "array", "items": { "type": "string" } },
+        "analysed": { "type": "array", "items": { "type": "string" } },
+        "proposed": { "type": "array", "items": { "type": "string" } },
+        "justified": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "regenerate_plan": { "type": "boolean" },
+    "plan": { "type": ["object", "null"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "regenerate_plan": { "const": true } }, "required": ["regenerate_plan"] },
+      "then": { "properties": { "plan": { "type": "object" } }, "required": ["plan"] }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+# Terraform for the environment's cloud (aws or gcp, from the environment variable CLOUD_PROVIDER).
+# Pull request: format and validate both clouds (no cloud access needed).
+# Manual run: plan (reviewer approves), then apply the saved plan (reviewer approves again).
+name: infra
+
+on:
+  pull_request:
+    paths:
+      - "deployment/infra/**"
+      - ".github/workflows/infra.yml"
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environment to plan or apply"
+        required: true
+        type: choice
+        options: [dev, demo]
+      action:
+        description: "plan only, or plan and then apply the saved plan"
+        required: true
+        type: choice
+        options: [plan, apply]
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.10.5"
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        cloud: [aws, gcp]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Format check
+        run: terraform fmt -check -recursive deployment/infra
+
+      - name: Validate ${{ matrix.cloud }}
+        working-directory: deployment/infra/${{ matrix.cloud }}
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+  plan:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ inputs.env }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_ENV: ${{ inputs.env }}
+      CLOUD_PROVIDER: ${{ vars.CLOUD_PROVIDER }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: AWS login (terraform role, OIDC)
+        if: vars.CLOUD_PROVIDER == 'aws'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_TERRAFORM_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: GCP login (terraform service account, Workload Identity Federation)
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_TERRAFORM_SA }}
+
+      - name: Plan
+        working-directory: deployment/infra/${{ vars.CLOUD_PROVIDER }}
+        run: |
+          terraform init -input=false -backend-config="envs/${TF_ENV}.backend.hcl"
+          terraform plan -input=false -no-color -var-file="envs/${TF_ENV}.tfvars" -out=tfplan
+          { echo '```'; terraform show -no-color tfplan; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the saved plan for apply (1 day, private artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfplan-${{ inputs.env }}
+          path: deployment/infra/${{ vars.CLOUD_PROVIDER }}/tfplan
+          retention-days: 1
+
+  apply:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply'
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: ${{ inputs.env }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_ENV: ${{ inputs.env }}
+      CLOUD_PROVIDER: ${{ vars.CLOUD_PROVIDER }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: AWS login (terraform role, OIDC)
+        if: vars.CLOUD_PROVIDER == 'aws'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_TERRAFORM_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: GCP login (terraform service account, Workload Identity Federation)
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_TERRAFORM_SA }}
+
+      - name: Download the saved plan from the plan job
+        uses: actions/download-artifact@v4
+        with:
+          name: tfplan-${{ inputs.env }}
+          path: deployment/infra/${{ vars.CLOUD_PROVIDER }}
+
+      - name: Apply the saved plan
+        working-directory: deployment/infra/${{ vars.CLOUD_PROVIDER }}
+        run: |
+          terraform init -input=false -backend-config="envs/${TF_ENV}.backend.hcl"
+          terraform apply -input=false tfplan
+
+      - name: Outputs to the job summary (copy into GitHub Environment variables)
+        working-directory: deployment/infra/${{ vars.CLOUD_PROVIDER }}
+        run: |
+          { echo '```json'; terraform output -json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

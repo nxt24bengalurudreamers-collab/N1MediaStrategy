@@ -1,0 +1,38 @@
+{
+  "prompt_version": "strategy.v1",
+  "status": "demo assumptions. Replace with the SME playbook split rules (question Q-058) before any real use.",
+  "objectives": {
+    "awareness":     { "social": 30, "programmatic": 55, "search": 15, "lead_channel": "programmatic" },
+    "consideration": { "social": 30, "programmatic": 40, "search": 30, "lead_channel": "social" },
+    "conversion":    { "social": 25, "programmatic": 35, "search": 40, "lead_channel": "search" },
+    "leadgen":       { "social": 20, "programmatic": 30, "search": 50, "lead_channel": "search" },
+    "appinstalls":   { "social": 45, "programmatic": 35, "search": 20, "lead_channel": "social" },
+    "videoviews":    { "social": 35, "programmatic": 50, "search": 15, "lead_channel": "programmatic" }
+  },
+  "proposed_line_items": {
+    "social": {
+      "io_name": "Social (proposed)",
+      "platform": "Meta",
+      "type": "Social feed",
+      "kpi": { "name": "CPM", "target": 8.0, "direction": "lower_is_better" },
+      "frequency_cap_per_week": 3
+    },
+    "search": {
+      "io_name": "Search (proposed)",
+      "platform": "Google Ads",
+      "type": "Search non-brand",
+      "kpi": { "name": "CPA", "target": 60.0, "direction": "lower_is_better" },
+      "frequency_cap_per_week": null
+    }
+  },
+  "projection_rates": {
+    "programmatic_cpm": { "low": 4.0, "high": 8.0, "unit": "currency per 1000 impressions" },
+    "social_cpm": { "low": 6.0, "high": 10.0, "unit": "currency per 1000 impressions" },
+    "search_cpc": { "low": 1.0, "high": 3.0, "unit": "currency per click" }
+  },
+  "channel_labels": {
+    "social": "Social",
+    "programmatic": "Programmatic",
+    "search": "Search"
+  }
+}

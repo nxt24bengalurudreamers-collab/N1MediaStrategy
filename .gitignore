@@ -28,3 +28,20 @@ Thumbs.db
 .idea/
 # Decide before committing (open item, see doc/decisions/decision_log.md)
 # **/_answer_key/
+
+# Terraform: state, plans and provider cache are never committed (the lock file .terraform.lock.hcl is committed)
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+.terraform/
+crash.log
+
+# V1 demo (local runtime data and secrets)
+.env
+localOnly/
+.venv/
+__pycache__/
+.pytest_cache/
+frontend_svc/node_modules/
+frontend_svc/dist/

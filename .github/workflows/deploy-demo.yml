@@ -1,0 +1,117 @@
+# Manual promotion to demo. The same tag as dev (promote) or an earlier tag (rollback).
+# The check job runs against dev. The deploy job waits for a reviewer on the demo GitHub Environment (G8).
+name: deploy-demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "12-character commit SHA. Promote: must be live in dev. Rollback: must exist in the registry."
+        required: true
+        type: string
+      mode:
+        description: "promote or rollback"
+        required: true
+        type: choice
+        options: [promote, rollback]
+        default: promote
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-demo
+  cancel-in-progress: false
+
+env:
+  PROJECT_NAME: media-engine
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: dev
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ENVIRONMENT: dev
+      CLOUD_PROVIDER: ${{ vars.CLOUD_PROVIDER }}
+      IMAGE_REGISTRY: ${{ vars.IMAGE_REGISTRY }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: AWS login (dev deployer role, read only in practice)
+        if: vars.CLOUD_PROVIDER == 'aws'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOYER_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: GCP login (dev deployer service account)
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: Set up gcloud
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: G9 tag check against dev
+        env:
+          TAG: ${{ inputs.image_tag }}
+          MODE: ${{ inputs.mode }}
+        run: bash deployment/pipelines/check_tag.sh "$TAG" "$MODE"
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: demo
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ENVIRONMENT: demo
+      CLOUD_PROVIDER: ${{ vars.CLOUD_PROVIDER }}
+      IMAGE_REGISTRY: ${{ vars.IMAGE_REGISTRY }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+      SERVICE_URL: ${{ vars.SERVICE_URL }}
+      SMOKE_PROJECT_ID: ${{ vars.SMOKE_PROJECT_ID }}
+      SMOKE_DATASET_VERSION_ID: ${{ vars.SMOKE_DATASET_VERSION_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: AWS login (demo deployer role, OIDC)
+        if: vars.CLOUD_PROVIDER == 'aws'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOYER_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: GCP login (demo deployer service account, Workload Identity Federation)
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: Set up gcloud
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: G5 and G6 migrate and deploy
+        env:
+          TAG: ${{ inputs.image_tag }}
+          RUN_MIGRATIONS: ${{ inputs.mode == 'promote' }}
+        run: bash deployment/pipelines/deploy.sh "$TAG" "$RUN_MIGRATIONS"
+
+      - name: G7 smoke test
+        run: bash deployment/pipelines/smoke.sh

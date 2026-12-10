@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://media-engine.local/schemas/plan.v1.json",
+  "title": "Media plan JSON contract v1 (strategy and optimization)",
+  "description": "One document per plan version. The LLM must return this shape. Code checks budget sums, shares, dates and guardrails after validation (see doc/data/plan_json_contract_v1.md).",
+  "type": "object",
+  "required": ["schema_version", "use_case", "plan_meta", "campaign", "budget", "kpi", "layers", "guardrails", "projections", "validation"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "plan.v1" },
+    "use_case": { "enum": ["strategy", "optimization"] },
+
+    "plan_meta": {
+      "type": "object",
+      "required": ["plan_id", "run_id", "version", "created_at", "provider", "source_upload"],
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": { "type": "string", "minLength": 1 },
+        "run_id": { "type": "string", "minLength": 1 },
+        "version": { "type": "integer", "minimum": 1 },
+        "parent_version": { "type": ["integer", "null"], "minimum": 1 },
+        "change_request": { "type": ["string", "null"] },
+        "created_at": { "type": "string", "format": "date-time" },
+        "provider": {
+          "type": "object",
+          "required": ["name", "model", "fallback", "prompt_version"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "enum": ["bedrock", "dentsu_gpt", "mock"] },
+            "model": { "type": "string" },
+            "fallback": { "type": "boolean" },
+            "prompt_version": { "type": "string" }
+          }
+        },
+        "source_upload": {
+          "type": "object",
+          "required": ["upload_id", "filename", "sha256", "dataset_id"],
+          "additionalProperties": false,
+          "properties": {
+            "upload_id": { "type": "string" },
+            "filename": { "type": "string" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "dataset_id": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+
+    "campaign": {
+      "type": "object",
+      "required": ["advertiser", "market", "currency", "objective", "campaign_name", "flight_start", "flight_end", "flight_days"],
+      "additionalProperties": false,
+      "properties": {
+        "advertiser": { "type": "string", "minLength": 1 },
+        "market": { "type": "string", "minLength": 2, "maxLength": 3 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "objective": { "enum": ["awareness", "consideration", "conversion", "leadgen", "appinstalls", "videoviews"] },
+        "campaign_name": { "type": "string", "minLength": 1 },
+        "campaign_id": { "type": ["string", "null"] },
+        "flight_start": { "type": "string", "format": "date" },
+        "flight_end": { "type": "string", "format": "date" },
+        "flight_days": { "type": "integer", "minimum": 1 },
+        "as_of_date": { "type": ["string", "null"], "format": "date" },
+        "stage": { "enum": ["planning", "launch", "early", "mid", "late", "ended", null] }
+      }
+    },
+
+    "budget": {
+      "type": "object",
+      "required": ["total", "currency", "basis", "allocated", "unallocated", "within_budget"],
+      "additionalProperties": false,
+      "properties": {
+        "total": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "basis": { "type": "string" },
+        "allocated": { "type": "number", "minimum": 0 },
+        "unallocated": { "type": "number" },
+        "within_budget": { "type": "boolean" }
+      }
+    },
+
+    "kpi": {
+      "type": "object",
+      "required": ["primary_kpi", "direction", "target", "good_index_threshold"],
+      "additionalProperties": false,
+      "properties": {
+        "primary_kpi": { "type": "string", "minLength": 1 },
+        "direction": { "enum": ["higher_is_better", "lower_is_better"] },
+        "target": { "type": "number" },
+        "good_index_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+
+    "channel_split": {
+      "type": ["array", "null"],
+      "description": "Strategy only (null for optimization). Shares add to 100. Amounts add to budget.total.",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["channel", "share_pct", "amount", "role", "rationale"],
+        "additionalProperties": false,
+        "properties": {
+          "channel": { "enum": ["social", "programmatic", "search"] },
+          "share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "amount": { "type": "number", "minimum": 0 },
+          "role": { "enum": ["lead", "support"] },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+
+    "insertion_orders": {
+      "type": ["array", "null"],
+      "description": "Strategy only (null for optimization). Mirrors the IO and line-item structure of the client brief.",
+      "items": {
+        "type": "object",
+        "required": ["io_id", "name", "budget", "pacing", "status", "line_items"],
+        "additionalProperties": false,
+        "properties": {
+          "io_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "budget": { "type": "number", "minimum": 0 },
+          "pacing": { "enum": ["even", "front_loaded", "back_loaded"] },
+          "status": { "enum": ["existing", "resized", "proposed"] },
+          "line_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["line_item_id", "name", "channel", "platform", "type", "budget", "status", "kpi", "frequency_cap_per_week", "start_date", "end_date", "basis"],
+              "additionalProperties": false,
+              "properties": {
+                "line_item_id": { "type": "string", "minLength": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "channel": { "enum": ["social", "programmatic", "search"] },
+                "platform": { "type": "string", "minLength": 1 },
+                "type": { "type": "string", "minLength": 1 },
+                "budget": { "type": "number", "minimum": 0 },
+                "status": { "enum": ["existing", "resized", "proposed"] },
+                "kpi": {
+                  "type": "object",
+                  "required": ["name", "target", "direction"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": { "type": "string" },
+                    "target": { "type": "number" },
+                    "direction": { "enum": ["higher_is_better", "lower_is_better"] }
+                  }
+                },
+                "frequency_cap_per_week": { "type": ["integer", "null"], "minimum": 0 },
+                "start_date": { "type": "string", "format": "date" },
+                "end_date": { "type": "string", "format": "date" },
+                "basis": { "enum": ["brief", "assumption"] }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "optimization_window": {
+      "type": ["object", "null"],
+      "description": "Optimization only. Analysis window (observed) and horizon (proposed).",
+      "required": ["analysis_start", "analysis_end", "analysis_days", "horizon_start", "horizon_end", "horizon_days"],
+      "additionalProperties": false,
+      "properties": {
+        "analysis_start": { "type": "string", "format": "date" },
+        "analysis_end": { "type": "string", "format": "date" },
+        "analysis_days": { "type": "integer", "minimum": 1 },
+        "horizon_start": { "type": "string", "format": "date" },
+        "horizon_end": { "type": "string", "format": "date" },
+        "horizon_days": { "type": "integer", "minimum": 1 }
+      }
+    },
+
+    "diagnosis": {
+      "type": ["array", "null"],
+      "description": "Optimization only. Numbers are computed in code (analysed layer). The LLM may not change them.",
+      "items": {
+        "type": "object",
+        "required": ["line_item_id", "name", "pacing_pct", "pace_status", "kpi_index", "kpi_status", "quadrant", "spend", "conversions", "tracking_break"],
+        "additionalProperties": false,
+        "properties": {
+          "line_item_id": { "type": "string" },
+          "name": { "type": "string" },
+          "pacing_pct": { "type": ["number", "null"] },
+          "pace_status": { "enum": ["under", "on_track", "over", "not_evaluated"] },
+          "kpi_index": { "type": ["number", "null"] },
+          "kpi_status": { "enum": ["good", "low", "not_evaluated"] },
+          "quadrant": { "enum": ["Q1", "Q2", "Q3", "Q4", "not_classified"] },
+          "spend": { "type": "number", "minimum": 0 },
+          "conversions": { "type": "number", "minimum": 0 },
+          "tracking_break": { "type": "boolean" }
+        }
+      }
+    },
+
+    "actions": {
+      "type": ["array", "null"],
+      "description": "Optimization only. Proposed changes for human approval. Never applied by the engine.",
+      "items": {
+        "type": "object",
+        "required": ["action_id", "line_item_id", "action_type", "quadrant", "from_amount", "to_amount", "change_pct", "rationale", "approval_required"],
+        "additionalProperties": false,
+        "properties": {
+          "action_id": { "type": "string", "minLength": 1 },
+          "line_item_id": { "type": "string", "minLength": 1 },
+          "action_type": { "enum": ["shift_budget", "change_bid", "change_frequency", "rotate_creative", "pause", "fix_tracking", "keep"] },
+          "quadrant": { "enum": ["Q1", "Q2", "Q3", "Q4", "not_classified"] },
+          "from_amount": { "type": "number", "minimum": 0 },
+          "to_amount": { "type": "number", "minimum": 0 },
+          "change_pct": { "type": "number", "minimum": -100 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "approval_required": { "const": true }
+        }
+      }
+    },
+
+    "guardrails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["guardrail_id", "metric", "operator", "threshold", "applies_to", "source", "status", "observed_value"],
+        "additionalProperties": false,
+        "properties": {
+          "guardrail_id": { "type": "string" },
+          "metric": { "type": "string" },
+          "operator": { "enum": ["<=", ">="] },
+          "threshold": { "type": "number" },
+          "applies_to": { "type": "string" },
+          "source": { "enum": ["brief", "default"] },
+          "status": { "enum": ["pass", "fail", "not_evaluated"] },
+          "observed_value": { "type": ["number", "null"] }
+        }
+      }
+    },
+
+    "projections": {
+      "type": "array",
+      "description": "Projected outcomes. Always separate from observed figures (layer observed). Each one names its assumptions.",
+      "items": {
+        "type": "object",
+        "required": ["projection_id", "metric", "low", "high", "unit", "basis", "assumption_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "projection_id": { "type": "string" },
+          "metric": { "type": "string" },
+          "low": { "type": "number" },
+          "high": { "type": "number" },
+          "unit": { "type": "string" },
+          "basis": { "enum": ["assumption", "model"] },
+          "assumption_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "layers": {
+      "type": "object",
+      "description": "Four layers, never fewer (I-18). Observed and analysed are produced by code; the LLM writes proposed and justified.",
+      "required": ["observed", "analysed", "proposed", "justified"],
+      "additionalProperties": false,
+      "properties": {
+        "observed": {
+          "type": "object",
+          "required": ["source_files", "items"],
+          "additionalProperties": false,
+          "properties": {
+            "source_files": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "value", "unit", "source"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "value": { "type": ["number", "string", "null"] },
+                  "unit": { "type": "string" },
+                  "source": { "type": "string", "description": "file and sheet or row, for example 'IO Summary!B8' or 'daily:rows 2026-11-15..2026-11-24'" }
+                }
+              }
+            }
+          }
+        },
+        "analysed": {
+          "type": "object",
+          "required": ["calculations"],
+          "additionalProperties": false,
+          "properties": {
+            "calculations": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "formula", "value", "inputs"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "label": { "type": "string" },
+                  "formula": { "type": "string" },
+                  "value": { "type": ["number", "string", "null"] },
+                  "inputs": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "proposed": {
+          "type": "object",
+          "required": ["summary", "highlights", "changes"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string", "minLength": 1 },
+            "highlights": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string" } },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["ref", "description"],
+                "additionalProperties": false,
+                "properties": {
+                  "ref": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "justified": {
+          "type": "object",
+          "required": ["reasoning", "assumptions", "confidence", "risks", "what_would_change_the_answer"],
+          "additionalProperties": false,
+          "properties": {
+            "reasoning": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["assumption_id", "statement", "basis", "confidence"],
+                "additionalProperties": false,
+                "properties": {
+                  "assumption_id": { "type": "string" },
+                  "statement": { "type": "string" },
+                  "basis": { "type": "string" },
+                  "confidence": { "enum": ["low", "medium", "high"] }
+                }
+              }
+            },
+            "confidence": { "enum": ["low", "medium", "high"] },
+            "risks": { "type": "array", "items": { "type": "string" } },
+            "what_would_change_the_answer": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+
+    "validation": {
+      "type": "object",
+      "description": "Filled by code after validation. The LLM may leave it empty.",
+      "required": ["schema_valid", "budget_check", "grounding_check", "warnings", "checked_by"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_valid": { "type": "boolean" },
+        "budget_check": { "type": "boolean" },
+        "grounding_check": { "type": "boolean" },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "checked_by": { "const": "code" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "use_case": { "const": "strategy" } }, "required": ["use_case"] },
+      "then": {
+        "required": ["channel_split", "insertion_orders"],
+        "properties": {
+          "channel_split": { "type": "array", "minItems": 1 },
+          "insertion_orders": { "type": "array", "minItems": 1 },
+          "optimization_window": { "type": "null" },
+          "diagnosis": { "type": "null" },
+          "actions": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "use_case": { "const": "optimization" } }, "required": ["use_case"] },
+      "then": {
+        "required": ["optimization_window", "diagnosis", "actions"],
+        "properties": {
+          "channel_split": { "type": "null" },
+          "insertion_orders": { "type": "null" },
+          "optimization_window": { "type": "object" },
+          "diagnosis": { "type": "array", "minItems": 1 },
+          "actions": { "type": "array", "minItems": 1 }
+        }
+      }
+    }
+  ]
+}

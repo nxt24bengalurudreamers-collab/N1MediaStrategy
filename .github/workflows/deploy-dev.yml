@@ -1,0 +1,147 @@
+# Automatic deploy to dev on every push to main (gates G1 to G7), and manual rollback or redeploy of a tag.
+# Cloud is chosen by the dev GitHub Environment variable CLOUD_PROVIDER (aws or gcp).
+name: deploy-dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "12-character commit SHA already in the registry."
+        required: true
+        type: string
+      run_migrations:
+        description: "Run the three migrations before the deploy. Leave false for a rollback."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+env:
+  PROJECT_NAME: media-engine
+
+jobs:
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: G1 tests and pack checks
+        run: bash deployment/pipelines/test.sh
+
+  build:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: dev
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ENVIRONMENT: dev
+      CLOUD_PROVIDER: ${{ vars.CLOUD_PROVIDER }}
+      IMAGE_REGISTRY: ${{ vars.IMAGE_REGISTRY }}
+      SCAN_FAIL_SEVERITY: ${{ vars.SCAN_FAIL_SEVERITY }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: AWS login (deployer role, OIDC)
+        if: vars.CLOUD_PROVIDER == 'aws'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOYER_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: GCP login (deployer service account, Workload Identity Federation)
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: Set up gcloud
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: G2 to G4 build, push and scan
+        run: bash deployment/pipelines/build_push.sh "$GITHUB_SHA"
+
+  deploy:
+    needs: build
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || needs.build.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: dev
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ENVIRONMENT: dev
+      CLOUD_PROVIDER: ${{ vars.CLOUD_PROVIDER }}
+      IMAGE_REGISTRY: ${{ vars.IMAGE_REGISTRY }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+      SERVICE_URL: ${{ vars.SERVICE_URL }}
+      SMOKE_PROJECT_ID: ${{ vars.SMOKE_PROJECT_ID }}
+      SMOKE_DATASET_VERSION_ID: ${{ vars.SMOKE_DATASET_VERSION_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: AWS login (deployer role, OIDC)
+        if: vars.CLOUD_PROVIDER == 'aws'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOYER_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: GCP login (deployer service account, Workload Identity Federation)
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: Set up gcloud
+        if: vars.CLOUD_PROVIDER == 'gcp'
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Resolve image tag
+        id: tag
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.image_tag }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then tag="${INPUT_TAG:0:12}"; else tag="${SHA:0:12}"; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: G5 and G6 migrate and deploy
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          RUN_MIGRATIONS: ${{ github.event_name == 'push' || inputs.run_migrations }}
+        run: bash deployment/pipelines/deploy.sh "$TAG" "$RUN_MIGRATIONS"
+
+      - name: G7 smoke test
+        run: bash deployment/pipelines/smoke.sh
