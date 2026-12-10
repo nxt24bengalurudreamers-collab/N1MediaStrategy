@@ -71,3 +71,19 @@ A planner in the Optimization tab chooses a use case, picks one DV360 Standard D
 - Accuracy of the quadrant result against the answer key. The answer key is a test oracle only and is not read by the product (Phase 2 harness, not built here).
 - Multi-file input (V2).
 - Whether the reference-brief targets (A-OPT-01) are the right source for the client (Q-053).
+
+## Carried from the earlier full design (deferred, not in V1)
+
+The earlier four-container design of this flow had these gates and steps. They are not in the V1 build. They stay here so the V2 PRD can take them up. Source: the earlier version of this file, in git history at `a52fbc0`.
+
+| Item | Earlier design | Status |
+|---|---|---|
+| Volume floor (G-09) | Propose actions only when the window has enough data; otherwise "insufficient data", widen the window or wait | V2 (V1 analyses whatever days the file holds and warns) |
+| Learning-phase and final-days freeze (G-12, G-13) | Propose pacing-only or no change for a line in learning or in its last days | V2 (no learning-phase input in V1) |
+| Required files for the objective (for example floodlight for conversion) | Continue, or warning with reduced depth | V2 (V1 reads one file) |
+| Duplicate or missing day in the window | Warning in the validation summary, or block and ask for a re-pull | Duplicates block in V1; missing days warn |
+| Pushback and re-run with `parent_run_id` | `POST /api/platform/v1/pushbacks`, `POST /api/optimization/v1/runs/{run_id}/rerun` | V2 |
+| Submit an action for approval, approval matrix by amount and type | `POST /api/optimization/v1/actions/{action_id}/submit` | V2 (V1 approves the whole plan) |
+| Applied-manually record per action | `optimization_actions` (applied_manually) | V2 (V1 records the approved Excel only) |
+| Structured `optimization_actions` and `pacing_snapshots` tables | Written per action and per snapshot | V2 (V1 stores the plan document and the pivots) |
+| `APPROVAL_REQUIRED` at a UI apply step | API blocks apply without approval | Partly in V1 (export requires approval) |

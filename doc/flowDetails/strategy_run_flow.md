@@ -63,3 +63,17 @@ A planner in the Strategy tab chooses a use case, picks an Excel brief from thei
 - Behaviour with the live Dentsu or Bedrock endpoint (the demo uses the mock provider; `LLM_PROVIDER=mock`).
 - Quality of the split against an SME playbook (Q-058).
 - Several runs in parallel on the same upload.
+
+## Carried from the earlier full design (deferred, not in V1)
+
+The earlier four-container design of this flow had these gates and steps. They are not in the V1 build. They stay here so the V2 PRD can take them up. Source: the earlier version of this file, in git history at `a52fbc0`.
+
+| Item | Earlier design | Status |
+|---|---|---|
+| Minimum spend for lead and support roles (G-03) | Warning; drop the channel with an explanation | V2 |
+| Channel available in market (G-18) | Drop an unavailable channel for the market (for example TikTok in India) | V2 (V1 has no market rules) |
+| Pushback on a layer, then re-run with `parent_run_id` | `POST /api/platform/v1/pushbacks`, `POST /api/strategy/v1/runs/{run_id}/rerun` | V2 (V1 uses chat, not a pushback record) |
+| Submit a recommendation for approval, with an approval matrix | `POST /api/strategy/v1/recommendations/{id}/submit`, `POST /api/platform/v1/approvals/{id}/decision` | V2 (V1 approves the whole plan) |
+| Rate the run with a feedback record | `POST /api/platform/v1/feedback` | Built in V1 (`feedback_ratings`) |
+| LLM cost cap | Run `failed` with partial trace; cap raised by admin | V2 (no cost cap in V1) |
+| Structured `guardrail_violations` table | Written when a guardrail fails | V2 (V1 keeps guardrail status in the plan) |
