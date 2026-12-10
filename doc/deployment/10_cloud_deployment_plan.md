@@ -81,7 +81,7 @@ Choice of Infrastructure as Code: **Terraform** (one language, large community, 
 6. A manual approval gate promotes the same tags to `demo`.
 7. Rollback: re-deploy the previous image tag; migrations are forward-only, so schema changes are additive in V1.
 
-CI/CD tool to confirm: GitHub Actions (if the repo lives on GitHub) or the company standard (CSV Q-011).
+CI/CD tool to confirm: GitHub Actions (if the repo lives on GitHub) or the company standard (CSV Q-011). Detailed design of this flow, with gates, rollback and Terraform state: `11_build_and_deploy_pipeline.md` (decision D-024, proposal for Gate A).
 
 ## 6. Secrets and configuration
 

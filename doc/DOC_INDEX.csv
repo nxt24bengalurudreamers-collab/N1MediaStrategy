@@ -42,3 +42,6 @@ Folder README: progress,"Dated notes written after a piece of work is complete: 
 Folder README: questions,"The questions that need answers from domain experts, legal, security or the product owner, in a CSV the product owner can share.",doc/questions/README.md
 Folder README: incidentAnalysis,"Records of one event (a bug, an incident, a one-off analysis)",doc/incidentAnalysis/README.md
 Folder README: validation,"Reports from end-user and SME validation rounds: the 15-scenario ratings, the answer-key comparison summary, and the one-page validation report.",doc/validation/README.md
+Build and deploy pipeline,"GitHub Actions workflows, image tagging and promotion, migrations, ECS deploy, smoke tests, rollback, Terraform layout and state, gates and error exits",doc/deployment/11_build_and_deploy_pipeline.md
+Build and deploy flow,"Step table for the build, dev deploy, demo promotion and rollback: trigger, service call, writes, gate, error exit",doc/flowDetails/build_deploy_flow.md
+Build and deploy flow diagram,"Draw.io flowchart of build, test, push, migrate, deploy, smoke test and demo promotion with gates and error exits",doc/flowDetails/build_deploy_flow.drawio
