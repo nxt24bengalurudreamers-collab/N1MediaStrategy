@@ -11,8 +11,8 @@ import time
 from dataclasses import dataclass
 from typing import Callable
 
-from ..common import log_event
-from ..settings import Settings
+from platform_svc.common.helpers import log_event
+from platform_svc.common.settings import Settings
 
 MockResponder = Callable[[dict], str]
 PROVIDER_NAMES = ("bedrock", "dentsu_gpt", "gcp_vertex", "mock")
@@ -48,16 +48,16 @@ class LLMResult:
 
 def make_provider(name: str, responder: MockResponder | None = None):
     if name == "mock":
-        from .mock import MockProvider
+        from platform_svc.llm.mock import MockProvider
         return MockProvider(responder)
     if name == "bedrock":
-        from .bedrock import BedrockProvider
+        from platform_svc.llm.bedrock import BedrockProvider
         return BedrockProvider()
     if name == "dentsu_gpt":
-        from .dentsu import DentsuGPTProvider
+        from platform_svc.llm.dentsu import DentsuGPTProvider
         return DentsuGPTProvider()
     if name == "gcp_vertex":
-        from .gcp import GCPVertexProvider
+        from platform_svc.llm.gcp import GCPVertexProvider
         return GCPVertexProvider()
     raise ValueError(f"unknown LLM provider '{name}'; use one of {', '.join(PROVIDER_NAMES)}")
 

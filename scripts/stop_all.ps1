@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
 $ports = @{ 'platform_svc' = 8100; 'strategy_svc' = 8101; 'optimization_svc' = 8102; 'frontend_svc' = 5190 }
 $keys = @{ 'platform_svc' = 'PLATFORM_PORT'; 'strategy_svc' = 'STRATEGY_PORT'; 'optimization_svc' = 'OPTIMIZATION_PORT'; 'frontend_svc' = 'FRONTEND_PORT' }
-foreach ($svc in $ports.Keys) {
+foreach ($svc in @($ports.Keys)) {
     $file = Join-Path $root "$svc\.env"
     if (Test-Path $file) {
         $line = Get-Content $file | Where-Object { $_ -match "^$($keys[$svc])=(\d+)" } | Select-Object -First 1

@@ -4,9 +4,9 @@ The parser itself (platform_svc.brief.parse_brief) is shared with optimization a
 """
 from __future__ import annotations
 
-from platform_svc.brief import parse_brief
-from platform_svc.common import now_iso
-from platform_svc.db import execute, fetch_one
+from platform_svc.services.brief import parse_brief
+from platform_svc.common.helpers import now_iso
+from platform_svc.common.db import execute, fetch_one
 
 from ..models.brief_facts import BriefFacts
 

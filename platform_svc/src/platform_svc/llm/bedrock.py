@@ -3,7 +3,7 @@
 """
 from __future__ import annotations
 
-from .core import ProviderError
+from platform_svc.llm.core import ProviderError
 
 CLIENT_FACTORY = None
 

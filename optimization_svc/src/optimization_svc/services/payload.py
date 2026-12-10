@@ -5,7 +5,7 @@ personal data (the upload passed the PII gate). The model proposes; code compute
 """
 from __future__ import annotations
 
-from platform_svc.settings import PROJECT_ROOT
+from platform_svc.common.settings import PROJECT_ROOT
 
 from ..models.constants import PROMPT_VERSION
 

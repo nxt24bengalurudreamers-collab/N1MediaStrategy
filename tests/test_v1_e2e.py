@@ -10,7 +10,7 @@ import openpyxl
 import pytest
 from fastapi.testclient import TestClient
 
-from platform_svc.settings import PROJECT_ROOT
+from platform_svc.common.settings import PROJECT_ROOT
 
 PACK = PROJECT_ROOT / "doc/data/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"
 DS01_BRIEF = PACK / "DS01_NorthwindSnacks_US_Awareness/00_Media_Brief_IO.xlsx"

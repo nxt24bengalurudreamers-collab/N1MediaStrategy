@@ -24,7 +24,8 @@ def checks(plan: dict, analysis: dict, settings) -> tuple[tuple[str, str] | None
         if diag["tracking_break"] and action["action_type"] == "shift_budget":
             blocking = blocking or ("TRACKING_FIRST",
                                     f"budget move on {action['line_item_id']} while tracking is broken (G-11)")
-        if action["action_type"] == "shift_budget" and abs(action["change_pct"]) > settings.max_step_size_pct + STEP_ROUNDING_PCT:
+        limit = settings.max_step_size_pct + STEP_ROUNDING_PCT
+        if action["action_type"] == "shift_budget" and abs(action["change_pct"]) > limit:
             blocking = blocking or ("STEP_SIZE_EXCEEDED", f"{action['action_id']} changes by {action['change_pct']}%, "
                                                           f"above {settings.max_step_size_pct:g}% (G-10)")
     if plan["budget"]["allocated"] > remaining + TOLERANCE:

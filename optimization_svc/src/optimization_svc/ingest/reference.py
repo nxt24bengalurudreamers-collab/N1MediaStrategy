@@ -7,9 +7,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from platform_svc.brief import parse_brief
-from platform_svc.common import ApiError
-from platform_svc.usecases import reference_path
+from platform_svc.services.brief import parse_brief
+from platform_svc.common.helpers import ApiError
+from platform_svc.services.usecases import reference_path
 
 
 def reference_file(case: dict) -> Path:

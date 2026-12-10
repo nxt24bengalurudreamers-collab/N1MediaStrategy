@@ -37,5 +37,8 @@ STEP_ROUNDING_PCT = 0.01
 # Line types left out of the viewability guardrail (connected TV is measured differently).
 CTV_LINE_TYPES = ("connected tv",)
 
+# Most recent days of the day pivot that are shown to the model in the LLM payload.
+PIVOT_SUMMARY_DAYS = 15
+
 __all__ = ["SERVICE", "PROMPT_VERSION", "STAGE_NAMES", "QUADRANTS", "PACE_STATES", "KPI_STATES", "STAGES_OK",
-           "TOLERANCE", "STEP_ROUNDING_PCT", "CTV_LINE_TYPES"]
+           "TOLERANCE", "STEP_ROUNDING_PCT", "CTV_LINE_TYPES", "PIVOT_SUMMARY_DAYS"]

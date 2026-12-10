@@ -1,19 +1,25 @@
 # strategy_svc/src
 
-UC-1 Strategy: brief extraction, availability, costing, channel mix, flighting, recommendation, Excel plan export.
+The Python source of the strategy service. The package is `strategy_svc/` inside this folder, so imports use `strategy_svc.*`.
 
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
+## Layout
 
-## What goes here
+| Module | What it does |
+|---|---|
+| `strategy_svc/main.py` | Builds the FastAPI app. Importing it has no side effects. |
+| `strategy_svc/api/routes.py` | The run router from `platform_svc.plan_runs`, plus `GET /runs/{run_id}/brief-facts`. |
+| `strategy_svc/ingest/brief_reader.py` | Reads the stored upload, parses it with `platform_svc.brief.parse_brief`, writes the `strategy_brief_facts` row. |
+| `strategy_svc/models/` | `constants.py` (service name, prompt version, stage names, channels, tolerance) and `brief_facts.py` (the brief snapshot). No I/O. |
+| `strategy_svc/services/facts.py` | Observed and analysed layers, and the reference block, built by code. |
+| `strategy_svc/services/payload.py` | The payloads sent to the model, and prompt loading. |
+| `strategy_svc/services/mock_responder.py` | The deterministic offline responder used when `LLM_PROVIDER=mock`. |
+| `strategy_svc/services/assembly.py` | Builds the full plan document from the model body, then checks it against the plan schema. |
+| `strategy_svc/services/checks.py` | Budget, flight dates, identifiers and shares, checked in code. |
+| `strategy_svc/services/pipeline.py` | The run pipeline: extracting text, calling the LLM, parsing (one repair retry), validating, saving. |
+| `strategy_svc/services/chat.py` | One chat turn: an answer, or a regenerated plan version. |
+| `strategy_svc/export/excel.py` | The Excel plan writer, built with `platform_svc.plan_export`. |
 
-- `api/`, `services/`, `models/`, `export/` subfolders
-- Run orchestrator (queued, running, succeeded, needs_review, failed)
+## Rules
 
-## What does not go here
-
-- Pacing, KPI index and quadrant code (that is `optimization_svc`)
-
-## Related
-
-- `doc/flowDetails/strategy_run_flow.md`
-- `doc/data/07_data_model_erd.md` section 2.2
+- Strategy imports only `platform_svc`. It never imports `optimization_svc`.
+- Model names, thresholds and budgets come from settings or config files, not from code.

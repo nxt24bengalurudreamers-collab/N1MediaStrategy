@@ -7,9 +7,9 @@ from __future__ import annotations
 
 import json
 
-from platform_svc.common import new_id, now_iso
+from platform_svc.common.helpers import new_id, now_iso
 from platform_svc.llm import extract_json
-from platform_svc.plan_contract import plan_schema, schema_errors
+from platform_svc.schemas.plan_contract import plan_schema, schema_errors
 
 from ..models.constants import PROMPT_VERSION, TOLERANCE
 

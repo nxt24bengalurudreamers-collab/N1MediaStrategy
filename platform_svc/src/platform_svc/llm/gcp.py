@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import httpx
 
-from .core import ProviderError
+from platform_svc.llm.core import ProviderError
 
 HTTP_TRANSPORT = None
 TOKEN_SOURCE = None

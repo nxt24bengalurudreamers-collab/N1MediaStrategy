@@ -9,8 +9,8 @@ from __future__ import annotations
 import json
 
 from platform_svc.llm import LLMFailed, call_llm
-from platform_svc.plan_runs import NeedsReview, RunContext
-from platform_svc.settings import PROJECT_ROOT
+from platform_svc.services.plan_runs import NeedsReview, RunContext
+from platform_svc.common.settings import PROJECT_ROOT
 
 from ..ingest.brief_reader import ingest_brief
 from ..models.constants import PROMPT_VERSION

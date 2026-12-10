@@ -7,9 +7,9 @@ from __future__ import annotations
 
 import json
 
-from platform_svc.common import ApiError
+from platform_svc.common.helpers import ApiError
 from platform_svc.llm import LLMFailed, call_llm, extract_json
-from platform_svc.plan_contract import chat_schema, schema_errors
+from platform_svc.schemas.plan_contract import chat_schema, schema_errors
 
 from ..models.brief_facts import BriefFacts
 from ..models.constants import PROMPT_VERSION

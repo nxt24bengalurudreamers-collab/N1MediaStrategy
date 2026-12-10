@@ -13,8 +13,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from platform_svc.common import ApiError
-from platform_svc.settings import PROJECT_ROOT, Settings
+from platform_svc.common.helpers import ApiError
+from platform_svc.common.settings import PROJECT_ROOT, Settings
 
 from ..models.constants import CTV_LINE_TYPES, QUADRANTS
 from ..models.window import plan_horizon, select_window
@@ -145,7 +145,10 @@ def evaluate_guardrails(brief_guardrails: list[dict], observed_viewability: floa
     for g in brief_guardrails:
         metric = g["metric"].lower()
         if "viewab" in metric and observed_viewability is not None:
-            ok = observed_viewability >= g["threshold"] if g["operator"] == ">=" else observed_viewability <= g["threshold"]
+            if g["operator"] == ">=":
+                ok = observed_viewability >= g["threshold"]
+            else:
+                ok = observed_viewability <= g["threshold"]
             status, observed_value = ("pass" if ok else "fail"), observed_viewability
         else:
             status, observed_value = "not_evaluated", None

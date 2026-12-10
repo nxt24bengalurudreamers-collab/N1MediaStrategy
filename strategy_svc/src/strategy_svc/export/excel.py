@@ -4,7 +4,7 @@ The workbook is built by platform_svc.plan_export.build_workbook. This module on
 """
 from __future__ import annotations
 
-from platform_svc.plan_export import build_workbook
+from platform_svc.services.plan_export import build_workbook
 
 
 def _layers_sheet(plan: dict) -> dict:

@@ -11,8 +11,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .db import reset_engines
-from .settings import PROJECT_ROOT, reset_settings
+from platform_svc.common.db import reset_engines
+from platform_svc.common.settings import PROJECT_ROOT, reset_settings
 
 SRC_DIRS = ("platform_svc/src", "strategy_svc/src", "optimization_svc/src")
 TEST_ENV = {
@@ -45,5 +45,5 @@ def configure(tmp_root: Path | None = None) -> Path:
 
 
 def prepare() -> dict:
-    from .bootstrap import prepare as run_bootstrap
+    from platform_svc.services.bootstrap import prepare as run_bootstrap
     return run_bootstrap()

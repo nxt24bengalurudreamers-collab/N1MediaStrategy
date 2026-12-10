@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from .core import ProviderError
+from platform_svc.llm.core import ProviderError
 
 
 class MockProvider:

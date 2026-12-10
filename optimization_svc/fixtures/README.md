@@ -1,18 +1,7 @@
 # fixtures (optimization)
 
-Small hand-made flight files for unit tests (for example two line items for three days) with the expected results written by hand.
+`ds01_daily_summary.json` and `ds02_daily_summary.json`: expected results for the CH031 DS01 and DS02 packs with the default window (15 days) and default horizon (15 days). Each holds the daily file facts, the pivot row counts and totals, the analysis window and horizon, the campaign remaining, the quadrant counts, and per line: pacing % (2 dp), pace status, KPI index, KPI status, quadrant and tracking break. It also holds the guardrail results.
 
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
+DS02's horizon is requested as 15 days but capped at the flight end, so the effective horizon is 10 days (`window.horizon_days_requested` shows the request).
 
-## What goes here
-
-- Tiny CSV files and their expected outputs
-
-## What does not go here
-
-- The full pack
-- The answer key
-
-## Related
-
-- `doc/data/08_dataset_contract_dv360.md`
+Read by `tests/test_fixtures.py` and `tests/test_pivots.py`. The files were generated from the V1 analysis code and match the results recorded before the refactor. Change them only after a deliberate change to the analysis rules, with a decision log entry.

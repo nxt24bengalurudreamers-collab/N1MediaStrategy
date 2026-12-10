@@ -1,17 +1,7 @@
 # prompts (optimization)
 
-Versioned prompts for driver diagnosis (`diagnose_driver`) and the optimization strategy composer (`draft_action`).
+`optimization_plan.md`: the prompt for the plan body (actions, projections, proposed and justified layers).
 
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
+`optimization_chat.md`: the prompt for a chat answer, which regenerates the plan only when a change is requested.
 
-## What goes here
-
-- `<prompt_id>/<version>.md` files with the JSON schema in the header
-
-## What does not go here
-
-- Identifiable data in examples
-
-## Related
-
-- `doc/architecture/05_ai_agent_and_llm_layer.md` section 3
+Both are read by `services/payload.py` (`read_prompt`). The payload carries `prompt_version` `optimization.v1` and aggregated facts only (see `services/payload.py`).

@@ -7,12 +7,12 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from platform_svc.db import get_engine, migrate
+from platform_svc.common.db import get_engine, migrate
 from platform_svc.llm import ProviderError, call_llm, LLMFailed
 from platform_svc.llm import core as llm_core
 from platform_svc.llm import bedrock, dentsu, gcp
-from platform_svc.pii import scan_table
-from platform_svc.settings import get_settings
+from platform_svc.services.pii import scan_table
+from platform_svc.common.settings import get_settings
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 

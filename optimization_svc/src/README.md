@@ -1,18 +1,9 @@
 # optimization_svc/src
 
-UC-2 Optimization: file ingest and validation, pacing and KPI index, quadrant classification, driver diagnosis, optimization strategy JSON, Excel plan export.
+The Python package `optimization_svc`. Put this folder on `sys.path` (the tests and `scripts/run_service.py` do this).
 
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
+Subpackages: `api`, `models`, `ingest`, `analytics`, `services`, `export`. Each has its own README. `main.py` builds the app.
 
-## What goes here
+Dependency direction: `api` and `services` depend on `analytics`, `ingest`, `models` and `export`. `models` depends on nothing in the service. The package imports only `platform_svc` (common helpers, settings, database, LLM adapters, plan run engine, brief parser, Excel helper).
 
-- `api/`, `ingest/`, `analytics/`, `services/`, `models/`, `export/` subfolders
-
-## What does not go here
-
-- Channel planning logic (that is `strategy_svc`)
-
-## Related
-
-- `doc/flowDetails/optimization_run_flow.md`
-- `doc/data/08_dataset_contract_dv360.md`
+Status: Implemented (V1 demo).

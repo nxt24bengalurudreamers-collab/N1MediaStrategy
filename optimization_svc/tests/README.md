@@ -1,18 +1,16 @@
 # tests (optimization)
 
-Unit, API and numeric tests. The numeric tests compare pacing, KPI index and quadrant with the answer key through `tools/answer_key_harness/` only.
+Run from the repo root: `.venv\Scripts\python.exe -m pytest optimization_svc/tests -q -W ignore`.
 
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
+`conftest.py` puts the source folders on `sys.path`, removes threshold variables from the environment (fixtures assume the documented defaults), and calls the platform test helper: one temporary SQLite file and object store, mock LLM, platform bootstrap.
 
-## What goes here
+| File | What it checks |
+|---|---|
+| `test_daily_file.py` | footer skipped and counted, duplicate rejected, missing column rejected, thousands separators and percent signs, blanks, encoding |
+| `test_pivots.py` | pivot arithmetic on synthetic rows; pack totals equal the fixtures |
+| `test_analysis.py` | pacing band edges, KPI index both directions, KPI actuals from config, quadrant table, tracking break, envelope clipping, viewability guardrail, window and horizon |
+| `test_checks.py` | step size (with rounding allowance), tracking first, budget tolerance, grounding, warnings |
+| `test_fixtures.py` | DS01 and DS02 lines, window, horizon, counts, guardrails equal the fixtures |
+| `test_api.py` | platform login and upload, run to succeeded, summary row, 404 and environment scoping, pivots, chat to version 2, approval, Excel export, DS02 summary |
 
-- `unit/`, `api/`, `numeric/`, `scenarios/` subfolders
-
-## What does not go here
-
-- Copies of the answer key
-
-## Related
-
-- `tools/answer_key_harness/README.md`
-- `doc/governance/15_testing_validation_feedback_loop.md` section 1
+Dataset tests skip cleanly when the CH031 pack is not in `doc/data`.

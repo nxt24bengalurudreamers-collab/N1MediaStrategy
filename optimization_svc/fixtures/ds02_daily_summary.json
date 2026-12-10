@@ -1,0 +1,104 @@
+{
+  "_note": "Expected results for the default window (15 days) and default horizon (15 days) on the CH031 pack, as produced by the V1 optimization analysis. The horizon is capped at the flight end when the cap applies (see window.horizon_days_requested). Read by tests/test_fixtures.py and tests/test_pivots.py. Change only after a deliberate change to the analysis rules.",
+  "dataset_id": "DS02",
+  "use_case_id": "optimization_ds02_lumora_uk_conversion",
+  "daily_file": "DS02_LumoraSkincare_UK_Conversion/01_DV360_Standard_Daily_LineItem.csv",
+  "reference_brief": "DS02_LumoraSkincare_UK_Conversion/00_Media_Brief_IO.xlsx",
+  "requested": {
+    "window_days": 15,
+    "horizon_days": 15
+  },
+  "daily_file_facts": {
+    "data_rows": 80,
+    "footer_rows_skipped": 6,
+    "dates": 20,
+    "first_date": "2026-11-10",
+    "last_date": "2026-11-29"
+  },
+  "pivots": {
+    "pivot_line_item_rows": 4,
+    "pivot_day_rows": 20,
+    "pivot_channel_rows": 2,
+    "days": 20,
+    "total_cost": 39456.08,
+    "total_conversions": 575.0,
+    "total_revenue": 43164.96
+  },
+  "window": {
+    "analysis_start": "2026-11-15",
+    "analysis_end": "2026-11-29",
+    "analysis_days": 15,
+    "horizon_start": "2026-11-30",
+    "horizon_end": "2026-12-09",
+    "horizon_days": 10,
+    "horizon_days_requested": 15
+  },
+  "campaign_remaining": 22635.04,
+  "quadrant_counts": {
+    "Q1": 0,
+    "Q2": 4,
+    "Q3": 0,
+    "Q4": 0,
+    "not_classified": 0
+  },
+  "tracking_break_count": 0,
+  "lines": [
+    {
+      "line_item_id": "438793599",
+      "name": "LUM_UK_PR_PMP_PremiumPublishers_Display",
+      "pacing_pct": 100.27,
+      "pace_status": "on_track",
+      "kpi_index": 0.7802,
+      "kpi_status": "low",
+      "quadrant": "Q2",
+      "tracking_break": false
+    },
+    {
+      "line_item_id": "739764470",
+      "name": "LUM_UK_PF_OpenWeb_OLV_15s",
+      "pacing_pct": 96.95,
+      "pace_status": "on_track",
+      "kpi_index": 0.8662,
+      "kpi_status": "low",
+      "quadrant": "Q2",
+      "tracking_break": false
+    },
+    {
+      "line_item_id": "741167853",
+      "name": "LUM_UK_PR_Prospecting_Display_InMarket",
+      "pacing_pct": 96.88,
+      "pace_status": "on_track",
+      "kpi_index": 0.7968,
+      "kpi_status": "low",
+      "quadrant": "Q2",
+      "tracking_break": false
+    },
+    {
+      "line_item_id": "811215004",
+      "name": "LUM_UK_PF_Retargeting_Display_SiteVisitors30d",
+      "pacing_pct": 101.2,
+      "pace_status": "on_track",
+      "kpi_index": 0.8262,
+      "kpi_status": "low",
+      "quadrant": "Q2",
+      "tracking_break": false
+    }
+  ],
+  "guardrails": [
+    {
+      "metric": "Viewability (minimum)",
+      "status": "fail",
+      "observed_value": 0.6938
+    },
+    {
+      "metric": "Invalid traffic, IVT (maximum)",
+      "status": "not_evaluated",
+      "observed_value": null
+    },
+    {
+      "metric": "Brand-unsafe impressions (maximum)",
+      "status": "not_evaluated",
+      "observed_value": null
+    }
+  ]
+}

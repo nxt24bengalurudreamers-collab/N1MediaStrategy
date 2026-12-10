@@ -1,7 +1,7 @@
 """Final optimization plan as Excel (decision D-038)."""
 from __future__ import annotations
 
-from platform_svc.plan_export import build_workbook
+from platform_svc.services.plan_export import build_workbook
 
 
 def _layers_sheet(plan: dict) -> dict:

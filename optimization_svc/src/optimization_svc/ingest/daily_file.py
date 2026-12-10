@@ -11,7 +11,7 @@ import datetime as dt
 import io
 import re
 
-from platform_svc.common import ApiError
+from platform_svc.common.helpers import ApiError
 
 _DATE = re.compile(r"^(\d{4})[/-](\d{2})[/-](\d{2})$")
 REQUIRED = {

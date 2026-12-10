@@ -1,0 +1,104 @@
+{
+  "_note": "Expected results for the default window (15 days) and default horizon (15 days) on the CH031 pack, as produced by the V1 optimization analysis. The horizon is capped at the flight end when the cap applies (see window.horizon_days_requested). Read by tests/test_fixtures.py and tests/test_pivots.py. Change only after a deliberate change to the analysis rules.",
+  "dataset_id": "DS01",
+  "use_case_id": "optimization_ds01_northwind_us_awareness",
+  "daily_file": "DS01_NorthwindSnacks_US_Awareness/01_DV360_Standard_Daily_LineItem.csv",
+  "reference_brief": "DS01_NorthwindSnacks_US_Awareness/00_Media_Brief_IO.xlsx",
+  "requested": {
+    "window_days": 15,
+    "horizon_days": 15
+  },
+  "daily_file_facts": {
+    "data_rows": 40,
+    "footer_rows_skipped": 6,
+    "dates": 10,
+    "first_date": "2026-11-15",
+    "last_date": "2026-11-24"
+  },
+  "pivots": {
+    "pivot_line_item_rows": 4,
+    "pivot_day_rows": 10,
+    "pivot_channel_rows": 4,
+    "days": 10,
+    "total_cost": 66981.73,
+    "total_conversions": 6086.0,
+    "total_revenue": 76560.18
+  },
+  "window": {
+    "analysis_start": "2026-11-15",
+    "analysis_end": "2026-11-24",
+    "analysis_days": 10,
+    "horizon_start": "2026-11-25",
+    "horizon_end": "2026-12-09",
+    "horizon_days": 15,
+    "horizon_days_requested": 15
+  },
+  "campaign_remaining": 158739.82,
+  "quadrant_counts": {
+    "Q1": 4,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "not_classified": 0
+  },
+  "tracking_break_count": 0,
+  "lines": [
+    {
+      "line_item_id": "343008758",
+      "name": "NWS_US_UF_OpenWeb_OLV_15s",
+      "pacing_pct": 98.55,
+      "pace_status": "on_track",
+      "kpi_index": 1.1864,
+      "kpi_status": "good",
+      "quadrant": "Q1",
+      "tracking_break": false
+    },
+    {
+      "line_item_id": "449510515",
+      "name": "NWS_US_RX_Prospecting_Display_InMarket",
+      "pacing_pct": 98.07,
+      "pace_status": "on_track",
+      "kpi_index": 1.2538,
+      "kpi_status": "good",
+      "quadrant": "Q1",
+      "tracking_break": false
+    },
+    {
+      "line_item_id": "509195892",
+      "name": "NWS_US_UF_CTV_Premium_PG",
+      "pacing_pct": 96.44,
+      "pace_status": "on_track",
+      "kpi_index": 1.0126,
+      "kpi_status": "good",
+      "quadrant": "Q1",
+      "tracking_break": false
+    },
+    {
+      "line_item_id": "596791031",
+      "name": "NWS_US_RX_YouTube_InStream_Skippable",
+      "pacing_pct": 97.76,
+      "pace_status": "on_track",
+      "kpi_index": 3.8874,
+      "kpi_status": "good",
+      "quadrant": "Q1",
+      "tracking_break": false
+    }
+  ],
+  "guardrails": [
+    {
+      "metric": "Viewability (minimum)",
+      "status": "pass",
+      "observed_value": 0.7374
+    },
+    {
+      "metric": "Invalid traffic, IVT (maximum)",
+      "status": "not_evaluated",
+      "observed_value": null
+    },
+    {
+      "metric": "Brand-unsafe impressions (maximum)",
+      "status": "not_evaluated",
+      "observed_value": null
+    }
+  ]
+}

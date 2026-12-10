@@ -5,7 +5,7 @@ planner's message, the recent history and the current plan version.
 """
 from __future__ import annotations
 
-from platform_svc.settings import PROJECT_ROOT
+from platform_svc.common.settings import PROJECT_ROOT
 
 from ..models.constants import PROMPT_VERSION
 

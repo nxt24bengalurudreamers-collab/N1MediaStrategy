@@ -12,10 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "platform_svc/src"))
 
-from platform_svc.auth import hash_password  # noqa: E402
-from platform_svc.common import new_id, now_iso  # noqa: E402
-from platform_svc.db import execute, fetch_one, get_engine, migrate  # noqa: E402
-from platform_svc.settings import get_settings  # noqa: E402
+from platform_svc.services.auth import hash_password  # noqa: E402
+from platform_svc.common.helpers import new_id, now_iso  # noqa: E402
+from platform_svc.common.db import execute, fetch_one, get_engine, migrate  # noqa: E402
+from platform_svc.common.settings import get_settings  # noqa: E402
 
 
 def main() -> None:

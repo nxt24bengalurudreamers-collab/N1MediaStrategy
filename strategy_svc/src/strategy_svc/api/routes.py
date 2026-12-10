@@ -9,11 +9,11 @@ import json
 
 from fastapi import Depends
 
-from platform_svc.auth import Principal, current_principal
-from platform_svc.common import ApiError
-from platform_svc.db import fetch_one, get_engine
-from platform_svc.plan_runs import build_router
-from platform_svc.settings import get_settings
+from platform_svc.services.auth import Principal, current_principal
+from platform_svc.common.helpers import ApiError
+from platform_svc.common.db import fetch_one, get_engine
+from platform_svc.services.plan_runs import build_router
+from platform_svc.common.settings import get_settings
 
 from ..export.excel import build_strategy_xlsx
 from ..models.constants import SERVICE, STAGE_NAMES
