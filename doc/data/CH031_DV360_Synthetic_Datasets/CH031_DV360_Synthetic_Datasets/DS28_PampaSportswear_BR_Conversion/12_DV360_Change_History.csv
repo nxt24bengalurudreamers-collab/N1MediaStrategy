@@ -1,0 +1,5 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-03 00:05:00 UTC,Insertion Order,79657094,PSW_BR_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-03 00:05:00 UTC,Insertion Order,69801332,PSW_BR_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-24 09:12:00 UTC,Insertion Order,79657094,PSW_BR_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-25 14:40:00 UTC,Creative,887058046,PSW_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=psw,...?utm_campaign=psw&utm_content=v1,adops.r@agency.example

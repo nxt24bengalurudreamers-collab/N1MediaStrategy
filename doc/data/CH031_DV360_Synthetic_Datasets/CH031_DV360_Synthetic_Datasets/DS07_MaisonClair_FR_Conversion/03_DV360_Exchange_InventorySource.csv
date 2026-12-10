@@ -1,0 +1,474 @@
+Date,Line Item,Line Item ID,Exchange,Exchange ID,Inventory Source,Inventory Source ID,Impressions,Clicks,Click Rate (CTR),Total Conversions,Media Cost (Advertiser Currency),Revenue (Adv Currency),Active View: Measurable Impressions,Active View: Viewable Impressions,Active View: % Viewable Impressions
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,140139,166,0.12%,4,263.9,421.45,130359,89530,68.68%
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,75210,89,0.12%,2,134.89,215.41,69961,47088,67.31%
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,75782,90,0.12%,2,129.12,206.2,70493,45994,65.25%
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,65295,78,0.12%,2,117.11,187.02,60738,42549,70.05%
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,44857,53,0.12%,2,72.41,115.63,41727,26365,63.18%
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,26103,31,0.12%,1,51.5,82.24,24281,17510,72.11%
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,31932,38,0.12%,2,60.13,96.03,29704,20401,68.68%
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,143763,169,0.12%,3,259.43,418.17,133682,89606,67.03%
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,62093,73,0.12%,2,106.72,172.01,57739,37928,65.69%
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,57933,68,0.12%,1,94.59,152.46,53870,34303,63.68%
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,55720,65,0.12%,1,95.77,154.36,51813,35425,68.37%
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,40112,47,0.12%,0,62.05,100.01,37299,23001,61.67%
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,23321,27,0.12%,0,44.09,71.07,21685,15262,70.38%
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,23563,28,0.12%,0,42.52,68.54,21911,14687,67.03%
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,139511,155,0.11%,4,259.09,414.67,129753,85355,65.78%
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,72701,81,0.11%,2,128.58,205.81,67616,43590,64.47%
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,58757,65,0.11%,2,98.72,158.02,54647,34151,62.49%
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,56253,63,0.11%,2,99.49,159.25,52318,35105,67.10%
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,36409,41,0.11%,1,57.96,92.76,33862,20493,60.52%
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,27000,30,0.11%,1,52.53,84.08,25112,17346,69.07%
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,26237,29,0.11%,0,48.72,77.99,24402,16052,65.78%
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,129118,159,0.12%,3,256.14,404.08,120076,79879,66.52%
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,73754,91,0.12%,2,139.34,219.83,68589,44716,65.19%
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,59050,72,0.12%,1,105.98,167.2,54915,34705,63.20%
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,61497,75,0.12%,2,116.18,183.3,57190,38806,67.85%
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,38898,48,0.12%,1,66.14,104.34,36174,22139,61.20%
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,25723,32,0.12%,0,53.46,84.34,23922,16710,69.85%
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,27013,33,0.12%,0,53.59,84.54,25121,16711,66.52%
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,144044,151,0.10%,4,260.8,419.97,134023,91988,68.64%
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,71520,75,0.10%,1,123.32,198.6,66544,44760,67.26%
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,60258,63,0.10%,1,98.71,158.96,56066,36557,65.20%
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,63407,67,0.11%,1,109.33,176.07,58996,41302,70.01%
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,40005,42,0.10%,1,62.08,99.98,37222,23504,63.15%
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,28581,30,0.10%,1,54.21,87.3,26592,19164,72.07%
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,24461,26,0.11%,0,44.29,71.32,22759,15621,68.64%
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,131230,146,0.11%,4,249.73,397.76,122104,79875,65.42%
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,73613,82,0.11%,3,133.42,212.5,68494,43910,64.11%
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,58405,65,0.11%,1,100.56,160.17,54343,33771,62.14%
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,64689,72,0.11%,2,117.24,186.74,60191,40162,66.72%
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,41520,46,0.11%,1,67.73,107.87,38633,23250,60.18%
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,23843,26,0.11%,0,47.53,75.71,22185,15238,68.69%
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,24879,27,0.11%,1,47.35,75.41,23149,15143,65.42%
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,151779,144,0.09%,5,279.82,448.81,141255,94794,67.11%
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,71997,68,0.09%,3,126.42,202.75,67005,44066,65.77%
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,71825,68,0.09%,2,119.81,192.15,66845,42616,63.75%
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,61434,58,0.09%,1,107.87,173.0,57174,39136,68.45%
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,36684,35,0.10%,1,57.97,92.97,34141,21078,61.74%
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,25601,24,0.09%,1,49.45,79.3,23826,16789,70.47%
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,23072,22,0.10%,0,42.54,68.22,21472,14409,67.11%
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,116877,135,0.12%,2,217.61,348.42,108697,74867,68.88%
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,69051,79,0.11%,2,122.45,196.05,64219,43347,67.50%
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,61673,71,0.12%,2,103.9,166.35,57357,37530,65.43%
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,53176,61,0.11%,1,94.3,150.98,49454,34744,70.26%
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,38753,45,0.12%,0,61.85,99.02,36041,22838,63.37%
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,25140,29,0.12%,0,49.04,78.52,23381,16909,72.32%
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,23121,27,0.12%,0,43.05,68.93,21503,14811,68.88%
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,124864,162,0.13%,4,240.1,381.28,116113,75960,65.42%
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,60412,78,0.13%,2,110.63,175.69,56178,36016,64.11%
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,43859,57,0.13%,2,76.3,121.17,40785,25347,62.15%
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,55324,71,0.13%,2,101.32,160.89,51447,34329,66.73%
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,36982,48,0.13%,0,60.95,96.8,34390,20698,60.19%
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,23246,30,0.13%,0,46.83,74.36,21617,14849,68.69%
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,21364,28,0.13%,0,41.08,65.24,19867,12997,65.42%
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,144789,154,0.11%,4,288.53,454.29,134620,87988,65.36%
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,63291,67,0.11%,2,120.12,189.13,58846,37693,64.05%
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,49242,52,0.11%,2,88.78,139.79,45784,28428,62.09%
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,58669,63,0.11%,2,111.34,175.32,54548,36366,66.67%
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,35269,38,0.11%,1,60.24,94.85,32792,19718,60.13%
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,28777,31,0.11%,1,60.07,94.59,26756,18362,68.63%
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,20993,22,0.10%,0,41.83,65.87,19519,12758,65.36%
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,157303,173,0.11%,4,263.02,431.94,146259,98907,67.62%
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,74529,82,0.11%,2,118.68,194.91,69296,45924,66.27%
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,59330,65,0.11%,1,89.76,147.4,55165,35440,64.24%
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,62981,69,0.11%,2,100.3,164.71,58559,40392,68.98%
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,51226,57,0.11%,1,73.42,120.57,47629,29632,62.21%
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,28401,31,0.11%,0,49.75,81.7,26407,18751,71.01%
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,32151,36,0.11%,1,53.76,88.28,29894,20216,67.63%
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,153112,158,0.10%,5,276.22,445.24,142468,95264,66.87%
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,65255,67,0.10%,2,112.12,180.72,60719,39789,65.53%
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,62972,65,0.10%,2,102.78,165.68,58594,37221,63.52%
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,60842,63,0.10%,2,104.53,168.5,56612,38612,68.20%
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,39347,41,0.10%,2,60.84,98.07,36612,22523,61.52%
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,23174,24,0.10%,0,43.8,70.6,21563,15140,70.21%
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,22734,23,0.10%,0,41.01,66.11,21154,14145,66.87%
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,143149,170,0.12%,4,270.02,430.67,133074,88878,66.79%
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,69627,83,0.12%,2,125.08,199.5,64727,42366,65.45%
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,58221,69,0.12%,2,99.36,158.48,54123,34341,63.45%
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,61238,73,0.12%,2,110.01,175.47,56928,38782,68.12%
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,38059,45,0.12%,2,61.53,98.15,35380,21739,61.44%
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,25473,30,0.12%,0,50.34,80.29,23680,16606,70.13%
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,25973,31,0.12%,1,48.99,78.14,24145,16126,66.79%
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,169427,176,0.10%,5,286.21,468.66,157523,105398,66.91%
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,58788,61,0.10%,2,94.57,154.87,54657,35839,65.57%
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,67655,70,0.10%,3,103.4,169.32,62902,39983,63.56%
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,64326,67,0.10%,3,103.48,169.46,59806,40816,68.25%
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,43080,45,0.10%,1,62.37,102.14,40053,24655,61.56%
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,26465,28,0.11%,1,46.83,76.69,24606,17287,70.26%
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,25038,26,0.10%,1,42.29,69.26,23279,15576,66.91%
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,80466,81,0.10%,3,138.37,240.34,74854,51370,68.63%
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,39799,40,0.10%,1,65.18,113.22,37023,24899,67.25%
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,39246,40,0.10%,1,61.06,106.06,36509,23802,65.19%
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,34269,35,0.10%,1,56.13,97.49,31879,22315,70.00%
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,27358,28,0.10%,1,40.33,70.04,25450,16068,63.14%
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,15485,16,0.10%,0,27.9,48.46,14405,10380,72.06%
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,13426,13,0.10%,0,23.09,40.1,12489,8571,68.63%
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,BlueReef Exchange,99,Open Auction,0,213005,153,0.07%,4,193.06,335.33,198056,79497,40.14%
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,103687,109,0.11%,5,180.4,311.98,96371,65620,68.09%
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,42217,44,0.10%,3,69.95,120.98,39238,26183,66.73%
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,38761,41,0.11%,3,61.02,105.52,36026,23304,64.69%
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,37850,40,0.11%,2,62.72,108.46,35179,24433,69.45%
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,29836,31,0.10%,1,44.5,76.95,27731,17372,62.64%
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,16406,17,0.10%,1,29.9,51.71,15248,10902,71.50%
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,16391,17,0.10%,1,28.52,49.32,15235,10374,68.09%
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,BlueReef Exchange,99,Open Auction,0,242903,170,0.07%,3,223.48,386.48,225712,90718,40.19%
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,103721,125,0.12%,4,174.74,305.07,96401,65423,67.87%
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,42614,51,0.12%,2,68.38,119.37,39606,26341,66.51%
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,37023,45,0.12%,1,56.44,98.52,34410,22185,64.47%
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,33832,41,0.12%,1,54.29,94.77,31444,21767,69.22%
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,31673,38,0.12%,1,45.74,79.85,29438,18380,62.44%
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,16143,19,0.12%,0,28.49,49.74,15004,10692,71.26%
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,17398,21,0.12%,1,29.31,51.17,16170,10974,67.87%
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,BlueReef Exchange,99,Open Auction,0,240566,168,0.07%,4,214.3,374.12,223829,89753,40.10%
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,89872,101,0.11%,1,172.64,290.43,83508,56771,67.98%
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,38490,43,0.11%,1,70.42,118.46,35764,23827,66.62%
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,34247,38,0.11%,0,59.52,100.14,31822,20552,64.58%
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,29984,34,0.11%,0,54.85,92.29,27861,19320,69.34%
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,26753,30,0.11%,0,44.05,74.11,24858,15547,62.54%
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,13855,15,0.11%,0,27.88,46.91,12874,9190,71.38%
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,16843,19,0.11%,0,32.35,54.43,15650,10639,67.98%
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,BlueReef Exchange,99,Open Auction,0,213001,130,0.06%,1,216.32,363.93,198217,79115,39.91%
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,99782,101,0.10%,4,174.67,301.43,92809,63634,68.56%
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,39619,40,0.10%,2,66.05,113.99,36851,24762,67.19%
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,42359,43,0.10%,2,67.09,115.78,39399,25663,65.14%
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,40825,42,0.10%,2,68.06,117.46,37972,26556,69.94%
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,23960,24,0.10%,1,35.95,62.04,22286,14058,63.08%
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,17112,17,0.10%,1,31.38,54.16,15916,11458,71.99%
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,16274,17,0.10%,0,28.49,49.16,15137,10379,68.57%
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,BlueReef Exchange,99,Open Auction,0,238460,150,0.06%,1,221.0,381.38,221835,88821,40.04%
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Google Ad Manager,1,Open Auction,0,99538,94,0.09%,3,189.71,319.91,92623,62580,67.56%
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Magnite DV+,2,Open Auction,0,41079,39,0.09%,1,74.57,125.74,38225,25310,66.21%
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,PubMatic,3,Open Auction,0,41574,39,0.09%,1,71.69,120.89,38686,24831,64.19%
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Index Exchange,4,Open Auction,0,40705,39,0.10%,1,73.89,124.59,37877,26103,68.92%
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,OpenX,5,Open Auction,0,27844,26,0.09%,1,45.49,76.7,25910,16105,62.16%
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,TripleLift,6,Open Auction,0,14461,14,0.10%,0,28.87,48.69,13457,9547,70.94%
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,Sharethrough,7,Open Auction,0,17628,17,0.10%,1,33.6,56.65,16403,11082,67.56%
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,BlueReef Exchange,99,Open Auction,0,240929,136,0.06%,4,242.61,409.1,224082,89721,40.04%
+2026/11/06,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,72566,107,0.15%,4,343.16,425.74,68933,54200,78.63%
+2026/11/06,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,48016,70,0.15%,4,227.06,281.71,45612,35864,78.63%
+2026/11/07,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,78576,142,0.18%,3,370.3,459.44,74675,58231,77.98%
+2026/11/07,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,46705,85,0.18%,1,220.11,273.08,44387,34612,77.98%
+2026/11/08,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,81274,140,0.17%,2,380.94,472.66,77232,61549,79.69%
+2026/11/08,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,48683,84,0.17%,1,228.19,283.12,46262,36868,79.69%
+2026/11/09,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,74154,129,0.17%,2,347.63,431.32,70458,52781,74.91%
+2026/11/09,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,55405,96,0.17%,0,259.73,322.26,52644,39437,74.91%
+2026/11/10,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,78546,108,0.14%,1,362.62,449.99,74659,56517,75.70%
+2026/11/10,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,56401,78,0.14%,0,260.39,323.12,53610,40583,75.70%
+2026/11/11,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,80642,121,0.15%,4,397.71,493.24,76625,60980,79.58%
+2026/11/11,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,55179,82,0.15%,3,272.13,337.5,52431,41726,79.58%
+2026/11/12,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,71487,113,0.16%,3,339.95,421.74,67806,53636,79.10%
+2026/11/12,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,46983,74,0.16%,2,223.42,277.18,44563,35250,79.10%
+2026/11/13,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,74148,126,0.17%,2,370.1,458.95,70496,57070,80.95%
+2026/11/13,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,46393,79,0.17%,0,231.56,287.16,44108,35707,80.95%
+2026/11/14,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,67704,91,0.13%,4,318.99,395.76,64381,48573,75.45%
+2026/11/14,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,47154,64,0.14%,3,222.16,275.64,44840,33830,75.45%
+2026/11/15,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,68435,91,0.13%,0,322.61,400.26,65012,50026,76.95%
+2026/11/15,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,45164,60,0.13%,0,212.91,264.15,42905,33015,76.95%
+2026/11/16,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,82058,154,0.19%,3,369.85,459.05,78024,62308,79.86%
+2026/11/16,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,53427,101,0.19%,2,240.8,298.88,50801,40569,79.86%
+2026/11/17,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,70231,109,0.16%,4,324.57,402.76,66710,49191,73.74%
+2026/11/17,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,55664,86,0.15%,2,257.25,319.22,52874,38988,73.74%
+2026/11/18,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,85819,129,0.15%,3,401.22,497.83,81501,62942,77.23%
+2026/11/18,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,52137,79,0.15%,2,243.75,302.44,49514,38239,77.23%
+2026/11/19,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,62649,88,0.14%,4,314.62,390.14,59527,46456,78.04%
+2026/11/19,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,50461,71,0.14%,2,253.42,314.24,47947,37419,78.04%
+2026/11/20,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,68938,115,0.17%,3,335.0,415.53,65468,51564,78.76%
+2026/11/20,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,46693,78,0.17%,2,226.91,281.44,44343,34926,78.76%
+2026/11/21,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,71211,109,0.15%,3,348.58,432.33,67682,52972,78.27%
+2026/11/21,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,49468,76,0.15%,2,242.14,300.33,47017,36799,78.27%
+2026/11/22,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,67700,118,0.17%,2,331.17,410.75,64383,50529,78.48%
+2026/11/22,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,42318,74,0.17%,1,207.01,256.76,40244,31584,78.48%
+2026/11/23,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,69696,114,0.16%,3,351.44,435.78,66133,50987,77.10%
+2026/11/23,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,47244,78,0.17%,1,238.23,295.4,44828,34562,77.10%
+2026/11/24,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,72582,128,0.18%,3,345.77,428.95,68881,53919,78.28%
+2026/11/24,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,56494,99,0.18%,2,269.13,333.88,53613,41967,78.28%
+2026/11/25,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Google Ad Manager,1,PMP_PremiumPublishers_FR_Google,7000001,77514,121,0.16%,2,369.54,458.45,73637,58251,79.11%
+2026/11/25,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,Magnite DV+,2,PMP_PremiumPublishers_FR_Magnite,7000002,46974,73,0.16%,1,223.95,277.82,44624,35300,79.11%
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,76688,225,0.29%,17,228.14,284.64,71304,48525,68.05%
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,34211,100,0.29%,8,96.93,120.94,31809,21214,66.69%
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,30627,90,0.29%,7,82.44,102.86,28477,18411,64.65%
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,30229,88,0.29%,7,85.65,106.86,28107,19510,69.41%
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,20467,60,0.29%,5,52.19,65.12,19030,11914,62.61%
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,13935,41,0.29%,3,43.43,54.19,12956,9258,71.46%
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,13946,41,0.29%,3,41.49,51.77,12967,8824,68.05%
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,62558,218,0.35%,9,198.42,247.35,58204,40036,68.79%
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,33681,118,0.35%,5,101.74,126.83,31337,21124,67.41%
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,25496,89,0.35%,4,73.17,91.21,23721,15501,65.35%
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,22203,77,0.35%,4,67.07,83.61,20657,14493,70.16%
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,18379,64,0.35%,2,49.97,62.29,17100,10821,63.28%
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,12598,44,0.35%,2,41.86,52.18,11721,8465,72.22%
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,10181,36,0.35%,1,32.29,40.25,9472,6515,68.78%
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,61591,181,0.29%,8,199.72,248.88,57230,40512,70.79%
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,25983,76,0.29%,4,80.24,99.99,24143,16749,69.37%
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,21900,64,0.29%,3,64.25,80.07,20350,13685,67.25%
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,23076,68,0.29%,3,71.26,88.81,21442,15482,72.20%
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,14860,44,0.30%,1,41.3,51.47,13808,8993,65.13%
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,10206,30,0.29%,1,34.67,43.2,9483,7049,74.33%
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,10498,31,0.30%,1,34.04,42.42,9755,6905,70.78%
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,65214,205,0.31%,11,209.05,260.56,60630,41755,68.87%
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,31683,99,0.31%,6,96.72,120.56,29456,19880,67.49%
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,29023,91,0.31%,5,84.17,104.92,26983,17654,65.43%
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,25013,79,0.32%,4,76.36,95.18,23255,16336,70.25%
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,20847,65,0.31%,3,57.28,71.4,19382,12280,63.36%
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,11951,38,0.32%,2,40.13,50.02,11111,8035,72.32%
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,9958,31,0.31%,1,31.92,39.79,9258,6376,68.87%
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,64008,207,0.32%,11,205.16,255.73,59521,41061,68.99%
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,33866,110,0.32%,6,103.38,128.86,31492,21291,67.61%
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,34054,110,0.32%,6,98.75,123.09,31667,20753,65.54%
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,30206,98,0.32%,5,92.21,114.93,28089,19765,70.37%
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,21710,70,0.32%,4,59.64,74.34,20188,12813,63.47%
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,13807,45,0.33%,3,46.36,57.79,12839,9300,72.44%
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,14373,47,0.33%,3,46.07,57.42,13365,9220,68.99%
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,59423,190,0.32%,7,199.11,248.05,55258,38043,68.85%
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,32361,104,0.32%,3,103.28,128.65,30093,20304,67.47%
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,24150,77,0.32%,3,73.22,91.21,22457,14688,65.40%
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,28969,93,0.32%,3,92.45,115.17,26939,18917,70.22%
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,19500,62,0.32%,2,56.01,69.77,18133,11485,63.34%
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,10246,33,0.32%,1,35.97,44.81,9528,6888,72.29%
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,11273,36,0.32%,2,37.78,47.06,10483,7217,68.84%
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,69470,219,0.32%,11,224.6,279.9,64609,43465,67.27%
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,31935,101,0.32%,5,98.33,122.55,29700,19581,65.93%
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,26155,82,0.31%,4,76.51,95.35,24325,15546,63.91%
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,26932,85,0.32%,4,82.93,103.35,25048,17188,68.62%
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,17978,57,0.32%,3,49.82,62.09,16720,10348,61.89%
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,13035,41,0.31%,2,44.15,55.02,12123,8564,70.64%
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,12418,39,0.31%,2,40.15,50.04,11549,7770,67.28%
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,61863,184,0.30%,7,214.44,267.01,57502,40418,70.29%
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,24569,73,0.30%,3,81.11,100.99,22837,15731,68.88%
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,22841,68,0.30%,3,71.64,89.2,21231,14177,66.77%
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,23985,71,0.30%,3,79.18,98.59,22294,15984,71.70%
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,16006,48,0.30%,2,47.56,59.22,14877,9620,64.66%
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,11202,33,0.29%,1,40.68,50.65,10412,7685,73.81%
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,10827,32,0.30%,1,37.53,46.73,10064,7074,70.29%
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,64637,225,0.35%,10,204.98,255.54,60120,42271,70.31%
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,28719,100,0.35%,5,86.74,108.13,26712,18406,68.91%
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,25049,87,0.35%,4,71.87,89.6,23299,15563,66.80%
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,29227,102,0.35%,5,88.28,110.04,27185,19496,71.72%
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,18816,66,0.35%,3,51.15,63.76,17501,11321,64.69%
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,11036,39,0.35%,1,36.67,45.71,10265,7578,73.82%
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,11836,41,0.35%,3,37.54,46.79,11009,7741,70.32%
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,71503,242,0.34%,12,217.95,271.86,66516,45901,69.01%
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,30038,102,0.34%,5,87.21,108.77,27943,18897,67.63%
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,25753,87,0.34%,4,71.03,88.59,23957,15706,65.56%
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,26466,90,0.34%,4,76.84,95.83,24620,17330,70.39%
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,20089,68,0.34%,4,52.49,65.47,18688,11864,63.48%
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,11811,40,0.34%,2,37.72,47.04,10987,7961,72.46%
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,12010,41,0.34%,2,36.61,45.66,11172,7710,69.01%
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,58345,194,0.33%,10,193.57,241.17,54273,39070,71.99%
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,33104,110,0.33%,6,104.6,130.32,30794,21725,70.55%
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,29937,100,0.33%,5,89.86,111.96,27848,19045,68.39%
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,26147,87,0.33%,4,82.62,102.93,24322,17859,73.43%
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,19806,66,0.33%,3,56.32,70.17,18424,12202,66.23%
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,12415,41,0.33%,2,43.15,53.76,11549,8730,75.59%
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,11304,38,0.34%,2,37.5,46.73,10515,7569,71.98%
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,68351,204,0.30%,10,205.69,256.61,63628,44964,70.67%
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,27467,82,0.30%,4,78.72,98.2,25569,17707,69.25%
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,27024,81,0.30%,3,73.58,91.79,25157,16889,67.13%
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,29615,88,0.30%,4,84.88,105.88,27569,19872,72.08%
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,20063,60,0.30%,3,51.75,64.56,18677,12142,65.01%
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,10605,32,0.30%,2,33.43,41.71,9872,7325,74.20%
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,12233,37,0.30%,2,36.81,45.92,11388,8047,70.66%
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,58703,198,0.34%,10,192.32,239.64,54588,39807,72.92%
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,27623,93,0.34%,4,86.19,107.39,25687,18357,71.46%
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,22026,74,0.34%,4,65.29,81.35,20482,14189,69.28%
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,25327,85,0.34%,4,79.02,98.47,23552,17518,74.38%
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,16278,55,0.34%,3,45.71,56.96,15137,10155,67.09%
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,11382,38,0.33%,2,39.07,48.68,10584,8104,76.57%
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,10845,37,0.34%,1,35.53,44.27,10085,7355,72.93%
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,66507,206,0.31%,9,226.18,281.7,61915,42209,68.17%
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,28519,88,0.31%,4,92.37,115.04,26550,17738,66.81%
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,28100,87,0.31%,4,86.46,107.69,26160,16942,64.76%
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,26996,84,0.31%,4,87.43,108.9,25132,17476,69.54%
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,20296,63,0.31%,2,59.16,73.68,18895,11850,62.72%
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,11565,36,0.31%,2,41.2,51.32,10766,7706,71.58%
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,10325,32,0.31%,2,35.11,43.73,9612,6553,68.18%
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,56021,174,0.31%,10,183.47,228.61,52121,34886,66.93%
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,28781,89,0.31%,5,89.76,111.85,26777,17564,65.59%
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,22826,71,0.31%,4,67.63,84.28,21237,13504,63.59%
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,27141,84,0.31%,4,84.65,105.48,25252,17240,68.27%
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,19403,60,0.31%,3,54.46,67.87,18052,11116,61.58%
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,11189,35,0.31%,2,38.39,47.83,10410,7316,70.28%
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,11339,35,0.31%,2,37.13,46.27,10550,7061,66.93%
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,59033,189,0.32%,7,188.39,234.83,54884,37750,68.78%
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,30863,99,0.32%,4,93.8,116.92,28694,19342,67.41%
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,24200,78,0.32%,3,69.87,87.1,22499,14701,65.34%
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,24779,79,0.32%,3,75.31,93.87,23037,16162,70.16%
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,16810,54,0.32%,3,45.98,57.32,15628,9889,63.28%
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,8687,28,0.32%,1,29.04,36.2,8076,5833,72.23%
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,10463,34,0.32%,2,33.39,41.62,9728,6691,68.78%
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,53847,206,0.38%,12,178.32,222.18,50160,34966,69.71%
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,29704,114,0.38%,6,93.69,116.72,27670,18903,68.32%
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,26019,100,0.38%,5,77.96,97.13,24238,16052,66.23%
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,23602,90,0.38%,5,74.44,92.75,21986,15633,71.10%
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,16297,63,0.39%,4,46.26,57.64,15181,9736,64.13%
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,10973,42,0.38%,3,38.07,47.43,10222,7482,73.20%
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,10783,41,0.38%,2,35.71,44.49,10045,7002,69.71%
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,63077,193,0.31%,10,198.2,247.12,58697,40298,68.65%
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,31699,97,0.31%,5,94.87,118.28,29498,19846,67.28%
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,24831,76,0.31%,3,70.6,88.02,23106,15070,65.22%
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,27561,84,0.30%,4,82.48,102.84,25647,17960,70.03%
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,22291,68,0.31%,3,60.04,74.86,20743,13101,63.16%
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,11942,37,0.31%,2,39.31,49.01,11113,8011,72.09%
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,10724,33,0.31%,2,33.7,42.01,9979,6851,68.65%
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,67454,218,0.32%,9,207.82,259.15,62711,43313,69.07%
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,34101,111,0.33%,5,100.05,124.78,31703,21458,67.68%
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,27228,88,0.32%,3,75.89,94.65,25314,16609,65.61%
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,34394,111,0.32%,5,100.91,125.85,31976,22527,70.45%
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,21428,69,0.32%,3,56.58,70.56,19921,12658,63.54%
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,13289,43,0.32%,2,42.89,53.49,12355,8960,72.52%
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,13413,44,0.33%,2,41.32,51.53,12470,8613,69.07%
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Google Ad Manager,1,Open Auction,0,72889,240,0.33%,12,252.5,314.4,67763,46407,68.48%
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Magnite DV+,2,Open Auction,0,26988,89,0.33%,5,89.04,110.87,25090,16839,67.11%
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,PubMatic,3,Open Auction,0,24001,79,0.33%,4,75.23,93.67,22313,14517,65.06%
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Index Exchange,4,Open Auction,0,22637,74,0.33%,4,74.69,93.0,21045,14701,69.86%
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,OpenX,5,Open Auction,0,16452,54,0.33%,3,48.85,60.83,15295,9637,63.01%
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,TripleLift,6,Open Auction,0,8536,28,0.33%,1,30.98,38.57,7936,5706,71.90%
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,Sharethrough,7,Open Auction,0,9938,33,0.33%,2,34.43,42.87,9239,6327,68.48%
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,36333,66,0.18%,4,250.81,333.59,34517,26057,75.49%
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,18582,34,0.18%,3,122.17,162.49,17653,13060,73.98%
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,15544,28,0.18%,1,97.08,129.13,14767,10590,71.71%
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,17552,32,0.18%,2,115.4,153.48,16675,12839,77.00%
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,13175,24,0.18%,1,77.96,103.69,12516,8692,69.45%
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6802,12,0.18%,1,49.19,65.43,6462,5122,79.26%
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,5803,10,0.17%,0,40.06,53.28,5513,4162,75.49%
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,41480,66,0.16%,2,269.44,359.85,39361,28707,72.93%
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,16025,25,0.16%,1,99.13,132.4,15206,10868,71.47%
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,13468,21,0.16%,0,79.15,105.71,12780,8855,69.29%
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,13849,22,0.16%,0,85.67,114.42,13142,9776,74.39%
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,9962,16,0.16%,0,55.46,74.08,9453,6343,67.10%
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,7246,12,0.17%,0,49.31,65.85,6876,5266,76.59%
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,6274,10,0.16%,0,40.75,54.43,5953,4342,72.94%
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,35937,69,0.19%,2,237.0,316.25,34142,24197,70.87%
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,18857,36,0.19%,1,118.44,158.05,17915,12442,69.45%
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,15431,30,0.19%,0,92.07,122.87,14660,9870,67.33%
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,15664,30,0.19%,0,98.38,131.29,14882,10758,72.29%
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,10688,21,0.20%,0,60.42,80.62,10154,6620,65.20%
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6974,14,0.20%,0,48.18,64.3,6626,4931,74.42%
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,6195,12,0.19%,0,40.85,54.52,5885,4171,70.88%
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,45735,73,0.16%,1,318.68,423.44,43431,31926,73.51%
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,20582,33,0.16%,1,136.58,181.48,19545,14080,72.04%
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,15714,25,0.16%,0,99.07,131.63,14922,10421,69.84%
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,18710,30,0.16%,1,124.16,164.98,17767,13322,74.98%
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,13140,21,0.16%,0,78.48,104.28,12478,8439,67.63%
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,7142,12,0.17%,0,52.13,69.27,6782,5235,77.19%
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,7667,12,0.16%,0,53.42,70.99,7281,5352,73.51%
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,45795,81,0.18%,2,296.61,396.29,43465,32099,73.85%
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,22583,40,0.18%,2,139.31,186.12,21434,15512,72.37%
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,18444,33,0.18%,2,108.09,144.41,17505,12281,70.16%
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,17535,31,0.18%,1,108.17,144.52,16643,12537,75.33%
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,11249,20,0.18%,0,62.45,83.44,10676,7254,67.95%
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,8804,16,0.18%,0,59.74,79.82,8356,6479,77.54%
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,8293,15,0.18%,0,53.71,71.77,7871,5813,73.85%
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,47464,81,0.17%,1,326.66,434.4,45067,34406,76.34%
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,20189,35,0.17%,1,132.32,175.98,19169,14342,74.82%
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,16576,28,0.17%,0,103.21,137.26,15739,11415,72.53%
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,19693,34,0.17%,0,129.07,171.65,18699,14561,77.87%
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,13011,22,0.17%,0,76.75,102.07,12354,8677,70.24%
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,7784,13,0.17%,0,56.12,74.63,7391,5925,80.17%
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,8684,15,0.17%,0,59.76,79.48,8245,6294,76.34%
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,46518,74,0.16%,1,290.01,388.74,44219,31548,71.34%
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,23354,37,0.16%,1,138.66,185.87,22200,15522,69.92%
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,19338,31,0.16%,0,109.07,146.21,18382,12459,67.78%
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,20000,32,0.16%,1,118.74,159.17,19012,13835,72.77%
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,12832,21,0.16%,0,68.57,91.91,12198,8007,65.64%
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,8324,13,0.16%,0,54.36,72.87,7913,5928,74.91%
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,6550,11,0.17%,0,40.83,54.74,6226,4442,71.35%
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,36907,69,0.19%,2,264.31,350.55,35031,26525,75.72%
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,19800,37,0.19%,2,135.04,179.1,18793,13945,74.20%
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,16215,30,0.19%,1,105.06,139.34,15391,11071,71.93%
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,14384,27,0.19%,1,98.1,130.11,13653,10545,77.24%
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,10612,20,0.19%,0,65.14,86.39,10073,7017,69.66%
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,5483,10,0.18%,0,41.14,54.56,5204,4138,79.52%
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,6736,12,0.18%,0,48.24,63.98,6394,4842,75.73%
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,36519,61,0.17%,0,243.71,324.95,34691,26021,75.01%
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,18471,31,0.17%,0,117.4,156.53,17546,12898,73.51%
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,15966,27,0.17%,0,96.4,128.54,15167,10808,71.26%
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,14054,24,0.17%,0,89.32,119.1,13350,10214,76.51%
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,11675,20,0.17%,0,66.78,89.04,11090,7653,69.01%
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6198,10,0.16%,0,43.33,57.78,5888,4637,78.75%
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,6472,11,0.17%,0,43.19,57.59,6148,4611,75.00%
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,40161,65,0.16%,2,270.41,360.25,38179,29353,76.88%
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,20632,34,0.16%,1,132.31,176.26,19614,14778,75.34%
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,15756,26,0.17%,1,95.99,127.87,14978,10940,73.04%
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,14248,23,0.16%,1,91.37,121.72,13545,10622,78.42%
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,11013,18,0.16%,0,63.56,84.68,10470,7406,70.74%
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6518,11,0.17%,0,45.98,61.25,6196,5002,80.73%
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,7092,11,0.16%,0,47.75,63.62,6742,5184,76.89%
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,42301,90,0.21%,2,275.86,368.37,40148,29718,74.02%
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,18910,40,0.21%,2,117.44,156.83,17948,13020,72.54%
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,15568,33,0.21%,2,91.85,122.66,14776,10390,70.32%
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,16916,36,0.21%,2,105.06,140.3,16055,12122,75.50%
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,11340,24,0.21%,0,63.39,84.65,10763,7329,68.09%
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,7482,16,0.21%,0,51.11,68.26,7101,5519,77.72%
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,7280,15,0.21%,0,47.47,63.4,6909,5114,74.02%
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,43209,75,0.17%,2,311.61,413.03,41114,30619,74.47%
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,16989,30,0.18%,1,116.69,154.66,16166,11799,72.99%
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,17376,30,0.17%,1,113.38,150.27,16534,11698,70.75%
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,16560,29,0.18%,0,113.74,150.75,15757,11969,75.96%
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,11152,19,0.17%,0,68.94,91.37,10611,7270,68.51%
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6739,12,0.18%,0,50.92,67.48,6412,5014,78.20%
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,6385,11,0.17%,0,46.05,61.03,6076,4525,74.47%
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,40640,89,0.22%,0,285.48,379.2,38614,29236,75.71%
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,18806,41,0.22%,0,125.81,167.11,17868,13258,74.20%
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,17973,39,0.22%,0,114.23,151.73,17077,12283,71.93%
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,18095,40,0.22%,0,121.06,160.79,17193,13278,77.23%
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,13498,29,0.21%,0,81.27,107.95,12825,8934,69.66%
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6729,15,0.22%,0,49.52,65.77,6394,5083,79.50%
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,7465,16,0.21%,0,52.44,69.65,7093,5370,75.71%
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,38725,65,0.17%,2,264.71,352.27,36754,27207,74.02%
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,19541,33,0.17%,1,127.22,169.3,18546,13454,72.54%
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,16828,29,0.17%,0,104.08,138.51,15971,11231,70.32%
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,18264,31,0.17%,1,118.91,158.24,17334,13088,75.50%
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,12020,20,0.17%,0,70.43,93.73,11408,7769,68.10%
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,7647,13,0.17%,0,54.76,72.88,7258,5641,77.72%
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,7855,13,0.17%,0,53.7,71.46,7455,5518,74.02%
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,48521,92,0.19%,2,326.07,434.46,46096,35427,76.85%
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,18884,36,0.19%,0,120.86,161.04,17940,13512,75.32%
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,16592,32,0.19%,0,100.88,134.42,15763,11509,73.01%
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,16814,32,0.19%,0,107.61,143.38,15973,12522,78.39%
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,14061,27,0.19%,0,80.99,107.92,13358,9445,70.71%
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6646,13,0.20%,0,46.79,62.34,6314,5095,80.69%
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,7333,14,0.19%,0,49.28,65.66,6966,5354,76.86%
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,44655,75,0.17%,1,289.84,387.18,42417,30967,73.01%
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,15803,26,0.16%,0,97.69,130.49,15011,10740,71.55%
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,15172,25,0.16%,0,89.1,119.02,14412,9995,69.35%
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,16771,28,0.17%,0,103.67,138.49,15930,11862,74.46%
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,11163,19,0.17%,0,62.11,82.96,10603,7121,67.16%
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6770,11,0.16%,0,46.03,61.49,6431,4930,76.66%
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,7199,12,0.17%,0,46.73,62.42,6838,4992,73.00%
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,43598,93,0.21%,2,302.78,402.3,41370,30822,74.50%
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,15858,34,0.21%,2,104.89,139.36,15047,10987,73.02%
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,13470,29,0.22%,0,84.64,112.46,12782,9047,70.78%
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,16282,35,0.21%,2,107.69,143.09,15450,11741,75.99%
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,8905,19,0.21%,0,53.01,70.43,8450,5792,68.54%
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,6234,13,0.21%,0,45.36,60.26,5915,4627,78.22%
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,6089,13,0.21%,0,42.29,56.19,5778,4305,74.51%
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,40673,68,0.17%,2,277.98,369.88,38593,29160,75.56%
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,19972,33,0.17%,2,130.0,172.98,18951,14033,74.05%
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,16993,29,0.17%,0,105.08,139.82,16124,11574,71.78%
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,15770,26,0.16%,0,102.65,136.59,14963,11532,77.07%
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,10639,18,0.17%,0,62.33,82.93,10095,7017,69.51%
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,7827,13,0.17%,0,56.04,74.57,7427,5892,79.33%
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,7125,12,0.17%,0,48.7,64.8,6761,5108,75.55%
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,42384,79,0.19%,3,270.78,362.32,40245,30341,75.39%
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,22019,41,0.19%,2,133.97,179.26,20908,15448,73.89%
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,19858,37,0.19%,2,114.78,153.59,18856,13505,71.62%
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,19740,37,0.19%,1,120.11,160.71,18744,14414,76.90%
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,15074,28,0.19%,1,82.55,110.45,14313,9928,69.36%
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,8431,16,0.19%,1,56.43,75.5,8005,6337,79.16%
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,8949,17,0.19%,1,57.17,76.5,8497,6406,75.39%
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Google Ad Manager,1,Open Auction,0,46934,87,0.19%,3,306.0,408.71,44581,34535,77.47%
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Magnite DV+,2,Open Auction,0,19577,36,0.18%,1,121.56,162.37,18595,14117,75.92%
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,PubMatic,3,Open Auction,0,18707,34,0.18%,1,110.35,147.39,17769,13076,73.59%
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Index Exchange,4,Open Auction,0,20919,39,0.19%,1,129.9,173.5,19870,15700,79.01%
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,OpenX,5,Open Auction,0,14477,27,0.19%,1,80.91,108.06,13751,9800,71.27%
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,TripleLift,6,Open Auction,0,8487,16,0.19%,1,57.97,77.43,8061,6557,81.34%
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,Sharethrough,7,Open Auction,0,8122,15,0.18%,0,52.96,70.73,7715,5976,77.46%
+,,,,,,,17617449,29723,0.17%,1007,53830.05,74053.33,16482460,11115243,67.44%
+
+Report Time:,2026/12/08 06:00 GMT
+Date Range:,2026/11/06 to 2026/11/25
+Group By:,Date,Line Item,Line Item ID,Exchange,Exchange ID,Inventory Source,Inventory Source ID
+MRC Accredited Metrics,"Active View metrics are accredited only when Measurement Source = Measured or Measured & Modeled; Unique Reach metrics are not MRC accredited"
+Filter by Advertiser ID:,8287860

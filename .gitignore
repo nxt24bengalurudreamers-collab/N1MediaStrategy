@@ -1,0 +1,30 @@
+*.mp4
+*.potx
+# --- added with the folder scaffold (2026-12-10) ---
+# Secrets and local settings: never commit
+.env
+.env.*
+!*.env.example
+*.env
+.claude/settings.local.json
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv*/
+.venv/
+# Node / frontend build
+node_modules/
+dist/
+# Local data and runtime output
+data_local/
+outputs/
+*.log
+docker-volumes/
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Decide before committing (open item, see doc/decisions/decision_log.md)
+# **/_answer_key/

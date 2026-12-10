@@ -1,0 +1,44 @@
+heading,description,relative_path
+Project instructions log,"Every working instruction from the product owner, open conflicts, and how each applies. Read first in any new chat",doc/00_project_instructions_log.md
+Product vision and scope,"Problem, two use cases, challenge CH031 mapping, V1 scope cut, whiteboard items mapped to version, success measures",doc/01_product_vision_and_scope.md
+Development philosophy and phases,"80 percent first approach, phases 0 to 5, gates A and B, roles, definition of done",doc/02_development_philosophy_and_phases.md
+Glossary,"Media and performance terms with formulas, buying terms, four quadrants, guardrail defaults, engine terms",doc/03_glossary.md
+Documentation layout,"Where documents go, how they are named, checklist before adding a document",doc/DOCUMENTATION_LAYOUT.md
+Document hub,"Map of this doc folder and reading order",doc/README.md
+System architecture,"Containers, responsibilities, communication rules, shared libraries, stack, platform options for brainstorm",doc/architecture/04_system_architecture.md
+AI agent and LLM layer,"Agent roles, prompt registry, provider configuration, adapter contract, grounding checks, failure behaviour",doc/architecture/05_ai_agent_and_llm_layer.md
+Configuration and environment variables,"Every env var by container with defaults, feature switches, start-up validation",doc/architecture/06_config_env_vars.md
+System context diagram,"Draw.io: browser, load balancer, containers, database, storage, LLM and identity providers",doc/architecture/system_context.drawio
+Data model and ERD,"PostgreSQL schemas, tables, primary and foreign keys, JSON shapes, indexes, constraints, Mermaid ERD",doc/data/07_data_model_erd.md
+DV360 dataset contract,"CH031 dataset pack file roles, IO workbook sheets, parsing rules, validation pipeline, answer-key checks",doc/data/08_dataset_contract_dv360.md
+API contract,"Conventions, error envelope, endpoints per service with payload examples, versioning",doc/api/09_api_contract.md
+Cloud deployment plan,"AWS layout, environments, deployement folder structure, build and release, secrets, observability, risks",doc/deployment/10_cloud_deployment_plan.md
+Governance and guardrails,"Governance model, guardrails G-01 to G-20, approval matrix, data governance, domain items to confirm",doc/governance/11_governance_guardrails.md
+"Compliance, privacy and security","Legal gates, PII detection and handling, security controls, retention, security tests, incidents",doc/governance/12_compliance_privacy_security.md
+"Human in the loop, pushback and approval","Recommendation lifecycle, pushback reason codes, approval flow, role visibility, test cases",doc/governance/13_hitl_pushback_approval.md
+"Traceability, explainability and observability","Four-layer reasoning record, audit design, logs and metrics, AI ops practice",doc/governance/14_traceability_explainability_observability.md
+"Testing, validation and feedback loop","Four test layers, 15-scenario rating set, feedback capture, closed improvement loop, acceptance criteria",doc/governance/15_testing_validation_feedback_loop.md
+Suggested additions,"Suggestions for a comprehensive product with version and rationale; challenge deliverables status",doc/governance/16_suggested_additions.md
+Recommendation lifecycle diagram,"Draw.io state flow for draft, pending approval, approved, rejected, applied manually, pushback states",doc/governance/recommendation_lifecycle.drawio
+Decision log,"Numbered decisions D-001 to D-019 with status and links to detail",doc/decisions/decision_log.md
+Domain expert questions,"CSV of questions for domain people, priority, owner and answer column",doc/questions/domain_expert_questions.csv
+Strategy run flow,"UC-1 steps per UI action, API, handler, writes and reads; decision gates and error exits",doc/flowDetails/strategy_run_flow.md
+Strategy run flow diagram,"Draw.io flowchart of UC-1 strategy run with gates and error exits",doc/flowDetails/strategy_run_flow.drawio
+Optimization run flow,"UC-2 steps per UI action, API, handler, writes and reads; gates for tracking, volume, freeze rules; error exits",doc/flowDetails/optimization_run_flow.md
+Optimization run flow diagram,"Draw.io flowchart of UC-2 optimization run from file upload to manual application",doc/flowDetails/optimization_run_flow.drawio
+Feedback loop flow,"Rating, triage, change, regression and release loop for SME feedback",doc/flowDetails/feedback_loop_flow.md
+Feedback loop flow diagram,"Draw.io flowchart of the feedback and improvement loop",doc/flowDetails/feedback_loop_flow.drawio
+Source inputs register,"Challenge statement, playbook, dataset pack, whiteboard photos and what each contributed",doc/inputs/README.md
+Progress note 2026-12-10,"Phase 1 progress: what was produced, what is pending, what needs the product owner",doc/progress/2026-12-10_progress.md
+"Document index","Columns and rules of this index; one row per document under doc/",doc/DOC_INDEX.csv
+Folder README: api,Human-readable API contracts,doc/api/README.md
+Folder README: architecture,"How the containers fit together: system architecture, AI agent and LLM layer, configuration, and the diagrams that show them",doc/architecture/README.md
+Folder README: data,"The data design: the entity-relationship model, table specifications with primary and foreign keys, and the rules for the DV360 dataset pack.",doc/data/README.md
+Folder README: decisions,"Numbered decisions with status (Proposed, Accepted, Superseded), rationale and links to the detail.",doc/decisions/README.md
+Folder README: deployment,The design for running the containers in the cloud,doc/deployment/README.md
+Folder README: flowDetails,"One short markdown and one draw.io file per user flow: what happens after a click, which API is called, what is written, the decision gates and the error exits.",doc/flowDetails/README.md
+Folder README: governance,"Guardrails, compliance and privacy, human approval and pushback, traceability and observability, testing and the feedback loop, and suggested additions.",doc/governance/README.md
+Folder README: progress,"Dated notes written after a piece of work is complete: what was done, what is open, and what the product owner must decide.",doc/progress/README.md
+Folder README: questions,"The questions that need answers from domain experts, legal, security or the product owner, in a CSV the product owner can share.",doc/questions/README.md
+Folder README: incidentAnalysis,"Records of one event (a bug, an incident, a one-off analysis)",doc/incidentAnalysis/README.md
+Folder README: validation,"Reports from end-user and SME validation rounds: the 15-scenario ratings, the answer-key comparison summary, and the one-page validation report.",doc/validation/README.md

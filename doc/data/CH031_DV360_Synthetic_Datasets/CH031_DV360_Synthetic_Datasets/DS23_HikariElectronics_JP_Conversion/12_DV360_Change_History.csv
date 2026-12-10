@@ -1,0 +1,6 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-08 00:05:00 UTC,Insertion Order,94005797,HKE_JP_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-08 00:05:00 UTC,Insertion Order,73765197,HKE_JP_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-29 09:12:00 UTC,Insertion Order,94005797,HKE_JP_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-30 08:30:00 UTC,Line Item,180370986,HKE_JP_PF_Retargeting_Display_SiteVisitors30d,Frequency Exposures,8 per Weeks,2 per Weeks,trader.m@agency.example
+2026-11-30 14:40:00 UTC,Creative,923622467,HKE_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=hke,...?utm_campaign=hke&utm_content=v1,adops.r@agency.example

@@ -1,0 +1,3 @@
+Io Id,Campaign Id,Name,Timestamp,Status,Io Type,Pacing,Pacing Rate,Pacing Amount,Frequency Enabled,Frequency Exposures,Frequency Period,Frequency Amount,Kpi Type,Kpi Value,Budget Type,Budget Segments,Auto Budget Allocation,Billable Outcome
+79657094,23886039,PSW_BR_PR_Prospecting_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,295.0,Amount,(224200.00; 11/03/2026; 12/02/2026; ; ;);,FALSE,Impression
+69801332,23886039,PSW_BR_PF_Performance_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,67.3,Amount,(207200.00; 11/03/2026; 12/02/2026; ; ;);,FALSE,Impression

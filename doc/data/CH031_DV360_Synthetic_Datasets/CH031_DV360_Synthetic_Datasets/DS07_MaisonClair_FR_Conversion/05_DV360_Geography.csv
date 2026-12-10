@@ -1,0 +1,488 @@
+Date,Line Item,Line Item ID,Country,Region,Impressions,Clicks,Click Rate (CTR),Total Conversions,Revenue (Adv Currency)
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,109367,130,0.12%,4,315.25
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,49579,59,0.12%,2,142.91
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,38129,45,0.12%,1,109.91
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,39861,47,0.12%,1,114.9
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,43971,52,0.12%,1,126.75
+2026/11/06,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,178411,212,0.12%,6,514.26
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,85540,100,0.12%,2,239.18
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,51238,60,0.12%,1,143.27
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,33953,40,0.12%,0,94.94
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,41986,49,0.12%,1,117.4
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,35580,42,0.12%,0,99.48
+2026/11/07,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,158208,186,0.12%,3,442.35
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,107464,120,0.11%,3,307.43
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,50944,57,0.11%,2,145.74
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,37674,42,0.11%,2,107.78
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,37957,42,0.11%,1,108.59
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,35246,39,0.11%,0,100.83
+2026/11/08,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,147583,164,0.11%,4,422.21
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,84009,103,0.12%,2,252.53
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,48983,60,0.12%,2,147.24
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,36756,45,0.12%,0,110.49
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,37101,46,0.12%,1,111.52
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,42991,53,0.12%,1,129.23
+2026/11/09,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,165213,203,0.12%,3,496.62
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,99673,105,0.11%,2,279.51
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,62941,66,0.10%,1,176.5
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,32296,34,0.11%,0,90.57
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,32507,34,0.10%,1,91.16
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,35163,37,0.11%,1,98.61
+2026/11/10,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,169696,178,0.10%,4,475.85
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,99590,111,0.11%,3,289.63
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,50463,56,0.11%,2,146.76
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,33645,37,0.11%,1,97.85
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,39115,43,0.11%,1,113.76
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,38031,42,0.11%,1,110.6
+2026/11/11,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,157335,175,0.11%,4,457.56
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,105383,100,0.09%,4,299.48
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,55932,53,0.09%,1,158.95
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,35070,33,0.09%,1,99.66
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,45250,43,0.10%,1,128.59
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,37854,36,0.10%,1,107.57
+2026/11/12,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,162903,154,0.09%,5,462.95
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,91541,106,0.12%,2,261.62
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,50448,58,0.11%,1,144.18
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,29344,34,0.12%,0,83.86
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,34183,39,0.11%,0,97.69
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,32214,37,0.11%,0,92.06
+2026/11/13,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,150061,173,0.12%,4,428.86
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,95394,124,0.13%,2,280.26
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,42453,55,0.13%,2,124.72
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,31513,41,0.13%,2,92.58
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,29563,38,0.13%,0,86.85
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,30092,39,0.13%,0,88.41
+2026/11/14,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,137036,177,0.13%,4,402.61
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,92309,98,0.11%,3,279.4
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,47533,51,0.11%,1,143.87
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,28711,31,0.11%,0,86.9
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,35980,38,0.11%,2,108.9
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,39636,42,0.11%,1,119.97
+2026/11/15,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,156861,167,0.11%,5,474.8
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,113183,125,0.11%,3,298.68
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,51372,56,0.11%,2,135.56
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,36202,40,0.11%,0,95.53
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,44793,49,0.11%,1,118.2
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,43374,48,0.11%,1,114.46
+2026/11/16,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,176997,195,0.11%,4,467.08
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,94464,97,0.10%,2,264.08
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,49562,51,0.10%,2,138.55
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,32268,33,0.10%,0,90.21
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,37304,39,0.10%,2,104.29
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,39880,41,0.10%,1,111.49
+2026/11/17,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,173958,180,0.10%,6,486.3
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,85634,102,0.12%,2,247.86
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,48513,57,0.12%,2,140.42
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,33959,40,0.12%,1,98.29
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,41240,49,0.12%,2,119.37
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,37581,45,0.12%,1,108.78
+2026/11/18,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,174813,208,0.12%,5,505.98
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,116009,121,0.10%,4,308.76
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,47934,50,0.10%,2,127.58
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,32983,34,0.10%,1,87.78
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,45903,48,0.10%,1,122.17
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,38791,40,0.10%,1,103.24
+2026/11/19,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,173159,180,0.10%,7,460.87
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,105849,93,0.09%,3,240.26
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,61967,54,0.09%,1,140.65
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,39492,35,0.09%,1,89.64
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,41461,36,0.09%,1,94.11
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,47901,42,0.09%,1,108.73
+2026/11/20,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,166384,146,0.09%,4,377.65
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,138907,123,0.09%,5,318.67
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,62476,56,0.09%,3,143.33
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,38381,34,0.09%,1,88.05
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,46444,41,0.09%,1,106.55
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,43307,39,0.09%,1,99.35
+2026/11/21,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,198536,176,0.09%,8,455.45
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,124332,121,0.10%,4,278.78
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,65075,63,0.10%,2,145.91
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,48156,47,0.10%,1,107.98
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,49500,48,0.10%,1,110.99
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,46162,45,0.10%,1,103.51
+2026/11/22,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,189745,184,0.10%,5,425.44
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,111263,99,0.09%,1,274.09
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,51171,45,0.09%,1,126.06
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,42825,38,0.09%,0,105.5
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,33729,30,0.09%,0,83.09
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,47860,42,0.09%,0,117.9
+2026/11/23,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,176197,156,0.09%,1,434.06
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,126629,106,0.08%,3,292.0
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,72166,60,0.08%,2,166.41
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,43914,37,0.08%,0,101.26
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,50709,43,0.08%,2,116.93
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,46697,39,0.08%,1,107.68
+2026/11/24,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,178276,149,0.08%,5,411.12
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Ile-de-France,126694,98,0.08%,3,310.17
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Auvergne-Rhone-Alpes,65427,50,0.08%,2,160.18
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Provence-Alpes-Cote d'Azur,44667,34,0.08%,1,109.35
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Nouvelle-Aquitaine,50501,39,0.08%,1,123.64
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Occitanie,50146,39,0.08%,1,122.77
+2026/11/25,MCL_FR_PR_Prospecting_Display_InMarket,988555923,FR,Other,186323,144,0.08%,4,456.16
+2026/11/06,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,33112,49,0.15%,2,194.27
+2026/11/06,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,13080,19,0.15%,2,76.74
+2026/11/06,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,8474,12,0.14%,0,49.72
+2026/11/06,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,11753,17,0.14%,0,68.95
+2026/11/06,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,10249,15,0.15%,0,60.13
+2026/11/06,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,43914,65,0.15%,4,257.64
+2026/11/07,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,30560,55,0.18%,1,178.68
+2026/11/07,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,16735,30,0.18%,1,97.85
+2026/11/07,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,10437,19,0.18%,0,61.03
+2026/11/07,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,10676,19,0.18%,0,62.42
+2026/11/07,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,10297,19,0.18%,0,60.21
+2026/11/07,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,46576,85,0.18%,2,272.33
+2026/11/08,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,35955,62,0.17%,1,209.1
+2026/11/08,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,16327,28,0.17%,0,94.95
+2026/11/08,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,9354,16,0.17%,0,54.4
+2026/11/08,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,10713,19,0.18%,0,62.3
+2026/11/08,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,12292,21,0.17%,0,71.49
+2026/11/08,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,45316,78,0.17%,2,263.54
+2026/11/09,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,31360,54,0.17%,0,182.41
+2026/11/09,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,13905,24,0.17%,0,80.88
+2026/11/09,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,9826,17,0.17%,0,57.15
+2026/11/09,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,10858,19,0.17%,0,63.16
+2026/11/09,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,11459,20,0.17%,0,66.65
+2026/11/09,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,52151,91,0.17%,2,303.33
+2026/11/10,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,33775,47,0.14%,0,193.5
+2026/11/10,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,15151,21,0.14%,0,86.8
+2026/11/10,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,11487,16,0.14%,0,65.81
+2026/11/10,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,11845,16,0.14%,0,67.86
+2026/11/10,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,11667,16,0.14%,0,66.84
+2026/11/10,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,51022,70,0.14%,1,292.3
+2026/11/11,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,30708,46,0.15%,2,187.82
+2026/11/11,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,16161,24,0.15%,2,98.85
+2026/11/11,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,10566,16,0.15%,0,64.63
+2026/11/11,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,12834,19,0.15%,0,78.5
+2026/11/11,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,12418,19,0.15%,0,75.95
+2026/11/11,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,53134,79,0.15%,3,324.99
+2026/11/12,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,25429,40,0.16%,2,150.02
+2026/11/12,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,13864,22,0.16%,1,81.79
+2026/11/12,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,8651,14,0.16%,0,51.04
+2026/11/12,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,10964,17,0.16%,0,64.68
+2026/11/12,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,9849,16,0.16%,0,58.1
+2026/11/12,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,49713,78,0.16%,2,293.29
+2026/11/13,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,30955,53,0.17%,0,191.6
+2026/11/13,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,14866,25,0.17%,0,92.02
+2026/11/13,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,10079,17,0.17%,0,62.39
+2026/11/13,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,10978,19,0.17%,0,67.95
+2026/11/13,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,10682,18,0.17%,0,66.12
+2026/11/13,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,42981,73,0.17%,2,266.03
+2026/11/14,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,25971,35,0.13%,2,151.81
+2026/11/14,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,13573,18,0.13%,1,79.34
+2026/11/14,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,10052,14,0.14%,1,58.76
+2026/11/14,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,9690,13,0.13%,0,56.64
+2026/11/14,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,9879,13,0.13%,0,57.75
+2026/11/14,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,45693,62,0.14%,3,267.1
+2026/11/15,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,26629,35,0.13%,0,155.75
+2026/11/15,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,12056,16,0.13%,0,70.51
+2026/11/15,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,8550,11,0.13%,0,50.01
+2026/11/15,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,11207,15,0.13%,0,65.55
+2026/11/15,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,10169,14,0.14%,0,59.48
+2026/11/15,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,44988,60,0.13%,0,263.11
+2026/11/16,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,35132,66,0.19%,1,196.54
+2026/11/16,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,17697,33,0.19%,1,99.0
+2026/11/16,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,11898,22,0.18%,0,66.56
+2026/11/16,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,12542,24,0.19%,0,70.16
+2026/11/16,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,12608,24,0.19%,1,70.53
+2026/11/16,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,45608,86,0.19%,2,255.14
+2026/11/17,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,31558,49,0.16%,1,180.98
+2026/11/17,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,13620,21,0.15%,1,78.11
+2026/11/17,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,8436,13,0.15%,0,48.38
+2026/11/17,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,10680,17,0.16%,0,61.25
+2026/11/17,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,11644,18,0.15%,1,66.78
+2026/11/17,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,49957,77,0.15%,3,286.48
+2026/11/18,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,36374,55,0.15%,2,211.0
+2026/11/18,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,15971,24,0.15%,1,92.65
+2026/11/18,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,12012,18,0.15%,0,69.68
+2026/11/18,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,13682,21,0.15%,0,79.37
+2026/11/18,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,12472,19,0.15%,0,72.35
+2026/11/18,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,47445,71,0.15%,2,275.22
+2026/11/19,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,28818,41,0.14%,2,179.46
+2026/11/19,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,11602,16,0.14%,2,72.25
+2026/11/19,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,8891,12,0.13%,0,55.37
+2026/11/19,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,10060,14,0.14%,0,62.65
+2026/11/19,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,9063,13,0.14%,0,56.44
+2026/11/19,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,44676,63,0.14%,2,278.21
+2026/11/20,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,22762,38,0.17%,1,137.2
+2026/11/20,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,13625,23,0.17%,1,82.13
+2026/11/20,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,9029,15,0.17%,0,54.42
+2026/11/20,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,8622,14,0.16%,0,51.97
+2026/11/20,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,8954,15,0.17%,0,53.97
+2026/11/20,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,52639,88,0.17%,3,317.28
+2026/11/21,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,29413,45,0.15%,2,178.57
+2026/11/21,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,15124,23,0.15%,1,91.82
+2026/11/21,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,8989,14,0.16%,0,54.57
+2026/11/21,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,11875,18,0.15%,0,72.09
+2026/11/21,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,11863,18,0.15%,0,72.02
+2026/11/21,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,43415,67,0.15%,2,263.59
+2026/11/22,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,27973,49,0.18%,1,169.72
+2026/11/22,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,12049,21,0.17%,0,73.1
+2026/11/22,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,9106,16,0.18%,0,55.25
+2026/11/22,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,10540,18,0.17%,0,63.95
+2026/11/22,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,9152,16,0.17%,0,55.53
+2026/11/22,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,41198,72,0.17%,2,249.96
+2026/11/23,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,25041,41,0.16%,1,156.57
+2026/11/23,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,13497,22,0.16%,1,84.39
+2026/11/23,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,9940,16,0.16%,0,62.15
+2026/11/23,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,9872,16,0.16%,0,61.73
+2026/11/23,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,11248,19,0.17%,0,70.33
+2026/11/23,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,47342,78,0.16%,2,296.01
+2026/11/24,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,32874,58,0.18%,1,194.28
+2026/11/24,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,15095,27,0.18%,1,89.21
+2026/11/24,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,10545,19,0.18%,0,62.32
+2026/11/24,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,11653,20,0.17%,0,68.87
+2026/11/24,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,12200,21,0.17%,0,72.1
+2026/11/24,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,46709,82,0.18%,3,276.05
+2026/11/25,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Ile-de-France,30445,47,0.15%,1,180.06
+2026/11/25,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Auvergne-Rhone-Alpes,14542,23,0.16%,1,86.01
+2026/11/25,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Provence-Alpes-Cote d'Azur,9273,15,0.16%,0,54.84
+2026/11/25,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Nouvelle-Aquitaine,11806,18,0.15%,0,69.83
+2026/11/25,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Occitanie,12287,19,0.15%,0,72.67
+2026/11/25,MCL_FR_PR_PMP_PremiumPublishers_Display,862963040,FR,Other,46135,72,0.16%,1,272.86
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,56247,165,0.29%,14,200.96
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,24366,71,0.29%,6,87.05
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,18078,53,0.29%,3,64.59
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,20263,59,0.29%,4,72.4
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,22415,66,0.29%,6,80.08
+2026/11/06,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,78734,231,0.29%,17,281.3
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,45508,159,0.35%,7,173.02
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,20732,72,0.35%,3,78.82
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,17316,61,0.35%,2,65.83
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,16916,59,0.35%,2,64.31
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,19459,68,0.35%,3,73.98
+2026/11/07,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,65165,227,0.35%,10,247.76
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,43736,129,0.29%,6,170.36
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,19607,58,0.30%,3,76.37
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,13400,39,0.29%,1,52.2
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,14090,41,0.29%,1,54.88
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,14365,42,0.29%,2,55.95
+2026/11/08,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,62916,185,0.29%,8,245.08
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,46773,147,0.31%,8,179.29
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,22085,69,0.31%,3,84.65
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,16516,52,0.31%,3,63.31
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,15413,49,0.32%,3,59.08
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,19234,60,0.31%,3,73.73
+2026/11/09,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,73668,231,0.31%,12,282.37
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,53496,173,0.32%,9,204.92
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,23985,78,0.33%,4,91.87
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,15104,49,0.32%,3,57.86
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,17768,57,0.32%,3,68.06
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,19683,64,0.33%,4,75.4
+2026/11/10,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,81988,266,0.32%,15,314.05
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,45705,146,0.32%,5,183.07
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,22980,74,0.32%,3,92.05
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,16577,53,0.32%,2,66.4
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,15975,51,0.32%,2,63.99
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,15938,51,0.32%,2,63.84
+2026/11/11,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,68747,220,0.32%,7,275.37
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,46700,147,0.31%,7,181.28
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,27993,88,0.31%,4,108.66
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,17232,54,0.31%,3,66.89
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,16165,51,0.32%,3,62.75
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,18662,59,0.32%,3,72.44
+2026/11/12,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,71171,225,0.32%,11,276.28
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,36997,110,0.30%,3,153.87
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,20741,62,0.30%,3,86.26
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,14679,43,0.29%,2,61.05
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,13382,40,0.30%,1,55.65
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,17891,53,0.30%,2,74.41
+2026/11/13,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,67603,201,0.30%,9,281.15
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,43197,150,0.35%,9,164.18
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,28097,98,0.35%,4,106.79
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,14314,50,0.35%,2,54.4
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,17690,62,0.35%,3,67.24
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,14804,52,0.35%,2,56.27
+2026/11/14,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,71218,248,0.35%,11,270.69
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,45673,155,0.34%,8,167.1
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,24218,82,0.34%,4,88.61
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,14678,50,0.34%,2,53.7
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,18542,63,0.34%,3,67.84
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,16192,55,0.34%,2,59.24
+2026/11/15,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,78367,265,0.34%,14,286.73
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,41635,139,0.33%,7,164.97
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,23163,77,0.33%,3,91.78
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,13247,44,0.33%,3,52.49
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,18405,61,0.33%,3,72.93
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,17061,57,0.33%,3,67.6
+2026/11/16,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,77547,258,0.33%,13,307.27
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,45977,137,0.30%,6,165.84
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,24309,73,0.30%,3,87.68
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,15935,48,0.30%,3,57.48
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,17690,53,0.30%,2,63.81
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,16692,50,0.30%,3,60.21
+2026/11/17,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,74755,223,0.30%,11,269.65
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,40120,135,0.34%,7,157.69
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,22284,75,0.34%,3,87.59
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,14599,49,0.34%,2,57.38
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,13359,45,0.34%,3,52.51
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,12872,44,0.34%,1,50.59
+2026/11/18,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,68950,232,0.34%,12,271.0
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,42988,133,0.31%,6,174.82
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,23861,74,0.31%,3,97.04
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,17037,53,0.31%,3,69.28
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,17277,54,0.31%,2,70.26
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,18849,58,0.31%,3,76.65
+2026/11/19,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,72296,224,0.31%,10,294.01
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,42197,131,0.31%,8,165.3
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,22814,71,0.31%,3,89.37
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,14619,45,0.31%,2,57.27
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,16243,50,0.31%,3,63.63
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,18645,58,0.31%,3,73.04
+2026/11/20,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,62182,193,0.31%,11,243.58
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,39885,128,0.32%,5,152.36
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,22381,72,0.32%,3,85.49
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,14431,46,0.32%,1,55.13
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,14801,48,0.32%,3,56.54
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,14429,46,0.32%,1,55.12
+2026/11/21,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,68908,221,0.32%,10,263.22
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,41707,160,0.38%,9,165.23
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,21481,82,0.38%,4,85.1
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,13944,54,0.39%,3,55.24
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,18029,69,0.38%,4,71.43
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,15730,60,0.38%,4,62.32
+2026/11/22,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,60334,231,0.38%,13,239.02
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,41643,127,0.30%,6,156.52
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,24058,74,0.31%,3,90.43
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,14353,44,0.31%,2,53.95
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,17001,52,0.31%,3,63.9
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,17548,54,0.31%,3,65.96
+2026/11/23,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,77522,237,0.31%,12,291.38
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,51266,166,0.32%,6,189.24
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,21779,71,0.33%,3,80.39
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,15898,51,0.32%,3,58.69
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,20057,65,0.32%,3,74.04
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,17401,56,0.32%,3,64.23
+2026/11/24,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,84906,275,0.32%,11,313.42
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Ile-de-France,47548,156,0.33%,8,197.65
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Auvergne-Rhone-Alpes,21433,70,0.33%,4,89.09
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Provence-Alpes-Cote d'Azur,14510,48,0.33%,3,60.31
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Nouvelle-Aquitaine,15118,50,0.33%,3,62.84
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Occitanie,16373,54,0.33%,3,68.06
+2026/11/25,MCL_FR_PF_Retargeting_Display_SiteVisitors30d,994808854,FR,Other,66459,219,0.33%,10,276.26
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,26633,48,0.18%,3,234.31
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,13844,25,0.18%,2,121.79
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,10804,20,0.19%,1,95.05
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,10248,19,0.19%,1,90.16
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,11283,20,0.18%,1,99.26
+2026/11/06,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,40979,74,0.18%,4,360.52
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,28423,45,0.16%,1,237.96
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,12075,19,0.16%,0,101.09
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,8821,14,0.16%,0,73.85
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,10108,16,0.16%,0,84.63
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,11747,19,0.16%,0,98.35
+2026/11/07,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,37130,59,0.16%,2,310.86
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,27709,54,0.19%,1,234.28
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,12829,25,0.19%,0,108.47
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,8223,16,0.19%,0,69.53
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,10035,19,0.19%,0,84.85
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,9331,18,0.19%,0,78.89
+2026/11/08,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,41619,80,0.19%,2,351.88
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,27836,44,0.16%,1,247.9
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,16888,27,0.16%,1,150.4
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,9987,16,0.16%,0,88.94
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,11655,19,0.16%,0,103.8
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,10612,17,0.16%,0,94.51
+2026/11/09,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,51712,83,0.16%,1,460.52
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,32335,57,0.18%,2,269.58
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,14471,26,0.18%,1,120.65
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,9999,18,0.18%,0,83.36
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,11895,21,0.18%,0,99.17
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,12866,23,0.18%,1,107.27
+2026/11/10,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,51137,91,0.18%,3,426.34
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,30563,52,0.17%,1,269.31
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,14826,25,0.17%,0,130.64
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,11391,20,0.18%,0,100.37
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,12482,21,0.17%,0,109.99
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,11147,19,0.17%,0,98.22
+2026/11/11,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,52992,91,0.17%,1,466.94
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,31591,50,0.16%,1,253.69
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,16598,26,0.16%,1,133.29
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,10543,17,0.16%,0,84.67
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,12404,20,0.16%,0,99.61
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,13510,22,0.16%,0,108.49
+2026/11/12,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,52270,84,0.16%,1,419.76
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,28154,52,0.18%,2,256.66
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,12897,24,0.19%,1,117.57
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,8891,17,0.19%,0,81.05
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,9501,18,0.19%,0,86.61
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,10750,20,0.19%,0,98.0
+2026/11/13,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,39944,74,0.19%,3,364.14
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,28957,49,0.17%,0,247.2
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,12754,21,0.16%,0,108.88
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,10550,18,0.17%,0,90.06
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,9948,17,0.17%,0,84.92
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,8576,14,0.16%,0,73.21
+2026/11/14,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,38570,65,0.17%,0,329.26
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,29501,48,0.16%,1,254.49
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,13141,21,0.16%,1,113.36
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,10241,17,0.17%,0,88.34
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,10432,17,0.16%,0,89.99
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,10854,18,0.17%,0,93.63
+2026/11/15,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,41251,67,0.16%,3,355.84
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,29826,63,0.21%,2,250.08
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,13894,29,0.21%,2,116.5
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,9210,20,0.22%,0,77.22
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,11653,25,0.21%,1,97.71
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,11251,24,0.21%,0,94.34
+2026/11/16,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,43963,93,0.21%,3,368.62
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,29121,51,0.18%,1,267.72
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,13703,24,0.18%,1,125.98
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,9733,17,0.17%,0,89.48
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,11471,20,0.17%,0,105.46
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,11023,19,0.17%,0,101.34
+2026/11/17,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,43359,75,0.17%,2,398.61
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,25986,57,0.22%,0,232.47
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,14666,32,0.22%,0,131.2
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,9221,20,0.22%,0,82.49
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,10250,22,0.21%,0,91.7
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,9755,21,0.22%,0,87.27
+2026/11/18,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,53328,117,0.22%,0,477.07
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,30032,51,0.17%,1,262.45
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,12287,21,0.17%,1,107.38
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,8367,14,0.17%,0,73.12
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,12142,20,0.16%,0,106.11
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,9901,17,0.17%,0,86.53
+2026/11/19,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,48151,81,0.17%,2,420.8
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,28144,54,0.19%,0,242.28
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,15782,30,0.19%,0,135.86
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,9359,18,0.19%,0,80.57
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,10480,20,0.19%,0,90.22
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,14065,27,0.19%,0,121.08
+2026/11/20,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,51021,97,0.19%,2,439.21
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,28183,47,0.17%,0,235.48
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,14608,25,0.17%,0,122.06
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,10742,18,0.17%,0,89.76
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,10345,17,0.16%,0,86.44
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,10358,17,0.16%,0,86.55
+2026/11/21,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,43297,72,0.17%,1,361.76
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,26236,56,0.21%,2,233.79
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,12369,27,0.22%,2,110.22
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,9964,21,0.21%,0,88.79
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,10711,23,0.21%,0,95.45
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,9362,20,0.21%,0,83.42
+2026/11/22,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,41794,89,0.21%,2,372.42
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,29597,50,0.17%,2,259.06
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,14048,23,0.16%,0,122.96
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,9223,15,0.16%,0,80.73
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,9987,17,0.17%,0,87.41
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,11947,20,0.17%,0,104.57
+2026/11/23,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,44197,74,0.17%,2,386.84
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,31372,59,0.19%,3,257.11
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,16127,30,0.19%,1,132.17
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,11704,22,0.19%,1,95.92
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,14210,26,0.18%,1,116.46
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,14284,27,0.19%,1,117.07
+2026/11/24,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,48758,91,0.19%,4,399.6
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Ile-de-France,32346,60,0.19%,2,270.65
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Auvergne-Rhone-Alpes,15477,29,0.19%,1,129.5
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Provence-Alpes-Cote d'Azur,11797,22,0.19%,1,98.71
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Nouvelle-Aquitaine,11717,22,0.19%,0,98.04
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Occitanie,11580,21,0.18%,0,96.89
+2026/11/25,MCL_FR_PF_OpenWeb_OLV_15s,757661145,FR,Other,54306,100,0.18%,4,454.4
+,,,,,17617449,29723,0.17%,1007,74053.33
+
+Report Time:,2026/12/08 06:00 GMT
+Date Range:,2026/11/06 to 2026/11/25
+Group By:,Date,Line Item,Line Item ID,Country,Region
+MRC Accredited Metrics,"Active View metrics are accredited only when Measurement Source = Measured or Measured & Modeled; Unique Reach metrics are not MRC accredited"
+Filter by Advertiser ID:,8287860

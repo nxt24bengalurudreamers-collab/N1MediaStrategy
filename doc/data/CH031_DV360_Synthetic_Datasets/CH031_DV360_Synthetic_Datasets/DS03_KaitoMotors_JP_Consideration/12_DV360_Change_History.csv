@@ -1,0 +1,5 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-07 00:05:00 UTC,Insertion Order,60826065,KTM_JP_CN_Consideration_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-07 00:05:00 UTC,Insertion Order,99308998,KTM_JP_VD_VideoSupport_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-18 09:12:00 UTC,Insertion Order,60826065,KTM_JP_CN_Consideration_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-19 14:40:00 UTC,Creative,898874040,KTM_NAT_Article_1200x627_v1,Click-through URL,...?utm_campaign=ktm,...?utm_campaign=ktm&utm_content=v1,adops.r@agency.example
