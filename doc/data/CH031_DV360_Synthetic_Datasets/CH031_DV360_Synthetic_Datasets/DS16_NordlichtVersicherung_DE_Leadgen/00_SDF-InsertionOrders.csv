@@ -1,0 +1,3 @@
+Io Id,Campaign Id,Name,Timestamp,Status,Io Type,Pacing,Pacing Rate,Pacing Amount,Frequency Enabled,Frequency Exposures,Frequency Period,Frequency Amount,Kpi Type,Kpi Value,Budget Type,Budget Segments,Auto Budget Allocation,Billable Outcome
+57992774,69763582,NLV_DE_PR_Prospecting_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,115.0,Amount,(73300.00; 11/07/2026; 12/06/2026; ; ;);,FALSE,Impression
+35492939,69763582,NLV_DE_PF_Performance_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,25.0,Amount,(24400.00; 11/07/2026; 12/06/2026; ; ;);,FALSE,Impression

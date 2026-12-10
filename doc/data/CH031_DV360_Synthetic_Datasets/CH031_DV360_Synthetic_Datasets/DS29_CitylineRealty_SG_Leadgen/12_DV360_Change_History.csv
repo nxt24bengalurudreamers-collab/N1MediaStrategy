@@ -1,0 +1,7 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-05 00:05:00 UTC,Insertion Order,77291424,CLR_SG_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-05 00:05:00 UTC,Insertion Order,33000714,CLR_SG_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-26 06:05:00 UTC,Line Item,586311263,CLR_SG_PR_Prospecting_Display_InMarket,Geography Targeting - Include,All regions,Central Region; East Region,trader.m@agency.example
+2026-11-26 06:05:00 UTC,Line Item,586311263,CLR_SG_PR_Prospecting_Display_InMarket,Audience Targeting - Include,In-market (category),In-market (category) AND 1P high-intent list,trader.m@agency.example
+2026-11-27 09:12:00 UTC,Insertion Order,77291424,CLR_SG_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-28 14:40:00 UTC,Creative,673688013,CLR_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=clr,...?utm_campaign=clr&utm_content=v1,adops.r@agency.example

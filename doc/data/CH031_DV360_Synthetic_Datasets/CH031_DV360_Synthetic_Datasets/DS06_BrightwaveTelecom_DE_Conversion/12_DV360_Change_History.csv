@@ -1,0 +1,5 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-08 00:05:00 UTC,Insertion Order,18045748,BWT_DE_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-08 00:05:00 UTC,Insertion Order,51655061,BWT_DE_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-19 09:12:00 UTC,Insertion Order,18045748,BWT_DE_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-20 14:40:00 UTC,Creative,685140667,BWT_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=bwt,...?utm_campaign=bwt&utm_content=v1,adops.r@agency.example

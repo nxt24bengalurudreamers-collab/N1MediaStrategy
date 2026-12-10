@@ -1,0 +1,7 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-11 00:05:00 UTC,Insertion Order,49154067,AHF_CA_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-11 00:05:00 UTC,Insertion Order,30184242,AHF_CA_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-22 09:12:00 UTC,Insertion Order,49154067,AHF_CA_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-23 14:40:00 UTC,Creative,786649185,AHF_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=ahf,...?utm_campaign=ahf&utm_content=v1,adops.r@agency.example
+2026-11-25 08:30:00 UTC,Line Item,827685886,AHF_CA_PR_Prospecting_Display_InMarket,Bid Strategy Value,1.00x,1.35x,trader.m@agency.example
+2026-11-25 08:30:00 UTC,Line Item,827685886,AHF_CA_PR_Prospecting_Display_InMarket,Creative Assignments,v1 creatives,+ AHF_PROS_Hero_300x250_v2,trader.m@agency.example

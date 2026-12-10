@@ -1,0 +1,7 @@
+Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
+2026-11-12 00:05:00 UTC,Insertion Order,11912088,PMB_IN_AI_AppInstalls_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-12 00:05:00 UTC,Insertion Order,12034179,PMB_IN_VD_VideoSupport_Nov26,Status,Draft,Active,trader.m@agency.example
+2026-11-13 09:12:00 UTC,Insertion Order,11912088,PMB_IN_AI_AppInstalls_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
+2026-11-14 14:40:00 UTC,Creative,567928257,PMB_APP_Install_320x480_v1,Click-through URL,...?utm_campaign=pmb,...?utm_campaign=pmb&utm_content=v1,adops.r@agency.example
+2026-11-17 08:30:00 UTC,Line Item,469468196,PMB_IN_AI_AppInstall_Interstitial,Bid Strategy Value,1.00x,1.35x,trader.m@agency.example
+2026-11-17 08:30:00 UTC,Line Item,469468196,PMB_IN_AI_AppInstall_Interstitial,Creative Assignments,v1 creatives,+ PMB_APP_Install_320x480_v2,trader.m@agency.example
