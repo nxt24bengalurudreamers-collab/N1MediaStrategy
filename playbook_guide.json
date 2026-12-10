@@ -1,0 +1,38 @@
+{
+  "source": "Media_Strategy_and_Optimization_Playbook_v2.pptx",
+  "version": "2026-12",
+  "note": "SME-curated planning rules. Edit this file to change what the LLM is told; rule IDs are cited in the strategy JSON.",
+  "parameters": {
+    "default_max_channel_share": 0.6,
+    "minimum_viable_share": 0.05,
+    "minimum_viable_share_note": "The playbook requires a minimum viable spend but gives no number; 5% of the ceiling is a prototype assumption."
+  },
+  "rules": [
+    {"id": "PB-11-KPI", "slide": 11, "type": "planning",
+     "text": "One objective, one primary KPI. Awareness: reach, vCPM or CPM. Consideration: CTR or CPC, CPCV. Conversion: CPA or ROAS."},
+    {"id": "PB-11-LEAD", "slide": 11, "type": "planning",
+     "text": "Lead channels by objective. Awareness: CTV, YouTube, programmatic video, social reach. Consideration: social, native, YouTube, category search. Conversion: search, social conversion, retargeting."},
+    {"id": "PB-11-VIEW", "slide": 11, "type": "guardrail",
+     "text": "Viewability must be at least 70%. Guardrails are never traded away for KPI."},
+    {"id": "PB-11-IVT", "slide": 11, "type": "guardrail",
+     "text": "Invalid traffic (IVT) must be at most 2%. Brand safety, frequency caps and local compliance always apply."},
+    {"id": "PB-12-AVAIL", "slide": 12, "type": "hard_constraint",
+     "text": "A channel must be available and measurable in the market. If not, replace or drop it and note why."},
+    {"id": "PB-12-ROLE", "slide": 12, "type": "planning",
+     "text": "Allocate budget by role (lead or support), respect minimum viable spend and diminishing returns, and check the plan against KPIs, budget cap and channel minimums/maximums."},
+    {"id": "PB-12-APPROVAL", "slide": 12, "type": "governance",
+     "text": "The media plan needs client approval; the approved plan becomes the pacing baseline."},
+    {"id": "PB-13-MARKET", "slide": 13, "type": "hard_constraint",
+     "text": "TikTok is not available in India."},
+    {"id": "PB-16-TREE", "slide": 16, "type": "planning",
+     "text": "Awareness: lead with programmatic video and CTV plus social reach (YouTube, Meta); add TikTok or Reels if the audience skews 18-34. Consideration: lead with social traffic and video views plus programmatic native and video. Conversion: lead with search if demand exists, add social conversion and programmatic retargeting; otherwise lead with social conversion and programmatic prospecting. Market availability overrides the tree."},
+    {"id": "PB-17-MVS", "slide": 17, "type": "planning",
+     "text": "Every channel has a lead or support role and is judged on that role's KPI. Fund each channel above its minimum viable spend or leave it out. The plan must add up to the contract."},
+    {"id": "PB-23-QUALITY", "slide": 23, "type": "guardrail",
+     "text": "A good KPI with a breached guardrail is not good. Read data validity first, then pacing, KPI, guardrails, drivers."},
+    {"id": "PB-24-PACE", "slide": 24, "type": "planning",
+     "text": "Pacing is on track at 90-110% of expected spend to date."},
+    {"id": "PB-36-GOV", "slide": 36, "type": "governance",
+     "text": "Over 100k or adding/removing a channel needs Client lead + Media Director approval. The requester never approves their own change. Evidence is observed; expected impact is projected."}
+  ]
+}

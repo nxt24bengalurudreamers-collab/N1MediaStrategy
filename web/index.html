@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2b">
+  <title>CH031 Media Strategy</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/ui.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="/" aria-label="Media Strategy home"><span class="monogram">M</span> Media Strategy</a>
+      <span class="top-badge">CH031 <span class="separator">/</span> Phase 1 prototype</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Media decision support</p>
+        <h1>Plan, diagnose, review.</h1>
+        <p>Build a media mix from signed constraints. Explain shifts with reported evidence and route a recommendation to a human reviewer.</p>
+      </div>
+      <div class="hero-status"><span class="dot"></span> Synthetic data <span class="separator">/</span> No live writes</div>
+    </section>
+    <nav class="tabs" aria-label="Workflow">
+      <button type="button" class="selected" data-page="plan" aria-current="page">01 &nbsp; Brief &amp; mix</button>
+      <!-- <button type="button" data-page="channel-mix">02 &nbsp; Channel mix</button> -->
+      <button type="button" data-page="channels">02 &nbsp; Channel performance</button>
+      <button type="button" data-page="performance">03 &nbsp; Campaign performance</button>
+      <button type="button" data-page="audit">04 &nbsp; Approval history</button>
+      <button type="button" data-page="feedback">05 &nbsp; Feedback lab</button>
+    </nav>
+    <section class="context" id="context" hidden>
+      <label for="campaign">Campaign brief</label>
+      <select id="campaign"></select>
+      <span id="campaign-mode" class="pill"></span>
+    </section>
+    <div id="notice" class="notice" hidden role="status" aria-live="polite"></div>
+    <section id="workspace" aria-label="Workflow content" aria-busy="true">
+      <p class="muted">Loading campaign briefs...</p>
+    </section>
+    <footer><span>CH031 &middot; Synthetic planning and optimization</span><span>DV360 + social channels &middot; Decision support only &middot; No live platform writes</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "strategy_id": "STR-DS02-20261210T113248Z",
+  "generated_at": "2026-12-10T11:32:48+00:00",
+  "generated_by": {
+    "engine": "sample",
+    "model": "none",
+    "prompt_version": "flow1-v1",
+    "playbook": "Media_Strategy_and_Optimization_Playbook_v2.pptx",
+    "data_as_of": "2026-12-06"
+  },
+  "status": "pending_review",
+  "brief": {
+    "brief_id": "DS02",
+    "advertiser": "Lumora Skincare",
+    "market": "UK",
+    "objective": "Conversions",
+    "primary_kpi": {
+      "name": "CPA",
+      "target": 108.0749,
+      "direction": "lower_is_better",
+      "derived_from": "Budget-weighted target of 3 CPA line(s) in the brief"
+    },
+    "currency": "GBP",
+    "budget_ceiling": 65800.0,
+    "flight": {
+      "start": "2026-11-10",
+      "end": "2026-12-09"
+    },
+    "source_file": "00_Media_Brief_IO.xlsx"
+  },
+  "summary": "Sample strategy for Lumora Skincare restating the rule-based channel weights. No LLM was called.",
+  "budget_summary": {
+    "currency": "GBP",
+    "ceiling": 65800.0,
+    "allocated": 65800.0,
+    "unallocated": 0.0,
+    "max_channel_share_pct": 60.0
+  },
+  "channel_mix": [
+    {
+      "channel": "Instagram",
+      "role": "lead",
+      "budget": 33598.0,
+      "rationale": "Benchmark KPI index 1.638 with 33% of lines passing quality guardrails. No Instagram history for this advertiser; benchmark only.",
+      "evidence_refs": [
+        "SOC-DS05",
+        "SOC-DS07",
+        "SOC-DS09"
+      ],
+      "playbook_refs": [
+        "PB-16-TREE",
+        "PB-12-ROLE"
+      ],
+      "confidence": "medium",
+      "share_pct": 51.06,
+      "observed": {
+        "advertiser_kpi_index": null,
+        "advertiser_lines": 0,
+        "advertiser_quality_holds": 0,
+        "benchmark_kpi_index": 1.638,
+        "quality_pass_rate": 0.333,
+        "evidence_campaigns": [
+          "SOC-DS05",
+          "SOC-DS07",
+          "SOC-DS09",
+          "SOC-DS11",
+          "SOC-DS19",
+          "SOC-DS23"
+        ]
+      },
+      "projected": {
+        "metric": "conversions",
+        "value": 467,
+        "implied_rate": 72.0019,
+        "basis": "budget / (CPA target / benchmark index); linear, not a forecast"
+      }
+    },
+    {
+      "channel": "DV360",
+      "role": "support",
+      "budget": 26602.0,
+      "rationale": "Benchmark KPI index 0.792 with 50% of lines passing quality guardrails. This advertiser already ran 4 line(s) on DV360.",
+      "evidence_refs": [
+        "DS02",
+        "DS05"
+      ],
+      "playbook_refs": [
+        "PB-16-TREE",
+        "PB-12-ROLE"
+      ],
+      "confidence": "medium",
+      "share_pct": 40.43,
+      "observed": {
+        "advertiser_kpi_index": 0.742,
+        "advertiser_lines": 4,
+        "advertiser_quality_holds": 2,
+        "benchmark_kpi_index": 0.792,
+        "quality_pass_rate": 0.5,
+        "evidence_campaigns": [
+          "DS02",
+          "DS05"
+        ]
+      },
+      "projected": {
+        "metric": "conversions",
+        "value": 186,
+        "implied_rate": 143.1456,
+        "basis": "budget / (CPA target / benchmark index); linear, not a forecast"
+      }
+    },
+    {
+      "channel": "Meta",
+      "role": "support",
+      "budget": 5600.0,
+      "rationale": "Benchmark KPI index 2.481 with 6% of lines passing quality guardrails. This advertiser already ran 3 line(s) on Meta.",
+      "evidence_refs": [
+        "SOC-DS02",
+        "SOC-DS06",
+        "SOC-DS22"
+      ],
+      "playbook_refs": [
+        "PB-16-TREE",
+        "PB-12-ROLE"
+      ],
+      "confidence": "medium",
+      "share_pct": 8.51,
+      "observed": {
+        "advertiser_kpi_index": 2.481,
+        "advertiser_lines": 3,
+        "advertiser_quality_holds": 3,
+        "benchmark_kpi_index": 2.481,
+        "quality_pass_rate": 0.056,
+        "evidence_campaigns": [
+          "SOC-DS02",
+          "SOC-DS06",
+          "SOC-DS22",
+          "SOC-DS26",
+          "SOC-DS28",
+          "SOC-DS30"
+        ]
+      },
+      "projected": {
+        "metric": "conversions",
+        "value": 129,
+        "implied_rate": 43.561,
+        "basis": "budget / (CPA target / benchmark index); linear, not a forecast"
+      }
+    }
+  ],
+  "excluded_channels": [],
+  "assumptions": [
+    {
+      "id": "S1",
+      "text": "Primary KPI CPA target 108.0749: Budget-weighted target of 3 CPA line(s) in the brief.",
+      "source": "system"
+    },
+    {
+      "id": "S2",
+      "text": "Channel cap 60% and minimum viable share 5% of the ceiling are prototype settings (PB-12-ROLE, PB-17-MVS).",
+      "source": "system"
+    },
+    {
+      "id": "S3",
+      "text": "Benchmarks are unit-free KPI indices from synthetic DV360 and social campaigns of all advertisers; spend is never converted across currencies.",
+      "source": "system"
+    },
+    {
+      "id": "S4",
+      "text": "Advertiser history comes from the same synthetic period (no earlier flights exist), so it is evidence of fit, not a prior-year baseline.",
+      "source": "system"
+    },
+    {
+      "id": "S5",
+      "text": "Projected volumes scale linearly from the target and observed index. They are not a forecast.",
+      "source": "system"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Instagram: only 33% of observed lines pass viewability/IVT guardrails.",
+      "mitigation": "Hold incremental spend until viewability >= 70% and IVT <= 2% are confirmed at launch.",
+      "playbook_refs": [
+        "PB-23-QUALITY",
+        "PB-11-VIEW"
+      ]
+    },
+    {
+      "risk": "DV360: only 50% of observed lines pass viewability/IVT guardrails.",
+      "mitigation": "Hold incremental spend until viewability >= 70% and IVT <= 2% are confirmed at launch.",
+      "playbook_refs": [
+        "PB-23-QUALITY",
+        "PB-11-VIEW"
+      ]
+    },
+    {
+      "risk": "Meta: only 6% of observed lines pass viewability/IVT guardrails.",
+      "mitigation": "Hold incremental spend until viewability >= 70% and IVT <= 2% are confirmed at launch.",
+      "playbook_refs": [
+        "PB-23-QUALITY",
+        "PB-11-VIEW"
+      ]
+    }
+  ],
+  "guardrail_check": {
+    "passed": true,
+    "violations": [],
+    "rules_checked": [
+      "SCHEMA",
+      "PB-12-AVAIL",
+      "PB-13-MARKET",
+      "PB-23-QUALITY",
+      "PB-12-ROLE",
+      "PB-17-MVS",
+      "BUDGET-CEILING",
+      "CITATION"
+    ]
+  },
+  "approval": {
+    "required": true,
+    "status": "pending",
+    "approver": "Client lead + Media Director",
+    "playbook_refs": [
+      "PB-12-APPROVAL",
+      "PB-36-GOV"
+    ],
+    "applied": false
+  }
+}

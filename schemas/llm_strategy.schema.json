@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLM strategy response (Flow 1)",
+  "description": "The part of the strategy JSON written by the LLM. The server adds observed evidence, projections, budget totals, guardrail checks and approval state.",
+  "type": "object",
+  "required": ["summary", "channel_mix", "excluded_channels", "assumptions", "risks"],
+  "properties": {
+    "summary": {"type": "string", "minLength": 1, "description": "Two or three sentences for the media planner."},
+    "channel_mix": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["channel", "role", "budget", "rationale", "evidence_refs", "playbook_refs", "confidence"],
+        "properties": {
+          "channel": {"type": "string", "description": "Must be one of advertiser_context.eligible_channels."},
+          "role": {"type": "string", "enum": ["lead", "support", "test"]},
+          "budget": {"type": "number", "description": "Amount in the brief currency, major units."},
+          "rationale": {"type": "string", "minLength": 1},
+          "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Campaign IDs from advertiser_context.evidence_ids."},
+          "playbook_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Rule IDs from playbook_guide.rules."},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "excluded_channels": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["channel", "reason", "playbook_refs"],
+        "properties": {
+          "channel": {"type": "string"},
+          "reason": {"type": "string", "minLength": 1},
+          "playbook_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["risk", "mitigation", "playbook_refs"],
+        "properties": {
+          "risk": {"type": "string", "minLength": 1},
+          "mitigation": {"type": "string", "minLength": 1},
+          "playbook_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "summary": "Use Instagram as the lead conversion channel, supported by DV360 and a limited Meta test. The allocation reflects the advertiser's available history and broader campaign evidence, while quality limitations mean every channel requires close monitoring.",
+  "channel_mix": [
+    {
+      "channel": "Instagram",
+      "role": "lead",
+      "budget": 33598.0,
+      "rationale": "Instagram has the strongest clean benchmark KPI index among the channels in this example and is an appropriate social conversion lead. No Instagram history is available for this advertiser, so the recommendation relies on broader campaign evidence.",
+      "evidence_refs": [
+        "SOC-DS05",
+        "SOC-DS07",
+        "SOC-DS09"
+      ],
+      "playbook_refs": [
+        "PB-16-TREE",
+        "PB-12-ROLE"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "channel": "DV360",
+      "role": "support",
+      "budget": 26602.0,
+      "rationale": "Retain DV360 as a supporting channel because the advertiser has prior campaign history there. Its benchmark is weaker than Instagram's in this example, so avoid treating the historical result as a guaranteed outcome.",
+      "evidence_refs": [
+        "DS02",
+        "DS05"
+      ],
+      "playbook_refs": [
+        "PB-11-LEAD",
+        "PB-12-ROLE"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "channel": "Meta",
+      "role": "support",
+      "budget": 5600.0,
+      "rationale": "Use only a limited Meta allocation because the advertiser has channel history, but the wider evidence shows substantial quality concerns. Do not increase spend unless delivery meets the applicable quality guardrails.",
+      "evidence_refs": [
+        "SOC-DS02",
+        "SOC-DS06",
+        "SOC-DS22"
+      ],
+      "playbook_refs": [
+        "PB-23-QUALITY",
+        "PB-11-VIEW",
+        "PB-11-IVT"
+      ],
+      "confidence": "low"
+    }
+  ],
+  "excluded_channels": [],
+  "assumptions": [
+    "The extracted brief budget ceiling is GBP 65,800 and the three channel allocations sum to that ceiling.",
+    "The 60% maximum channel share and 5% minimum viable share are prototype settings, not client-supplied requirements.",
+    "Instagram and Meta performance evidence comes from other synthetic advertisers; it is not a guaranteed result for Lumora Skincare.",
+    "Observed historical performance is evidence for planning only; projected outcomes are calculated separately by the application and are not forecasts."
+  ],
+  "risks": [
+    {
+      "risk": "The example's observed quality-pass share is low for Instagram and especially Meta, despite favorable KPI indices.",
+      "mitigation": "Verify viewability is at least 70% and invalid traffic is at most 2% before increasing investment; hold or revise spend if either guardrail fails.",
+      "playbook_refs": [
+        "PB-11-VIEW",
+        "PB-11-IVT",
+        "PB-23-QUALITY"
+      ]
+    },
+    {
+      "risk": "Instagram has no campaign history for this advertiser, so the recommendation depends on cross-advertiser synthetic benchmarks.",
+      "mitigation": "Treat the allocation as a testable starting point, monitor early results, and require human review before launch.",
+      "playbook_refs": [
+        "PB-12-APPROVAL",
+        "PB-36-GOV"
+      ]
+    }
+  ]
+}
