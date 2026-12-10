@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { api, clearToken, getToken, setUnauthorizedHandler } from './api.js';
+import { api, clearToken, getToken, setUnauthorizedHandler } from './api/client.js';
 import Login from './components/Login.jsx';
 import TopBar from './components/TopBar.jsx';
-import UseCaseWorkspace from './components/UseCaseWorkspace.jsx';
-import AdminPanel from './components/AdminPanel.jsx';
+import StrategyPage from './pages/StrategyPage.jsx';
+import OptimizationPage from './pages/OptimizationPage.jsx';
+import AdminPage from './pages/AdminPage.jsx';
 import { ErrorAlert } from './components/Alert.jsx';
 
 const TAB_KEY = 'mse_tab';
@@ -193,12 +194,12 @@ export default function App() {
             hidden={tab !== ws.id}
             className="tab-panel"
           >
-            <UseCaseWorkspace service={ws.id} envId={activeEnvId} />
+            {ws.id === 'optimization' ? <OptimizationPage envId={activeEnvId} /> : <StrategyPage envId={activeEnvId} />}
           </section>
         ))}
         {isAdmin && tab === 'admin' && (
           <section role="tabpanel" id="panel-admin" aria-labelledby="tab-admin" className="tab-panel">
-            <AdminPanel key={activeEnvId} environments={environments} />
+            <AdminPage key={activeEnvId} environments={environments} />
           </section>
         )}
       </main>

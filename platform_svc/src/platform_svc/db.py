@@ -1,4 +1,9 @@
-"""Database access. SQLAlchemy Core with plain SQL (dialect-neutral V1 migrations, see 12 section 3.2)."""
+"""Database access: SQLAlchemy Core with plain SQL (dialect-neutral migrations, doc/architecture/12 section 3.2).
+
+Migrations are read from every service folder in SERVICE_FOLDERS order, so the platform tables exist before the
+strategy and optimization tables that reference them. Platform versions keep their plain names (for example 0001_v1),
+service versions are prefixed (for example strategy_svc/0001_strategy_v1).
+"""
 from __future__ import annotations
 
 import re
@@ -8,8 +13,9 @@ from typing import Any
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
-from .settings import PLATFORM_DIR, PROJECT_ROOT, Settings
+from .settings import PROJECT_ROOT, Settings
 
+SERVICE_FOLDERS = ("platform_svc", "strategy_svc", "optimization_svc")
 _engines: dict[str, Engine] = {}
 
 
@@ -31,7 +37,8 @@ def get_engine(settings: Settings) -> Engine:
         url = normalise_url(key)
         kwargs: dict[str, Any] = {}
         if url.startswith("sqlite"):
-            kwargs["connect_args"] = {"check_same_thread": False}
+            # Four processes share one SQLite file on localhost: wait for locks instead of failing at once.
+            kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30}
         _engines[key] = create_engine(url, pool_pre_ping=True, **kwargs)
     return _engines[key]
 
@@ -48,14 +55,21 @@ def split_sql(script: str) -> list[str]:
     return [s.strip() for s in re.split(r";\s*(?:\n|$)", body) if s.strip()]
 
 
-def migrate(engine: Engine) -> list[str]:
-    """Apply every migrations/*.sql file once, in filename order. Returns the versions applied now."""
+def migration_files(folders: tuple[str, ...] = SERVICE_FOLDERS):
+    for folder in folders:
+        for file in sorted((PROJECT_ROOT / folder / "migrations").glob("*.sql")):
+            version = file.stem if folder == "platform_svc" else f"{folder}/{file.stem}"
+            yield version, file
+
+
+def migrate(engine: Engine, folders: tuple[str, ...] = SERVICE_FOLDERS) -> list[str]:
+    """Apply every pending migration once. Returns the versions applied now."""
+    from .common import now_iso
     with engine.begin() as conn:
         conn.execute(text(
             "CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"))
     applied_now: list[str] = []
-    for file in sorted((PLATFORM_DIR / "migrations").glob("*.sql")):
-        version = file.stem
+    for version, file in migration_files(folders):
         with engine.begin() as conn:
             done = conn.execute(text("SELECT version FROM schema_migrations WHERE version = :v"),
                                 {"v": version}).first()
@@ -63,7 +77,6 @@ def migrate(engine: Engine) -> list[str]:
                 continue
             for statement in split_sql(file.read_text(encoding="utf-8")):
                 conn.exec_driver_sql(statement)
-            from .common import now_iso
             conn.execute(text("INSERT INTO schema_migrations (version, applied_at) VALUES (:v, :t)"),
                          {"v": version, "t": now_iso()})
             applied_now.append(version)
@@ -80,6 +93,6 @@ def fetch_one(engine: Engine, sql: str, params: dict | None = None) -> dict | No
     return rows[0] if rows else None
 
 
-def execute(engine: Engine, sql: str, params: dict | None = None) -> None:
+def execute(engine: Engine, sql: str, params: dict | None = None) -> int:
     with engine.begin() as conn:
-        conn.execute(text(sql), params or {})
+        return conn.execute(text(sql), params or {}).rowcount

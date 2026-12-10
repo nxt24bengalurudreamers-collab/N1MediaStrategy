@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api } from '../api.js';
+import { api } from '../api/client.js';
 
 export const TERMINAL_STATUSES = ['succeeded', 'needs_review', 'failed'];
 const POLL_INTERVAL_MS = 1000;

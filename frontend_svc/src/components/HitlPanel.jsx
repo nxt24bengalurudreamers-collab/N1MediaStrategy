@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api, saveBlob } from '../api.js';
+import { api, saveBlob } from '../api/client.js';
 import { isTerminal } from '../state/useRunState.js';
 import { ErrorAlert } from './Alert.jsx';
 import ApproveModal from './ApproveModal.jsx';

@@ -1,1 +1,1 @@
-"""Strategy use case: brief to plan, chat, approval, Excel export (doc/architecture/12 section 7.1)."""
+"""UC-1 Strategy: brief to plan, chat, approval and Excel export (doc/architecture/12 section 7.1)."""

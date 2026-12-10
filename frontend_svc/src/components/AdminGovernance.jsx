@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../api.js';
+import { api } from '../api/client.js';
 import { ErrorAlert } from './Alert.jsx';
 import DataTable, { autoColumns } from './DataTable.jsx';
 

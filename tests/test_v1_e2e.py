@@ -21,10 +21,35 @@ DS02_DAILY = PACK / "DS02_LumoraSkincare_UK_Conversion/01_DV360_Standard_Daily_L
 pytestmark = pytest.mark.skipif(not DS01_BRIEF.exists(), reason="CH031 demo pack is not present")
 
 
+class Containers:
+    """Sends each request to the container that owns its path, the same way the Vite proxy does on localhost."""
+
+    def __init__(self):
+        from platform_svc.main import app as platform_app
+        from strategy_svc.main import app as strategy_app
+        from optimization_svc.main import app as optimization_app
+        self.routes = {
+            "/api/platform": TestClient(platform_app),
+            "/api/strategy": TestClient(strategy_app),
+            "/api/optimization": TestClient(optimization_app),
+        }
+
+    def _pick(self, url):
+        for prefix, client in self.routes.items():
+            if url.startswith(prefix):
+                return client
+        raise AssertionError(f"no container owns {url}")
+
+    def get(self, url, **kwargs):
+        return self._pick(url).get(url, **kwargs)
+
+    def post(self, url, **kwargs):
+        return self._pick(url).post(url, **kwargs)
+
+
 @pytest.fixture(scope="module")
 def client():
-    from platform_svc.main import app
-    return TestClient(app)
+    return Containers()
 
 
 def _login(client, username, password):

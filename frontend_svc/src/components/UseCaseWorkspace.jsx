@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../api.js';
+import { api } from '../api/client.js';
 import { useRunState } from '../state/useRunState.js';
 import UploadPanel from './UploadPanel.jsx';
 import StageStrip from './StageStrip.jsx';

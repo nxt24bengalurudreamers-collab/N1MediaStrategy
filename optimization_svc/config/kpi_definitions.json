@@ -1,0 +1,66 @@
+{
+  "_note": "KPI definitions for the optimization analysis. Read by optimization_svc/src/optimization_svc/analytics/analysis.py. Path: KPI_DEFINITIONS_FILE (default optimization_svc/config/kpi_definitions.json). See config/README.md.",
+  "schema_version": "kpi_definitions.v1",
+  "kpis": [
+    {
+      "key": "cpa",
+      "name": "Cost per acquisition",
+      "aliases": [],
+      "formula": "cost / conversions",
+      "direction_default": "lower_is_better",
+      "numerator": "cost",
+      "denominator": "conversions",
+      "scale": 1,
+      "source_columns": ["cost", "conversions"],
+      "tracking_break_applies": true
+    },
+    {
+      "key": "cpcv",
+      "name": "Cost per complete view",
+      "aliases": [],
+      "formula": "cost / complete views",
+      "direction_default": "lower_is_better",
+      "numerator": "cost",
+      "denominator": "completes",
+      "scale": 1,
+      "source_columns": ["cost", "completes"],
+      "tracking_break_applies": false
+    },
+    {
+      "key": "cpv",
+      "name": "Cost per video start",
+      "aliases": [],
+      "formula": "cost / video starts",
+      "direction_default": "lower_is_better",
+      "numerator": "cost",
+      "denominator": "starts",
+      "scale": 1,
+      "source_columns": ["cost", "starts"],
+      "tracking_break_applies": false
+    },
+    {
+      "key": "vcpm",
+      "name": "Cost per thousand viewable impressions",
+      "aliases": [],
+      "formula": "cost / viewable impressions x 1000",
+      "direction_default": "lower_is_better",
+      "numerator": "cost",
+      "denominator": "viewable",
+      "scale": 1000,
+      "source_columns": ["cost", "viewable"],
+      "tracking_break_applies": false
+    },
+    {
+      "key": "video completion rate",
+      "name": "Video completion rate",
+      "aliases": ["vcr", "completion rate"],
+      "formula": "complete views / video starts",
+      "direction_default": "higher_is_better",
+      "numerator": "completes",
+      "denominator": "starts",
+      "scale": 1,
+      "source_columns": ["completes", "starts"],
+      "tracking_break_applies": false
+    }
+  ]
+}

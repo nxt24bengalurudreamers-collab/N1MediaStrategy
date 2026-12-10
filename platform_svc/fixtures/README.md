@@ -1,19 +1,6 @@
 # fixtures
 
-Small sample inputs for tests and local runs. Synthetic or hand-made only.
+Small files used by the platform tests:
 
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
-
-## What goes here
-
-- A few rows of sample upload files
-- Sample approval and pushback payloads
-
-## What does not go here
-
-- Client data
-- The full CH031 pack or the answer key (load those from the pack location through an environment variable)
-
-## Related
-
-- `doc/data/08_dataset_contract_dv360.md`
+- `pii_contacts.csv`: contains an email and a card-like number. The upload gate must block it.
+- `clean_daily_sample.csv`: a DV360-style extract with no personal data. The upload gate must pass it.

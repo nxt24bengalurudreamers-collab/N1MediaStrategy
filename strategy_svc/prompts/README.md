@@ -1,17 +1,15 @@
 # prompts (strategy)
 
-Versioned prompts for brief extraction (`brief_extract`) and mix proposal (`mix_propose`).
+The two prompts the strategy pipeline sends to the LLM. The pipeline reads them by file name from this folder (`strategy_svc/services/payload.py`).
 
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
+## What is here
 
-## What goes here
+- `strategy_plan.md`: the plan prompt (`strategy.v1`). The model returns the plan body only: channel split, insertion orders, projections, and the proposed and justified layers. Code adds the rest.
+- `strategy_chat.md`: the chat prompt (`strategy.v1`). The model answers a question, or returns a regenerated plan body for a change request.
 
-- `<prompt_id>/<version>.md` files with the expected JSON schema in the header
+Both prompts state the output contract. The plan is checked against `platform_svc/schemas/plan_schema_v1.json` in code.
 
-## What does not go here
+## Rules
 
-- Client data or personal data in examples
-
-## Related
-
-- `doc/architecture/05_ai_agent_and_llm_layer.md` section 3
+- A change to a prompt changes the output, so bump the prompt version (`PROMPT_VERSION` in `strategy_svc/src/strategy_svc/models/constants.py`) and note it in the decision log.
+- Prompts hold no client data and no personal data.

@@ -26,7 +26,7 @@
           "required": ["name", "model", "fallback", "prompt_version"],
           "additionalProperties": false,
           "properties": {
-            "name": { "enum": ["bedrock", "dentsu_gpt", "mock"] },
+            "name": { "enum": ["bedrock", "dentsu_gpt", "gcp_vertex", "mock"] },
             "model": { "type": "string" },
             "fallback": { "type": "boolean" },
             "prompt_version": { "type": "string" }

@@ -70,15 +70,18 @@ Every folder has a README that says what belongs in it and what does not. Start 
 
 ## V1 demo: run locally
 
-Run these from the repository root in PowerShell (once, then each time):
+Double-click or run `start.bat` in this folder (PowerShell or cmd). The first start creates the environment and the four env files, then opens four windows:
 
-```powershell
-scripts\setup_local.ps1
-scripts\run_backend.ps1
-scripts\run_frontend.ps1
-```
+| Container | Address | Window |
+|---|---|---|
+| platform_svc (sign-in, uploads, admin) | http://127.0.0.1:8100/api/docs | `platform_svc/run_platform.bat` |
+| strategy_svc (Strategy tab) | http://127.0.0.1:8101/api/docs | `strategy_svc/run_strategy.bat` |
+| optimization_svc (Optimization tab) | http://127.0.0.1:8102/api/docs | `optimization_svc/run_optimization.bat` |
+| frontend_svc (the UI) | http://127.0.0.1:5190 | `frontend_svc/run_frontend.bat` |
 
-- The API runs on http://127.0.0.1:8000 and the UI on http://127.0.0.1:5190.
-- Demo sign-in names: `admin` (platform admin), `nike.admin`, `nike.planner`, `target.admin`, `target.planner`. Their passwords are generated into `.env` by the setup script. `.env` is git-ignored.
-- Tests: `.venv\Scripts\python.exe -m pytest tests -q`. They use the mock LLM and their own database.
-- The design is in `doc/architecture/12_v1_demo_build_spec.md`. The plan document is in `doc/data/plan_json_contract_v1.md`.
+- Stop everything with `stop.bat`.
+- Demo sign-in names: `admin` (platform admin), `nike.admin`, `nike.planner`, `target.admin`, `target.planner`. Their passwords are the `SEED_PASSWORD_*` values in `platform_svc\.env` (git-ignored).
+- The LLM is chosen in each container's own `.env` (`LLM_PROVIDER`): `strategy_svc\.env` and `optimization_svc\.env`. The default is `mock` (offline). The keys for `bedrock`, `dentsu_gpt` and `gcp_vertex` go in the same file.
+- Check what each container uses: `.venv\Scripts\python.exe platform_svc\tools\check_environment.py`.
+- Tests: `.venv\Scripts\python.exe -m pytest platform_svc/tests strategy_svc/tests optimization_svc/tests tests -q`. The tests use the mock LLM and their own temporary database.
+- The design is in `doc/architecture/12_v1_demo_build_spec.md` (section 16 is the local runtime). The plan document is in `doc/data/plan_json_contract_v1.md`.

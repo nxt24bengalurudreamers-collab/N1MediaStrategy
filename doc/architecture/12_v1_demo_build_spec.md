@@ -562,3 +562,33 @@ Automated: `pytest` covers the parsers (DS01 and DS02 numbers), the analysis fun
 - Q-057: environment and admin scope (does a platform admin see every client environment?).
 - Q-058: SME playbook split rules by objective and market (replaces the demo priors in `strategy_svc/config/channel_mix_priors.json`).
 - Q-059: the brief and daily file layouts accepted from clients beyond the CH031 pack (for example a different sheet name for line items).
+
+## 16. Local runtime: four containers on localhost (2026-12-10)
+
+Decisions D-043 to D-046.
+
+| Container | Folder | Address | What it serves |
+|---|---|---|---|
+| platform_svc | `platform_svc/` | http://127.0.0.1:8100 | Sign-in, environments, use cases, uploads (PII gate), feedback, admin. Runs migrations and seeds at start-up |
+| strategy_svc | `strategy_svc/` | http://127.0.0.1:8101 | Strategy runs, plan, chat, approval, Excel export, brief facts |
+| optimization_svc | `optimization_svc/` | http://127.0.0.1:8102 | Optimization runs, pivots, analysis summary, plan, chat, approval, export |
+| frontend_svc | `frontend_svc/` | http://127.0.0.1:5190 | The UI (Vite dev server). Proxies /api/platform, /api/strategy and /api/optimization to the containers above |
+
+API documentation: each container serves `/api/docs` on its own address. Each container answers `GET /health` without a token.
+
+**Environment files.** Each container reads `<container>/.env`, created from `<container>/.env.example` by `scripts/setup_local.ps1`. Nothing secret is committed. The LLM keys are blank until given.
+- `DATABASE_URL`, `OBJECT_STORE_BASE_URI` and `DEMO_DATA_ROOT` must be the same in all containers.
+- The LLM choice is per container: `LLM_PROVIDER` in `strategy_svc/.env` and in `optimization_svc/.env` can differ. Values: `mock` (default, offline), `bedrock`, `dentsu_gpt`, `gcp_vertex`. `LLM_FALLBACK_PROVIDER` names one provider used only when the primary fails; the answer is then labelled `fallback=true`.
+- Provider settings: Bedrock uses `LLM_MODEL` and `AWS_REGION` with AWS credentials from the default chain. The Dentsu gateway uses `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (deployment), `LLM_API_VERSION` and the optional `LLM_SERVICE_LINE`, `LLM_BRAND`, `LLM_PROJECT`. Vertex AI uses `GCP_PROJECT_ID`, `GCP_LOCATION`, `LLM_MODEL` (a Gemini model) and either `GCP_SERVICE_ACCOUNT_FILE` or `LLM_API_KEY` as an access token.
+- `scripts/run_service.py` clears the template keys from the process before it loads the file, so a machine-level variable cannot override a container's settings.
+
+**Start and stop.** `start.bat` (repository root) runs `scripts/setup_local.ps1` when something is missing, starts platform_svc and waits for `/health`, then starts strategy_svc and optimization_svc and waits for each, then starts the UI. Each container has its own window and `run_*.bat`. `stop.bat` stops the four ports.
+
+**Shared store and locks.** The four containers share one SQLite file for the demo. Connections wait up to 30 seconds for a lock. Under PostgreSQL (cloud) the same code path applies with one database per client environment (D-030).
+
+**Restart rule.** A container that stops during a run leaves that run queued or running. At its next start, the container marks those runs `failed` with `INTERRUPTED`. The planner runs again from the upload.
+
+**Folder layout of the service containers.**
+- strategy_svc: `main.py`, `api/` (routes), `models/` (constants), `services/` (facts, assembly, checks, payload, pipeline, chat, mock responder), `ingest/` (stored brief to brief facts), `export/` (Excel), `config/` (channel priors), `prompts/`, `migrations/` (brief facts table), `fixtures/` (expected numbers for DS01 and DS02), `tools/` (smoke run over HTTP), `tests/`.
+- optimization_svc: `main.py`, `api/`, `models/`, `ingest/` (daily file, reference brief), `analytics/` (pivots, analysis), `services/`, `export/`, `config/` (KPI definitions), `prompts/`, `migrations/` (analysis summary table), `fixtures/`, `tools/`, `tests/`.
+- platform_svc: the shared library (`src/platform_svc/`), `llm/` adapters, `migrations/`, `schemas/` (plan and chat contracts), `config/`, `fixtures/`, `tools/` (environment check, user creation), `tests/`. Its `prompts/` folder is empty by design: the platform makes no LLM calls.

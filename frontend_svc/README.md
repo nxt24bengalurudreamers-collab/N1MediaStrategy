@@ -1,7 +1,9 @@
-# frontend_svc — Web UI
+# frontend_svc (container, localhost:5190)
 
-Screens for planners, approvers, SMEs and governance officers: brief and upload, strategy plan with four-layer viewer, optimization dashboard with quadrants, approval queue, pushback, rating form, audit view.
+The web UI: sign-in, the Strategy and Optimization tabs (upload, stages, AI output, human-in-the-loop chat, approval,
+download) and the Admin tab for admins. React 18 and Vite 5.
 
-Talks only to the load balancer under `/api/*` (see `doc/architecture/04_system_architecture.md`).
-
-Status: **Planned.** Screen contracts to be written in `doc/` before code (Phase 1 extension, after Gate A).
+- Start: `frontend_svc\run_frontend.bat` (or `start.bat`). Settings: `frontend_svc\.env` (ports only).
+- The dev server proxies `/api/platform`, `/api/strategy` and `/api/optimization` to their containers (see `vite.config.js`).
+- Folders: `src/` (app, pages, components, api client, state, styles), `tests/` (`npm test`), `doc/` (screens), `public/` (icon).
+- Build check: `npx vite build`. Tests: `npm test`.

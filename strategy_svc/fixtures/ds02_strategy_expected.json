@@ -1,0 +1,41 @@
+{
+  "_note": "Values the strategy mock produces today for DS02 (Lumora Skincare, UK, conversion). Captured from the V1 run before the layout change. Tests compare live output with this file.",
+  "dataset_id": "DS02",
+  "use_case_id": "strategy_ds02_lumora_uk_conversion",
+  "brief": {
+    "advertiser": "Lumora Skincare",
+    "market": "UK",
+    "currency": "GBP",
+    "objective": "conversion",
+    "total_budget": 65800,
+    "io_count": 2,
+    "line_item_count": 4,
+    "guardrail_count": 3
+  },
+  "layers": {
+    "observed_count": 19,
+    "analysed_count": 7,
+    "reconciliation_difference": 0.0
+  },
+  "channel_split": {
+    "social": {"share_pct": 25, "amount": 16450, "role": "support"},
+    "programmatic": {"share_pct": 35, "amount": 23030, "role": "support"},
+    "search": {"share_pct": 40, "amount": 26320, "role": "lead"}
+  },
+  "insertion_orders": {
+    "total": 4,
+    "existing_or_resized": 2,
+    "proposed": 2,
+    "resized": {
+      "17028275": {"budget": 11970, "status": "resized"},
+      "30173493": {"budget": 11060, "status": "resized"}
+    }
+  },
+  "line_items": {
+    "resized_programmatic": ["741167853", "438793599", "811215004", "739764470"],
+    "proposed": [
+      {"line_item_id": "PROP-SOCIAL-01", "io_id": "PROP-IO-SOCIAL", "channel": "social", "budget": 16450, "kpi": "CPM", "kpi_target": 8.0, "basis": "assumption"},
+      {"line_item_id": "PROP-SEARCH-01", "io_id": "PROP-IO-SEARCH", "channel": "search", "budget": 26320, "kpi": "CPA", "kpi_target": 60.0, "basis": "assumption"}
+    ]
+  }
+}

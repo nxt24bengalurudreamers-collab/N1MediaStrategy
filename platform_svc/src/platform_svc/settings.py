@@ -57,6 +57,9 @@ class Settings:
     llm_max_retries: int = field(default_factory=lambda: _int("LLM_MAX_RETRIES", 2))
     llm_max_output_tokens: int = field(default_factory=lambda: _int("LLM_MAX_OUTPUT_TOKENS", 8000))
     aws_region: str | None = field(default_factory=lambda: _env("AWS_REGION"))
+    gcp_project_id: str | None = field(default_factory=lambda: _env("GCP_PROJECT_ID"))
+    gcp_location: str | None = field(default_factory=lambda: _env("GCP_LOCATION", "us-central1"))
+    gcp_service_account_file: str | None = field(default_factory=lambda: _env("GCP_SERVICE_ACCOUNT_FILE"))
 
     auth_mode: str = field(default_factory=lambda: _env("AUTH_MODE", "stub"))
     auth_pbkdf2_iterations: int = field(default_factory=lambda: _int("AUTH_PBKDF2_ITERATIONS", 310000))

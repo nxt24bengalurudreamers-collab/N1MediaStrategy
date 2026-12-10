@@ -1,0 +1,17 @@
+{
+  "_note": "Strategy runs do not evaluate guardrails: there is no delivery data yet. Every guardrail from the brief keeps status not_evaluated and observed_value null. Optimization evaluates them later.",
+  "status_for_strategy": "not_evaluated",
+  "observed_value_for_strategy": null,
+  "by_dataset": {
+    "DS01": [
+      {"guardrail_id": "G-01", "metric": "Viewability (minimum)", "operator": ">=", "status": "not_evaluated"},
+      {"guardrail_id": "G-02", "metric": "Invalid traffic, IVT (maximum)", "operator": "<=", "status": "not_evaluated"},
+      {"guardrail_id": "G-03", "metric": "Brand-unsafe impressions (maximum)", "operator": "<=", "status": "not_evaluated"}
+    ],
+    "DS02": [
+      {"guardrail_id": "G-01", "metric": "Viewability (minimum)", "operator": ">=", "status": "not_evaluated"},
+      {"guardrail_id": "G-02", "metric": "Invalid traffic, IVT (maximum)", "operator": "<=", "status": "not_evaluated"},
+      {"guardrail_id": "G-03", "metric": "Brand-unsafe impressions (maximum)", "operator": "<=", "status": "not_evaluated"}
+    ]
+  }
+}

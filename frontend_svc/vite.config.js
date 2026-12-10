@@ -1,25 +1,21 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// The dev server host and port are fixed by the V1 spec (section 4).
-// The API proxy target comes from VITE_API_PROXY_TARGET and defaults to the local platform API.
+// Each container listens on its own localhost port (set in its .env). The dev server serves the UI and proxies
+// every /api prefix to the container that owns it, so the browser only ever talks to one origin.
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const apiTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8000';
+  const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env };
+  const port = (name, fallback) => Number(env[name] || fallback);
+  const target = (name, fallback) => `http://127.0.0.1:${port(name, fallback)}`;
   const proxy = {
-    '/api': { target: apiTarget, changeOrigin: true },
+    '/api/platform': { target: target('PLATFORM_PORT', 8100), changeOrigin: true },
+    '/api/strategy': { target: target('STRATEGY_PORT', 8101), changeOrigin: true },
+    '/api/optimization': { target: target('OPTIMIZATION_PORT', 8102), changeOrigin: true },
   };
-
+  const uiPort = port('FRONTEND_PORT', 5190);
   return {
     plugins: [react()],
-    server: {
-      host: '127.0.0.1',
-      port: 5190,
-      strictPort: true,
-      proxy,
-    },
-    preview: {
-      proxy,
-    },
+    server: { host: '127.0.0.1', port: uiPort, strictPort: true, proxy },
+    preview: { host: '127.0.0.1', port: uiPort, strictPort: true, proxy },
   };
 });

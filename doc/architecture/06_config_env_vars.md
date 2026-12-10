@@ -137,6 +137,6 @@ The full V1 variable list, with defaults and the rule for each, is in `architect
 
 Rules that apply to every variable:
 
-- A machine-level `DATABASE_URL` is never used by the local runner: `scripts/run_backend.ps1` reads `DATABASE_URL` from `.env` (or uses the SQLite default).
+- Each container reads its own `.env`. `scripts/run_service.py` clears the template keys from the process first, so a machine-level `DATABASE_URL` is never used by the local runner. Each container's values are listed in `architecture/12_v1_demo_build_spec.md` section 16.
 - Secrets are not written to any tracked file. `.env` is git-ignored. `.env.example` holds placeholders only.
 - Tests set their own values and do not read the machine environment (`tests/conftest.py`).

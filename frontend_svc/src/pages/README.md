@@ -1,18 +1,5 @@
 # pages
 
-One folder per screen: Brief and upload, Strategy plan, Optimization dashboard, Approval queue, Run detail (trace viewer), Feedback, Audit (governance only), Guardrails (governance only).
-
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
-
-## What goes here
-
-- Page components that compose `components/` and call `api/`
-
-## What does not go here
-
-- Business rules (they belong to the services, not the UI)
-
-## Related
-
-- `doc/flowDetails/strategy_run_flow.md`
-- `doc/flowDetails/optimization_run_flow.md`
+One module per tab: `StrategyPage.jsx` (Strategy), `OptimizationPage.jsx` (Optimization) and `AdminPage.jsx`
+(Admin, admins only). Each page is a thin wrapper that picks the shared workspace or admin panel and passes the
+active environment. The layout and behaviour are described in `doc/screens.md`.

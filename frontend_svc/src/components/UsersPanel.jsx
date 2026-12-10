@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { api, ApiError } from '../api.js';
+import { api, ApiError } from '../api/client.js';
 import { pick } from '../format.js';
 import { ErrorAlert } from './Alert.jsx';
 import DataTable, { textCol } from './DataTable.jsx';

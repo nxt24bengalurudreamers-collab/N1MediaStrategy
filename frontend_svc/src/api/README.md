@@ -1,17 +1,5 @@
 # api
 
-Typed client for `/api/platform/v1`, `/api/strategy/v1` and `/api/optimization/v1`. Generated from the OpenAPI document where possible.
-
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
-
-## What goes here
-
-- Client functions, request and response types, the error-envelope handler (`code`, `message`, `request_id`, `trace_id`)
-
-## What does not go here
-
-- Hand-written endpoint paths that differ from `doc/api/09_api_contract.md`
-
-## Related
-
-- `doc/api/09_api_contract.md`
+`client.js` is the only module that talks to the API. It adds the bearer token, turns the error envelope
+(`{error: {code, message, request_id}}`) into an `ApiError`, and supports JSON, multipart upload and file download.
+All paths start with `/api/<container>/v1`; Vite routes each prefix to its container (see `vite.config.js`).

@@ -1,19 +1,17 @@
 # config (strategy)
 
-Reference tables for the strategy engine: channel catalogue, market availability rules (for example TikTok not in India), default rate assumptions and seasonality.
+Configuration read by the strategy code. Its path is set by the `CHANNEL_MIX_PRIORS_FILE` environment variable (default `strategy_svc/config/channel_mix_priors.json`).
 
-Status: **Planned** (created in Phase 1 as a placeholder; contents arrive in Phase 2 after Gate A).
+## What is here
 
-## What goes here
+- `channel_mix_priors.json`: the demo channel-mix priors. Per objective, the default share for social, programmatic and search, and the channel that leads. Also the proposed line-item defaults for social and search (platform, type, KPI name and target, frequency cap), the projection rate ranges, and the channel labels. The pipeline loads this file in the extracting stage and stores it with the run. The offline responder and the observed layer read the same values.
 
-- JSON or YAML files, each key with its source (playbook section or client input)
+## Status
+
+These are demo assumptions. They are labelled `AS-01`, `AS-02` and `AS-03` in the plan. Replace them with the SME playbook split rules (question Q-058) before any real use.
 
 ## What does not go here
 
-- Client-specific rates (store per project, from the brief)
-- Secrets
-
-## Related
-
-- `doc/architecture/06_config_env_vars.md` section 4
-- `doc/governance/11_governance_guardrails.md` (G-18)
+- Client-specific rates (these come from the brief).
+- Secrets.
+- Settings read by the platform (see `platform_svc/config/`).

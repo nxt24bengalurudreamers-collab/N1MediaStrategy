@@ -511,3 +511,20 @@ def _latest_valid_plan(engine: Engine, run: dict, principal: Principal) -> dict:
 
 
 __all__ = ["RunContext", "NeedsReview", "build_router", "launch", "initial_stages", "load_use_cases"]
+
+
+def recover_interrupted(service: str) -> int:
+    """Runs left queued or running by a stopped process cannot finish: mark them failed with INTERRUPTED."""
+    from sqlalchemy import text
+    from .settings import get_settings
+    engine = get_engine(get_settings())
+    with engine.begin() as conn:
+        result = conn.execute(text(
+            "UPDATE runs SET status = 'failed', error_code = 'INTERRUPTED', updated_at = :t, error_message = :m "
+            "WHERE service = :s AND status IN ('queued', 'running')"),
+            {"t": now_iso(), "s": service,
+             "m": "the service stopped during this run; run it again from the upload"})
+        count = result.rowcount
+    if count:
+        log_event("runs_recovered", service=service, count=count)
+    return count

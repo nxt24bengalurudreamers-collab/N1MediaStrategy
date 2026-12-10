@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { api } from '../api.js';
+import { api } from '../api/client.js';
 import { ErrorAlert } from './Alert.jsx';
 
 // Fields start empty. No credentials are prefilled or stored by the page.

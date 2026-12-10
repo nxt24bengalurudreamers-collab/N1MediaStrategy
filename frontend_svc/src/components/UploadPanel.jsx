@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { ApiError } from '../api.js';
+import { ApiError } from '../api/client.js';
 import { ErrorAlert } from './Alert.jsx';
 
 function normalizeAccepts(accepts) {
