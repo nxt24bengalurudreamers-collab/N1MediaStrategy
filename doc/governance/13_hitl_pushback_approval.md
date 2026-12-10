@@ -1,4 +1,4 @@
-# 13 — Human-in-the-Loop, Pushback and Approval
+# 13 — Review and Approval, Pushback and Approval
 
 Status: **Proposal for Gate A.** Diagram: `doc/governance/recommendation_lifecycle.drawio`. Product requirement I-19: pushback and human approval before anything proceeds.
 

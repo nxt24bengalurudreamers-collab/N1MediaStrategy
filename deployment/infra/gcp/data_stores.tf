@@ -55,7 +55,7 @@ resource "google_sql_database_instance" "this" {
 }
 
 resource "google_sql_database" "app" {
-  name     = "media_engine"
+  name     = "media_engine_v1"
   instance = google_sql_database_instance.this.name
 }
 

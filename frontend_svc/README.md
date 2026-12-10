@@ -1,6 +1,6 @@
 # frontend_svc (container, localhost:5190)
 
-The web UI: sign-in, the Strategy and Optimization tabs (upload, stages, AI output, human-in-the-loop chat, approval,
+The web UI: sign-in, the Strategy and Optimization tabs (upload, stages, AI output, review and approval chat, approval,
 download) and the Admin tab for admins. React 18 and Vite 5.
 
 - Start: `frontend_svc\run_frontend.bat` (or `start.bat`). Settings: `frontend_svc\.env` (ports only).

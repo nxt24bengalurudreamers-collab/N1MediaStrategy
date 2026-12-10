@@ -6,7 +6,7 @@ import StageStrip from './StageStrip.jsx';
 import PlanOutput from './PlanOutput.jsx';
 import HitlPanel from './HitlPanel.jsx';
 
-// Two columns. Left: upload, stages, AI output. Right: human in the loop.
+// Two columns. Left: upload, stages, AI output. Right: review and approval.
 export default function UseCaseWorkspace({ service, envId }) {
   const [useCases, setUseCases] = useState(null);
   const [loadError, setLoadError] = useState(null);

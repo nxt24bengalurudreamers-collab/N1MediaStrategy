@@ -11,7 +11,7 @@ Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
     validating, saved) polled from the run.
   - Left column, bottom: the AI output for the chosen version: budget bar, channel split or quadrant diagnosis,
     insertion orders or actions, guardrails, the four layers, and projections in a dashed box.
-  - Right column: human in the loop. Chat, with each reply's four layers and a "new plan version" tag. The
+  - Right column: review and approval. Chat, with each reply's four layers and a "new plan version" tag. The
     top-right button opens the approval pop-up: Approve, or "Let me review once again" (closes, no call). After
     approval: Download Excel and a 1 to 5 rating.
 - **Admin tab** (admins only): analytics, AI ops (LLM calls, providers, errors, fallbacks), governance (audit

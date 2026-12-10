@@ -1,0 +1,5 @@
+# Shell scripts and container files must keep Linux line endings: they run in Linux containers and CI runners.
+*.sh text eol=lf
+*.template text eol=lf
+Dockerfile text eol=lf
+*.ps1 text eol=crlf

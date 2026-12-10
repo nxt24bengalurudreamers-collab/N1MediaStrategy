@@ -14,7 +14,7 @@ A planner in the Strategy tab chooses a use case, picks an Excel brief from thei
 | 2 | Start run | `POST /api/strategy/v1/runs` (202) | strategy: run engine, background thread | `runs` (status `queued`, stages), `audit_events` (`run_started`) | `uploads`, `demo_use_cases.json` |
 | 3 | Watch stages | `GET /api/strategy/v1/runs/{run_id}` (polled every second) | platform: run engine | — | `runs.stages_json` |
 | 4 | Extracting text | (internal, stage `extracting_text`) | `platform_svc.brief`: parse IO Summary, Insertion Orders, Line Items, Guardrails by label; check IO and line budgets reconcile (G-01) | `runs.params_json` (brief, reference, priors) | Object store input file |
-| 5 | Calling LLM | (internal, stage `calling_llm`) | `platform_svc.llm`: provider from `LLM_PROVIDER`, fallback from `LLM_FALLBACK_PROVIDER` | `llm_calls` (provider, model, latency, status, fallback), `<env>/strategy/output/<run_id>/llm/` (prompt and response) | Prompt `strategy_svc/prompts/strategy_plan.md`; payload is aggregated facts only |
+| 5 | Calling LLM | (internal, stage `calling_llm`) | `platform_svc.llm`: provider from `LLM_PROVIDER`, fallback from `LLM_FALLBACK_PROVIDER`. Adapter choice, retries and failover: `llm_adapter_failover_flow.md` | `llm_calls` (provider, model, latency, status, fallback), `<env>/strategy/output/<run_id>/llm/` (prompt and response) | Prompt `strategy_svc/prompts/strategy_plan.md`; payload is aggregated facts only |
 | 6 | Parsing LLM output | (internal, stage `parsing_llm_output`) | JSON extract, assemble document in code, schema check. One repair retry | `llm_calls` (repair call, if any) | `platform_svc/schemas/plan_schema_v1.json` |
 | 7 | Validating | (internal, stage `validating`) | Budget sums, IO and line reconciliation, flight dates, identifiers (brief ids or `PROP-`) | `plan_versions` (version 1, `valid`, `validation_json`), `reasoning_traces` (four layers) | — |
 | 8 | Saved | (internal, stage `saved`) | Writes plan JSON | `<env>/strategy/output/<run_id>/plan_v1.json`; `runs.status` = `succeeded` | — |
@@ -60,7 +60,7 @@ A planner in the Strategy tab chooses a use case, picks an Excel brief from thei
 
 ## Not verified in V1
 
-- Behaviour with the live Dentsu or Bedrock endpoint (the demo uses the mock provider; `LLM_PROVIDER=mock`).
+- Behaviour with the live Dentsu, Bedrock, Vertex AI or OpenRouter endpoint (the demo uses the mock provider; `LLM_PROVIDER=mock`). The OpenRouter adapter is planned (D-047).
 - Quality of the split against an SME playbook (Q-058).
 - Several runs in parallel on the same upload.
 

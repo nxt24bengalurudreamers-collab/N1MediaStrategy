@@ -15,7 +15,7 @@ from platform_svc.common.helpers import log_event
 from platform_svc.common.settings import Settings
 
 MockResponder = Callable[[dict], str]
-PROVIDER_NAMES = ("bedrock", "dentsu_gpt", "gcp_vertex", "mock")
+PROVIDER_NAMES = ("bedrock", "dentsu_gpt", "gcp_vertex", "openrouter", "mock")
 
 
 class ProviderError(Exception):
@@ -59,6 +59,9 @@ def make_provider(name: str, responder: MockResponder | None = None):
     if name == "gcp_vertex":
         from platform_svc.llm.gcp import GCPVertexProvider
         return GCPVertexProvider()
+    if name == "openrouter":
+        from platform_svc.llm.openrouter import OpenRouterProvider
+        return OpenRouterProvider()
     raise ValueError(f"unknown LLM provider '{name}'; use one of {', '.join(PROVIDER_NAMES)}")
 
 
@@ -90,7 +93,8 @@ def call_llm(settings: Settings, system: str, user_text: str, responder: MockRes
                     time.sleep(min(2 ** attempt, 4))
                 continue
             latency = int((time.time() - started) * 1000)
-            return LLMResult(text=text, provider=provider.name, model=provider.model_for(settings),
+            served = usage.pop("served_model", None) or provider.model_for(settings)
+            return LLMResult(text=text, provider=provider.name, model=served,
                              fallback=index > 0, latency_ms=latency, usage=usage)
     last_provider = chain[-1]
     raise LLMFailed(last.code if last else "LLM_PROVIDER_ERROR", last.message if last else "no provider answered",

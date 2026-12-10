@@ -38,7 +38,8 @@ for svc in "${ALL_SERVICES[@]}"; do
   img="$(image_ref "$svc" "$TAG")"
 
   log "build $img"
-  docker build --pull -t "$img" "$ctx"
+  # Context is the repository root: the Dockerfile copies platform_svc (shared library) into every image (decision D-050).
+  docker build --pull -f "$ctx/Dockerfile" -t "$img" "$REPO_ROOT"
 
   log "push $img"
   docker push "$img" >/dev/null

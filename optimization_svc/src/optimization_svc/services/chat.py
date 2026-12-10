@@ -1,4 +1,4 @@
-"""Human-in-the-loop chat for an optimization run (doc/architecture/12 section 7.3).
+"""Review and approval chat for an optimization run (doc/architecture/12 section 7.3).
 
 The planner asks a question or a change. The model answers in the four layers. It returns a new plan only when the
 planner asked for a change. A new plan goes through the same assembly and code checks as the first plan. A failing

@@ -11,7 +11,7 @@ This document is the V1 contract. Code follows it. A change to behaviour, API, d
 **In V1**
 
 - Front end with three areas: **Strategy** tab, **Optimization** tab, **Admin** tab (admins only).
-- **Strategy**: upload a client media brief (Excel). Engine extracts the brief, asks the LLM for a plan, shows the plan, runs human-in-the-loop (HITL) chat, and on approval produces a final Excel plan for download.
+- **Strategy**: upload a client media brief (Excel). Engine extracts the brief, asks the LLM for a plan, shows the plan, runs review and approval (HITL) chat, and on approval produces a final Excel plan for download.
 - **Optimization**: upload one DV360 Standard Daily Line Item file. Engine builds pivot tables in the background, computes pacing, KPI index and quadrant in code, asks the LLM for the next-window strategy, runs HITL chat, and on approval produces a final Excel plan for download.
 - Two demo use cases from the CH031 pack: **DS01** (Northwind Snacks, US, awareness) and **DS02** (Lumora Skincare, UK, conversion). The framework reads use cases from config, so more can be added without code.
 - Two demo environments, **Nike** and **Target**, with isolated data. A platform admin switches between them.
@@ -106,7 +106,7 @@ Rules.
 | Mode | Example | Use |
 |---|---|---|
 | SQLite | `sqlite:///localOnly/control.db` | local and tests |
-| PostgreSQL | `postgresql+psycopg://user:***@host:5432/media_engine` | cloud (per environment stack, D-030) |
+| PostgreSQL | `postgresql+psycopg://user:***@host:5432/media_engine_v1` | cloud (per environment stack, D-030) |
 
 Tables are in section 12. Access is through SQLAlchemy Core, so one code path runs on SQLite and PostgreSQL. Migrations are plain SQL files `platform_svc/migrations/NNNN_<name>.sql`, written in dialect-neutral types (TEXT, INTEGER, BOOLEAN, REAL). JSON is stored as TEXT. Timestamps are ISO-8601 TEXT in UTC. Files are applied in filename order and recorded in `schema_migrations` (the usual numbered-migration convention). Every tenant table has `environment_id`. Every query filters on it. The active environment comes from the session (section 5), never from the request body.
 
@@ -127,7 +127,7 @@ Two columns, each 50% of the width. The left column is split vertically.
 ```
 +--------------------------------------+--------------------------------------+
 | A. Upload (top 20-30% of left)       | D. HITL panel (right column)         |
-|  - use case dropdown (from config)   |  header: "Human in the loop"         |
+|  - use case dropdown (from config)   |  header: "Review and approval"       |
 |  - file picker (.xlsx or .csv)       |  button top-right: [Approve strategy]|
 |  - [Upload and run]                  |     (label "Approve optimization"    |
 +--------------------------------------+      on Optimization tab)             |
@@ -335,6 +335,7 @@ The Excel file has these sheets.
 |---|---|---|---|
 | PII on upload | Regex scan for email, phone, card-like numbers across headers and values. A hit blocks the upload and names the column. Stored as `uploads.pii_findings` | `platform_svc/pii.py` | `governance/12_...` |
 | PII to the LLM | Only aggregated figures and business names (advertiser, IO, line item, campaign). Never raw rows. Prompt built in `prompts.py` with an allow-list of fields | `strategy_svc`, `optimization_svc` | `governance/12_...` |
+| Third-party routing (planned) | Every adapter gets the same aggregated payload. OpenRouter also forwards it to an upstream model vendor, so it is one more processor. Live use with client data waits for the data-processing check (G-B, Q-006, Q-061). No adapter sends raw rows or identifiers | `platform_svc/llm/openrouter.py` (planned) | `governance/12_...` |
 | Synthetic data | Demo banner; the dataset folder name is recorded on each plan (`dataset_id`) | UI banner; `plan_meta.source_upload` | `01_...` |
 | Answer key isolation | Upload rejects any path with `_answer_key`; the product never opens those files | `platform_svc/storage.py` | `data/08_...` section 1 |
 | No write-back | `FEATURE_WRITEBACK` is not read by any code path in V1. The approval record is the only outcome | `plan_runs.py` | `governance/11_...` |
@@ -354,7 +355,7 @@ The Excel file has these sheets.
 
 ### 10.1 Provider selection (environment)
 
-`LLM_PROVIDER` is `bedrock`, `dentsu_gpt` or `mock`. `LLM_FALLBACK_PROVIDER` is `none` (default), `dentsu_gpt` or `mock`, and is used only when the primary fails. The team convention is Bedrock Claude first, with the Dentsu gateway as the fallback. Shared variables come from `06_config_env_vars.md` (LLM section): `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` (cloud: injected from `LLM_API_KEY_REF`), `LLM_TIMEOUT_SECONDS`, `LLM_MAX_RETRIES`, `LLM_MAX_OUTPUT_TOKENS`.
+`LLM_PROVIDER` is `bedrock`, `dentsu_gpt`, `gcp_vertex`, `openrouter` or `mock`. `LLM_FALLBACK_PROVIDER` is `none` (default) or one of the same names, and is used only when the primary fails. The team convention is Bedrock Claude first, with the Dentsu gateway as the fallback, until D-048 superseded it. Owner instruction I-48 says OpenRouter is the provider to use. D-048 (accepted) makes `openrouter` the demo primary with `mock` as fallback, and keeps `bedrock`, `dentsu_gpt` and `gcp_vertex` selectable per container (Q-060). Adapter selection, retries and fallback are drawn in `flowDetails/llm_adapter_failover_flow.drawio`. Shared variables come from `06_config_env_vars.md` (LLM section): `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` (cloud: injected from `LLM_API_KEY_REF`), `LLM_TIMEOUT_SECONDS`, `LLM_MAX_RETRIES`, `LLM_MAX_OUTPUT_TOKENS`.
 
 `bedrock` (Claude on AWS Bedrock) calls the Converse API through boto3 (`bedrock-runtime`). `modelId` = `LLM_MODEL` (for example, a `us.anthropic.claude-*` inference profile id). `system` = the prompt's system text. `messages` = the user text. `inferenceConfig` = `maxTokens` from `LLM_MAX_OUTPUT_TOKENS`, `temperature` 0. Region from `AWS_REGION`. Output text = `output.message.content[0].text`. Token usage = `usage.inputTokens` and `usage.outputTokens`. Thinking stays off.
 
@@ -368,6 +369,19 @@ The Excel file has these sheets.
 - Error mapping: timeout → `LLM_TIMEOUT`; other failures → `LLM_PROVIDER_ERROR`. If `LLM_FALLBACK_PROVIDER` is set, the call is repeated on that provider and every record says `fallback = true`.
 
 The shape follows the Dentsu gateway's request convention. The approved endpoint, deployment name and provider choice are open (Q-056).
+
+### 10.2a OpenRouter client (`openrouter`, planned)
+
+Status: **Implemented** (I-48, D-047, approved 2026-12-10). Code: `platform_svc/src/platform_svc/llm/openrouter.py`. Tests use a mock HTTP transport only. OpenRouter is OpenAI-compatible, so the request follows the chat completions shape. One API key reaches many upstream models.
+
+- URL: `POST {LLM_BASE_URL}/chat/completions`. `LLM_BASE_URL` is `https://openrouter.ai/api/v1`, set in `.env` and not in code. The model is in the body.
+- Headers: `Authorization: Bearer {OpenRouter_APIkey}` and `Content-Type: application/json`. Optional attribution headers `HTTP-Referer` (from `OPENROUTER_SITE_URL`) and `X-Title` (from `OPENROUTER_APP_TITLE`) are sent only when set.
+- Body: `{"model": LLM_MODEL, "messages": [{"role": "system", ...}, {"role": "user", ...}], "temperature": 0, "max_tokens": LLM_MAX_OUTPUT_TOKENS}`. `LLM_MODEL` is an OpenRouter slug (`<vendor>/<model>`) read from the environment. No slug is hard-coded. No `response_format` is sent, because JSON support differs by model. The prompt asks for JSON, and the schema check (`plan_schema_v1.json`, section 10.5) is the guard.
+- Response: `choices[0].message.content` (a string, or a list of `{type: "text"}` parts, joined), `usage.prompt_tokens`, `usage.completion_tokens`, and `model` (the slug that answered). `llm_calls.model` records the answering slug. The upstream `provider` name, when returned, goes into the response file under the run's `llm/` folder. No new column is needed.
+- Retries: on timeout, HTTP 429 and 5xx only, up to `LLM_MAX_RETRIES`, with back-off. HTTP 401, 402, 403 and 404 are not retried (bad key, no credit, no access, unknown slug).
+- Error mapping: timeout → `LLM_TIMEOUT`. A blank `LLM_BASE_URL`, `OpenRouter_APIkey` or `LLM_MODEL` → `LLM_NOT_CONFIGURED` (not retried). Any other failure, including an answer with no choices or an `error` object → `LLM_PROVIDER_ERROR`. The fallback rule is the same as in 10.1.
+- Data: the request carries the same aggregated payload as the other adapters (section 10.5). Whether prompts may be retained or routed to providers that retain them is a governance choice (Q-061). If Q-061 requires it, the adapter adds OpenRouter's provider data-policy preference. Verify the exact field name against OpenRouter's current API reference before build.
+- Testing: unit tests use an `httpx.MockTransport`, as the Dentsu client does. V1 tests make no live call.
 
 ### 10.3 Mock provider (`mock`)
 
@@ -513,11 +527,13 @@ Schema changes after this point go through a numbered SQL migration folder (`pla
 | `OBJECT_STORE_BASE_URI` | `localOnly` or `s3://media-engine-demo/uploads` | `localOnly` | local folder or S3 URI (section 3.1) |
 | `OBJECT_STORE_ENDPOINT` | `http://localhost:9000` | empty | optional, for MinIO |
 | `DEMO_DATA_ROOT` | `doc/data/CH031_.../CH031_DV360_Synthetic_Datasets` | that path | reference briefs |
-| `LLM_PROVIDER` | `mock` | `mock` | `bedrock`, `dentsu_gpt` or `mock` |
-| `LLM_FALLBACK_PROVIDER` | `mock` | `none` | `none`, `dentsu_gpt` or `mock`; used only when the primary fails; the record says `fallback=true` |
-| `LLM_API_KEY` | (secret) | — | Dentsu subscription key; in cloud injected from `LLM_API_KEY_REF` |
+| `LLM_PROVIDER` | `mock` | `mock` | `bedrock`, `dentsu_gpt`, `gcp_vertex`, `openrouter` or `mock` |
+| `LLM_FALLBACK_PROVIDER` | `mock` | `none` | `none` or one provider name above; used only when the primary fails; the record says `fallback=true` |
+| `LLM_API_KEY` | (secret) | — | Dentsu subscription key (`dentsu_gpt`); in cloud injected from `LLM_API_KEY_REF`. The OpenRouter key is `OpenRouter_APIkey` (D-051) |
 | `LLM_API_VERSION`, `LLM_SERVICE_LINE`, `LLM_BRAND`, `LLM_PROJECT` | `<api version>`, `<service line>`, `<brand>`, `<project>` | empty | Dentsu gateway (`dentsu_gpt` only) |
 | `AWS_REGION` | `<aws region>` | — | Bedrock (`bedrock` only) |
+| `LLM_BASE_URL` | `https://openrouter.ai/api/v1` | — | Endpoint for `openrouter` and `dentsu_gpt` (required); not used by `bedrock` or `mock` |
+| `OPENROUTER_SITE_URL`, `OPENROUTER_APP_TITLE` | `<site url>`, `<app title>` | empty | Optional OpenRouter attribution headers (`openrouter` only); sent only when set |
 | `AUTH_MODE` | `stub` | `stub` | stub only in local and dev |
 | `AUTH_PBKDF2_ITERATIONS` | `310000` | `310000` | |
 | `SESSION_TTL_HOURS` | `8` | `8` | |
@@ -547,8 +563,9 @@ Schema changes after this point go through a numbered SQL migration folder (`pla
 6. Optimization tab. Upload DS01 daily CSV. Stages through `saved`. Pivot files exist. Diagnosis shows pacing %, KPI index and quadrant per line. Actions stay within 20%. Chat and approve as in 2 and 3.
 7. Upload a file containing an email column → `422 PII_BLOCKED` names the column; an event is audited.
 8. Run with `LLM_PROVIDER=dentsu_gpt` and no reachable endpoint → `LLM_PROVIDER_ERROR`; with `LLM_FALLBACK_PROVIDER=mock` the run continues and every trace says `fallback=true`.
+9. Run with `LLM_PROVIDER=openrouter` and `LLM_API_KEY` blank → `LLM_NOT_CONFIGURED`. With a rejected key → `LLM_PROVIDER_ERROR`, not retried. With `LLM_FALLBACK_PROVIDER=mock` both runs continue and are labelled `fallback=true`. Needs the `openrouter` adapter (D-047).
 
-Automated: `pytest` covers the parsers (DS01 and DS02 numbers), the analysis functions, schema validation of mock output, budget checks, and the approval gate. `scripts/smoke_test.py` runs steps 1 to 3 and 6 against a running backend with the mock provider.
+Automated: `pytest` covers the parsers (DS01 and DS02 numbers), the analysis functions, schema validation of mock output, budget checks, and the approval gate. `scripts/smoke_test.py` runs steps 1 to 3 and 6 against a running backend with the mock provider. Each live adapter's request shape (`bedrock`, `dentsu_gpt`, `gcp_vertex`, `openrouter`) is tested against a mock HTTP transport, with no live call.
 
 ---
 
@@ -558,10 +575,12 @@ Automated: `pytest` covers the parsers (DS01 and DS02 numbers), the analysis fun
 - Q-053: optimization reads targets and budgets from the reference brief (A-OPT-01). Accept, or supply another source.
 - Q-054: meaning of "line number file number 2 to 10" (multi-select in V2).
 - Q-055: cost basis for KPI actuals (A-OPT-02) and the 3-day KPI window.
-- Q-056: which provider is approved for the demo (Bedrock Claude as the planned primary, or the Dentsu gateway as the fallback), and the approved model id or deployment name.
+- Q-056: which provider is approved for the demo (Bedrock Claude as the planned primary, or the Dentsu gateway as the fallback), and the approved model id or deployment name. Read with Q-060: OpenRouter is the owner's stated route (I-48).
 - Q-057: environment and admin scope (does a platform admin see every client environment?).
 - Q-058: SME playbook split rules by objective and market (replaces the demo priors in `strategy_svc/config/channel_mix_priors.json`).
 - Q-059: the brief and daily file layouts accepted from clients beyond the CH031 pack (for example a different sheet name for line items).
+- Q-060: confirm OpenRouter as the demo route (I-48, D-048), the approved model slugs, and whether OpenRouter is the primary with `mock` as fallback.
+- Q-061: data-processing approval for OpenRouter as a third-party router (gate G-B), and whether routing must exclude providers that retain prompts.
 
 ## 16. Local runtime: four containers on localhost (2026-12-10)
 
@@ -578,8 +597,8 @@ API documentation: each container serves `/api/docs` on its own address. Each co
 
 **Environment files.** Each container reads `<container>/.env`, created from `<container>/.env.example` by `scripts/setup_local.ps1`. Nothing secret is committed. The LLM keys are blank until given.
 - `DATABASE_URL`, `OBJECT_STORE_BASE_URI` and `DEMO_DATA_ROOT` must be the same in all containers.
-- The LLM choice is per container: `LLM_PROVIDER` in `strategy_svc/.env` and in `optimization_svc/.env` can differ. Values: `mock` (default, offline), `bedrock`, `dentsu_gpt`, `gcp_vertex`. `LLM_FALLBACK_PROVIDER` names one provider used only when the primary fails; the answer is then labelled `fallback=true`.
-- Provider settings: Bedrock uses `LLM_MODEL` and `AWS_REGION` with AWS credentials from the default chain. The Dentsu gateway uses `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (deployment), `LLM_API_VERSION` and the optional `LLM_SERVICE_LINE`, `LLM_BRAND`, `LLM_PROJECT`. Vertex AI uses `GCP_PROJECT_ID`, `GCP_LOCATION`, `LLM_MODEL` (a Gemini model) and either `GCP_SERVICE_ACCOUNT_FILE` or `LLM_API_KEY` as an access token.
+- The LLM choice is per container: `LLM_PROVIDER` in `strategy_svc/.env` and in `optimization_svc/.env` can differ. Values: `mock` (default, offline), `bedrock`, `dentsu_gpt`, `gcp_vertex`, `openrouter`. `LLM_FALLBACK_PROVIDER` names one provider used only when the primary fails; the answer is then labelled `fallback=true`.
+- Provider settings: Bedrock uses `LLM_MODEL` and `AWS_REGION` with AWS credentials from the default chain. The Dentsu gateway uses `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (deployment), `LLM_API_VERSION` and the optional `LLM_SERVICE_LINE`, `LLM_BRAND`, `LLM_PROJECT`. Vertex AI uses `GCP_PROJECT_ID`, `GCP_LOCATION`, `LLM_MODEL` (a Gemini model) and either `GCP_SERVICE_ACCOUNT_FILE` or `LLM_API_KEY` as an access token. OpenRouter uses `LLM_BASE_URL` (`https://openrouter.ai/api/v1`), `OpenRouter_APIkey` (the OpenRouter key), `LLM_MODEL` (a `<vendor>/<model>` slug), and the optional `OPENROUTER_SITE_URL` and `OPENROUTER_APP_TITLE`.
 - `scripts/run_service.py` clears the template keys from the process before it loads the file, so a machine-level variable cannot override a container's settings.
 
 **Start and stop.** `start.bat` (repository root) runs `scripts/setup_local.ps1` when something is missing, starts platform_svc and waits for `/health`, then starts strategy_svc and optimization_svc and waits for each, then starts the UI. Each container has its own window and `run_*.bat`. `stop.bat` stops the four ports.

@@ -27,7 +27,7 @@ Internet → ALB (HTTPS, ACM certificate)
                    default → TG frontend
 ECS cluster (Fargate) → 4 services (1 task each in dev; 2 in demo)
    each task: image from ECR, env from SSM Parameter Store / Secrets Manager
-RDS PostgreSQL (single instance in dev; Multi-AZ in prod) → database media_engine, schemas platform/strategy/optimization
+RDS PostgreSQL (single instance in dev; Multi-AZ in prod) → database media_engine_v1, schemas platform/strategy/optimization
 S3 bucket (versioning on, encryption on, block public access on)
 Secrets Manager: DB credentials, LLM key, OIDC client secret
 CloudWatch Logs (one log group per service), metrics and alarms

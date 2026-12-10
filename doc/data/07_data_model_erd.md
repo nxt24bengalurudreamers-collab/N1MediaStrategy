@@ -1,6 +1,6 @@
 # 07 — Data Model and ERD
 
-Status: **Proposal for Gate A.** One PostgreSQL database `media_engine`, three owned schemas: `platform`, `strategy`, `optimization`. Each container writes only to its own schema (see `04_system_architecture.md`). Cross-schema foreign keys are allowed because they live in the same database.
+Status: **Proposal for Gate A.** One PostgreSQL database `media_engine_v1` (one per version, D-049), three owned schemas: `platform`, `strategy`, `optimization`. Each container writes only to its own schema (see `04_system_architecture.md`). Cross-schema foreign keys are allowed because they live in the same database.
 
 Conventions:
 

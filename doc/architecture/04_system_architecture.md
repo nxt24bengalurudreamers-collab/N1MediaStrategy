@@ -26,7 +26,7 @@ Two services are named `*_svc` and one folder is spelled `deployement`. Both are
    /api/strategy/*   → strategy_svc
    /api/optimization/* → optimization_svc
         │
-        ├──► PostgreSQL (one instance, one database `media_engine`, schemas: platform, strategy, optimization)
+        ├──► PostgreSQL (one instance, one database `media_engine_v1` (one per version, D-049), schemas: platform, strategy, optimization)
         ├──► Object storage (uploaded files, by dataset version)
         ├──► LLM provider (external; via adapter; selected by env var)
         └──► Identity provider (external; OIDC when enabled; stub in V1)
@@ -64,7 +64,7 @@ Libraries are copied into each container at build time in V1. A shared package c
 | Data processing | pandas for the numeric pipeline | Matches the answer-key checks |
 | Database | PostgreSQL 16 | Relational integrity, JSONB for flexible fields, managed service in cloud |
 | Object storage | S3-compatible (local MinIO in compose) | Holds uploaded files and exports |
-| LLM | Provider-agnostic adapter. Options: Dentsu GPT-compatible API, AWS Bedrock, Azure OpenAI **[to review]** | Choice depends on approved provider (CSV Q-007) |
+| LLM | Provider-agnostic adapter. Options: Dentsu GPT-compatible API, AWS Bedrock, Google Vertex AI, OpenRouter (I-48), mock. Azure OpenAI **[to review]** | Choice depends on approved provider (CSV Q-007, Q-060) |
 | Containers | Docker, one image per service | Same artefacts locally and in cloud |
 | Local run | Docker Compose in `deployement/` | One command |
 | Cloud | AWS ECS Fargate, RDS PostgreSQL, ALB, S3, Secrets Manager, CloudWatch **[to review]** | See `doc/deployment/10_cloud_deployment_plan.md` |

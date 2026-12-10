@@ -2,7 +2,7 @@
 
 Status: **Proposal for Gate A.** Rule I-09: everything configurable is an environment variable. Each container has `deployement/env/<container>.env.example` (names only, no secret values). Real values come from local `.env` (not committed) or the cloud secret store.
 
-Naming: `UPPER_SNAKE_CASE`. Prefix by container where it is container-specific (`STRATEGY_`, `OPT_`, `PLATFORM_`). Shared names have no prefix.
+Naming: `UPPER_SNAKE_CASE`. Prefix by container where it is container-specific (`STRATEGY_`, `OPT_`, `PLATFORM_`). Shared names have no prefix. Exception: `OpenRouter_APIkey` keeps the owner's spelling (D-051).
 
 ## 1. Shared (all containers)
 
@@ -10,7 +10,7 @@ Naming: `UPPER_SNAKE_CASE`. Prefix by container where it is container-specific (
 |---|---|---|---|
 | `APP_ENV` | `local` / `dev` / `demo` / `prod` | yes | Environment label; drives safety checks |
 | `LOG_LEVEL` | `INFO` | no | Logging level |
-| `DATABASE_URL` | `postgresql+psycopg://user:***@host:5432/media_engine` | yes | Database connection (secret in cloud) |
+| `DATABASE_URL` | `postgresql+psycopg://user:***@host:5432/media_engine_v1` | yes | Database connection (secret in cloud) |
 | `DB_SCHEMA` | `platform` / `strategy` / `optimization` | yes | Schema owned by this container |
 | `AUTH_MODE` | `stub` / `oidc` | yes | `stub` allowed only when `APP_ENV` is `local` or `dev` |
 | `OIDC_ISSUER_URL` | `<issuer>` | if `oidc` | Identity provider |
@@ -36,9 +36,9 @@ Naming: `UPPER_SNAKE_CASE`. Prefix by container where it is container-specific (
 
 | Variable | Example | Purpose |
 |---|---|---|
-| `LLM_PROVIDER` | `mock` | `dentsu_gpt`, `bedrock`, `azure_openai`, `mock` |
-| `LLM_MODEL` | `<model id>` | Model name for the provider |
-| `LLM_BASE_URL` | `<endpoint>` | Provider endpoint |
+| `LLM_PROVIDER` | `mock` | `bedrock`, `dentsu_gpt`, `gcp_vertex`, `openrouter`, `mock` (V1 set) |
+| `LLM_MODEL` | `<model id>`; for `openrouter` a `<vendor>/<model>` slug | Model name for the provider |
+| `LLM_BASE_URL` | `<endpoint>`; for `openrouter` `https://openrouter.ai/api/v1` | Provider endpoint. Set in `.env`, never in code |
 | `LLM_API_KEY_REF` | `llm-api-key` | Secret name |
 | `LLM_TIMEOUT_SECONDS` | `60` | Per call |
 | `LLM_MAX_RETRIES` | `2` | Transient errors only |
@@ -133,7 +133,7 @@ The start-up log lists every variable name and whether it is set (values of secr
 
 ## V1 demo additions (2026-12-10)
 
-The full V1 variable list, with defaults and the rule for each, is in `architecture/12_v1_demo_build_spec.md` section 13. Variables added in V1: `OBJECT_STORE_BASE_URI` (replaces the bucket and mode pair; a local path or `s3://bucket/prefix`), `LLM_FALLBACK_PROVIDER`, `LLM_API_VERSION`, `LLM_SERVICE_LINE`, `LLM_BRAND`, `LLM_PROJECT`, `AWS_REGION`, `AUTH_PBKDF2_ITERATIONS`, `SESSION_TTL_HOURS`, `LOGIN_MAX_FAILURES`, `MAX_UPLOAD_MB`, `DEFAULT_WINDOW_DAYS`, `DEFAULT_HORIZON_DAYS`, `MAX_STEP_SIZE_PCT`, `PACING_BAND_LOW_PCT`, `PACING_BAND_HIGH_PCT`, `KPI_GOOD_INDEX`, `TRACKING_BREAK_MIN_CLICKS`, `DEMO_DATA_ROOT`, `USE_CASES_FILE`, `ENVIRONMENTS_FILE`, `SEED_USERS_FILE`, `CHANNEL_MIX_PRIORS_FILE`, and one `SEED_PASSWORD_*` per seeded user (secret, read from `.env`).
+The full V1 variable list, with defaults and the rule for each, is in `architecture/12_v1_demo_build_spec.md` section 13. Variables added in V1: `OBJECT_STORE_BASE_URI` (replaces the bucket and mode pair; a local path or `s3://bucket/prefix`), `LLM_FALLBACK_PROVIDER`, `LLM_API_VERSION`, `LLM_SERVICE_LINE`, `LLM_BRAND`, `LLM_PROJECT`, `AWS_REGION`, `OPENROUTER_SITE_URL`, `OPENROUTER_APP_TITLE`, `AUTH_PBKDF2_ITERATIONS`, `SESSION_TTL_HOURS`, `LOGIN_MAX_FAILURES`, `MAX_UPLOAD_MB`, `DEFAULT_WINDOW_DAYS`, `DEFAULT_HORIZON_DAYS`, `MAX_STEP_SIZE_PCT`, `PACING_BAND_LOW_PCT`, `PACING_BAND_HIGH_PCT`, `KPI_GOOD_INDEX`, `TRACKING_BREAK_MIN_CLICKS`, `DEMO_DATA_ROOT`, `USE_CASES_FILE`, `ENVIRONMENTS_FILE`, `SEED_USERS_FILE`, `CHANNEL_MIX_PRIORS_FILE`, and one `SEED_PASSWORD_*` per seeded user (secret, read from `.env`).
 
 Rules that apply to every variable:
 

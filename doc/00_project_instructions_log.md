@@ -95,3 +95,13 @@ Last updated: 2026-12-10 (IST).
 | I-45 | Cover **legal compliance, security, PII, traceability, observability, auditability and explainability** in the build, not only in docs. | Spec section 9 maps each concern to a V1 control and to the governance doc that owns it. |
 | I-46 | When in doubt, follow an **earlier team engineering repository** for LLM configuration, provider failover, storage, database and front-end patterns. Its name is **not** recorded here (I-03, I-04). | Use its patterns. Describe them as team conventions, never by name. |
 | I-47 | The **Dentsu** name stays canonical for the Dentsu GPT-compatible API. | Provider key `dentsu_gpt`. Variables from `06` (`LLM_*`). |
+
+## I. Instructions added on 2026-12-10 (fourth round: LLM provider)
+
+| ID | Instruction (paraphrased from chat) | How to apply |
+|---|---|---|
+| I-49 | Create the PostgreSQL database with a version suffix (`_v1` now, `_v2` for the next version), with a script that creates it and runs the migrations (the owner has PG admin). Write the Dockerfiles needed before deployment. | Database `media_engine_v1` by `deployment/db/create_database.ps1` (D-049). Dockerfiles at `<svc>_svc/Dockerfile`, build context repository root (D-050). Design in `doc/deployment/13_database_and_container_images.md`. |
+| I-48 | We are supposed to use **OpenRouter**. OpenRouter is one more LLM adapter, alongside the Dentsu GPT-compatible gateway, AWS Bedrock and the other adapters (Google Vertex AI, mock). | Add an `openrouter` adapter (`12` section 10.2a; flow `flowDetails/llm_adapter_failover_flow`). Each container chooses its adapter by `LLM_PROVIDER`. Which adapter is the demo primary is proposed in D-048 (Q-060). Code waits for approval of these docs (Phase 1 rule). A data-processing check comes before any real client data (Q-061). |
+| I-50 | Approved: the LLM adapter docs and code plan (I-48, D-047, D-048), and the database and container docs (I-49, D-049, D-050). | Accepted. Q-061 (processor check) still applies before any real client data goes to OpenRouter. |
+| I-51 | Rename the display name "Human in the loop" to **"Review and approval"**. | Applied to the UI header and to doc titles and text. File names and the acronym HITL in identifiers are unchanged. |
+| I-52 | The OpenRouter key is in the env file under the name `OpenRouter_APIkey`. Map the adapter to that name. | The adapter reads `OpenRouter_APIkey` (D-051). The key lives only in git-ignored `.env` files, never in docs or templates. |

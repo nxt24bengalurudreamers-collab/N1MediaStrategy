@@ -6,7 +6,7 @@ locals {
   account_id     = data.aws_caller_identity.current.account_id
   image_registry = "${local.account_id}.dkr.ecr.${var.aws_region}.amazonaws.com/${var.project}"
   bucket_name    = "${local.name}-uploads-${local.account_id}"
-  db_name        = "media_engine"
+  db_name        = "media_engine_v1"
   db_user        = "media_admin"
 
   api_services = toset(["platform", "strategy", "optimization"])

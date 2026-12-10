@@ -48,7 +48,7 @@ All selection is by environment variable:
 
 | Variable | Example | Meaning |
 |---|---|---|
-| `LLM_PROVIDER` | `dentsu_gpt` / `bedrock` / `azure_openai` / `mock` | Which adapter to use |
+| `LLM_PROVIDER` | `bedrock` / `dentsu_gpt` / `gcp_vertex` / `openrouter` / `mock` | Which adapter to use. These are the V1 adapters; `azure_openai` is not built in V1 |
 | `LLM_MODEL` | `<model id from provider>` | Model name |
 | `LLM_BASE_URL` | `<endpoint>` | Provider endpoint |
 | `LLM_API_KEY_REF` | secret name | Name of the secret holding the key (never the key) |
@@ -61,12 +61,15 @@ All selection is by environment variable:
 
 The `mock` provider lets the whole flow run during the hackathon even if no provider is approved yet. Note the **Dentsu** name is canonical for the Dentsu GPT-compatible API.
 
+`openrouter` (I-48) is one more adapter, not a wrapper around the others. It uses the OpenAI-compatible chat completions request, with one OpenRouter key and a `<vendor>/<model>` slug in `LLM_MODEL`. Each container chooses its adapter by `LLM_PROVIDER`. Adapter selection, retries and fallback are drawn in `flowDetails/llm_adapter_failover_flow.drawio`.
+
 ## 5. Adapter contract
 
 - Input: `LlmRequest { prompt_id, prompt_version, messages, response_schema, max_output_tokens, metadata{trace_id, run_id, container} }`
 - Output: `LlmResponse { content_json, model, provider, usage{input_tokens, output_tokens}, latency_ms, cost_estimate, status }`
 - Errors: `LLM_TIMEOUT`, `LLM_RATE_LIMITED`, `LLM_INVALID_OUTPUT`, `LLM_PROVIDER_ERROR`, `LLM_COST_CAP`. Each is logged in `platform.llm_calls`.
 - Provider-specific payload translation sits inside the adapter. Callers never see it.
+- Every adapter implements the same two calls: `complete(settings, system, user_text)`, returning `(text, usage)`, and `model_for(settings)`. A new adapter is one module under `platform_svc/llm/` plus one entry in the provider list and the selector. Callers do not change.
 
 ## 6. Grounding and validation
 

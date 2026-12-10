@@ -46,9 +46,16 @@ class Settings:
 
     llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER", "mock"))
     llm_fallback_provider: str = field(default_factory=lambda: _env("LLM_FALLBACK_PROVIDER", "none"))
-    llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "mock-deterministic"))
+    # The mock model name is a default only for the mock provider. A real provider with no model stays unset,
+    # so the adapter reports LLM_NOT_CONFIGURED instead of sending a made-up model name.
+    llm_model: str | None = field(default_factory=lambda: _env(
+        "LLM_MODEL", "mock-deterministic" if _env("LLM_PROVIDER", "mock") == "mock" else None))
     llm_base_url: str | None = field(default_factory=lambda: _env("LLM_BASE_URL"))
     llm_api_key: str | None = field(default_factory=lambda: _env("LLM_API_KEY"))
+    # OpenRouter key: read from the variable named OpenRouter_APIkey (decision D-051), not LLM_API_KEY.
+    openrouter_api_key: str | None = field(default_factory=lambda: _env("OpenRouter_APIkey"))
+    openrouter_site_url: str | None = field(default_factory=lambda: _env("OPENROUTER_SITE_URL"))
+    openrouter_app_title: str | None = field(default_factory=lambda: _env("OPENROUTER_APP_TITLE"))
     llm_api_version: str | None = field(default_factory=lambda: _env("LLM_API_VERSION"))
     llm_service_line: str | None = field(default_factory=lambda: _env("LLM_SERVICE_LINE"))
     llm_brand: str | None = field(default_factory=lambda: _env("LLM_BRAND"))

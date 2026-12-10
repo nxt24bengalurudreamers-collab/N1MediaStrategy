@@ -48,7 +48,7 @@ export default function HitlPanel({ service, state }) {
   return (
     <section className="panel hitl" aria-labelledby="hitl-title">
       <div className="section-head">
-        <h2 id="hitl-title">Human in the loop</h2>
+        <h2 id="hitl-title">Review and approval</h2>
         {run?.status !== 'needs_review' && (
           <button
             type="button"

@@ -42,7 +42,7 @@ Code: `deployment/` (D-026). Infrastructure: `deployment/infra/aws/` and `deploy
 | Step | Script | Action | Cloud calls | Pass condition | Timeout |
 |---|---|---|---|---|---|
 | D1 Test | `test.sh` | Tests for each API container, frontend tests, pack checks | none | All green; `tests/` present; harness present | 30 min job |
-| D2 Build | `build_push.sh` | `docker build` each `<svc>_svc/Dockerfile`, tag with SHA | none | Build exit 0 | 90 min job |
+| D2 Build | `build_push.sh` | `docker build -f <svc>_svc/Dockerfile` with the repository root as context, tag with SHA (D-050, doc 13) | none | Build exit 0 | 90 min job |
 | D3 Push | `build_push.sh` | `docker push` to the registry | ECR `PutImage` (AWS) or Artifact Registry (GCP) | Push exit 0 | in job |
 | D4 Scan gate | `build_push.sh` | AWS: wait for ECR scan, read counts. GCP: wait `SCAN_WAIT_SECONDS` (default 300), read vulnerability list | ECR scan API; `gcloud artifacts docker images list-vulnerabilities` | No finding at or above `SCAN_FAIL_SEVERITY` | 10 min (AWS wait) |
 | D5 Migrate | `deploy.sh` | One run per schema: `platform`, `strategy`, `optimization`. Each uses its own service image with command `migrate` | AWS: register task revision, `RunTask`, wait stopped, check exit code. GCP: `jobs update`, `jobs execute --wait`, check `succeededCount` | Each run exit 0 | 10 min per run; no retry |

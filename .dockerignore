@@ -1,0 +1,47 @@
+# Build context = repository root. Keep secrets, local data, tests, docs and cloud state out of every image.
+# Each Dockerfile copies only what it needs; this file keeps the context small and stops secrets entering layers.
+
+# Version control and CI
+.git
+.github
+
+# Secrets and local settings (never copied into an image)
+**/.env
+**/.env.*
+
+# Local data and runtime output
+localOnly
+data_local
+outputs
+**/*.log
+
+# Documentation, archive and scripts that the images do not run
+doc
+archive
+scripts
+
+# Deployment: only deployment/docker is needed by the images
+deployment/**
+!deployment/docker/**
+
+# Test oracles: answer keys and expected-number fixtures are never shipped (decision D-017)
+**/fixtures
+**/_answer_key*
+
+# Python
+**/.venv
+**/venv*
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/tests
+
+# Node
+**/node_modules
+**/dist
+
+# Terraform (state and provider caches must never reach an image)
+**/.terraform
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
