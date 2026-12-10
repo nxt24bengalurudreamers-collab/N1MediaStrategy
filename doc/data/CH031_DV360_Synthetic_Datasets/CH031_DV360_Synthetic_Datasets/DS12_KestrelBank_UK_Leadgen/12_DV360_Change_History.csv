@@ -1,6 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-09 00:05:00 UTC,Insertion Order,21675696,KBK_UK_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-09 00:05:00 UTC,Insertion Order,91180486,KBK_UK_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-20 09:12:00 UTC,Insertion Order,21675696,KBK_UK_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-21 14:40:00 UTC,Creative,929426757,KBK_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=kbk,...?utm_campaign=kbk&utm_content=v1,adops.r@agency.example
-2026-11-23 08:30:00 UTC,Line Item,876196609,KBK_UK_PR_Prospecting_Display_InMarket,Audience Targeting - Include,1P: SiteVisitors_30d,1P: CRM_Lapsed_2024,trader.m@agency.example

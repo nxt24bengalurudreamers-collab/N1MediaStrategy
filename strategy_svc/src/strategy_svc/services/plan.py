@@ -1,0 +1,302 @@
+"""strategy_plan.v2: check the model body, set the money in code, build the four layers (decisions D-059, D-063, D-065).
+
+The model proposes percentages, line-item shares, cell changes and all the reasoning. Code normalises the 3x3 matrix
+to 100%, turns it into budgets that add to the brief total exactly, splits each insertion order into its line items,
+reads the original value of every changed cell from the file, and runs the blocking checks.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+from platform_svc.common.helpers import new_id, now_iso
+from platform_svc.llm import extract_json
+
+from ..models.constants import PROMPT_VERSION, SCHEMA_VERSION, TOLERANCE
+from .config import StrategyConfig
+
+TEXT_FIELDS = ("name", "geography", "device", "creative", "justification")
+
+
+def _num(value) -> float | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        cleaned = re.sub(r"[^\d.\-]", "", value)
+        try:
+            return float(cleaned) if cleaned not in ("", "-", ".") else None
+        except ValueError:
+            return None
+    return None
+
+
+def _lower_keys(value):
+    return {str(k).strip().lower(): v for k, v in value.items()} if isinstance(value, dict) else value
+
+
+def sentences(text: str) -> int:
+    return len([s for s in re.split(r"(?<=[.!?])\s+", str(text or "").strip()) if len(s.strip()) > 3])
+
+
+# ---- body checks (before any money is set) -------------------------------------------------------------
+def body_errors(body: dict, cfg: StrategyConfig) -> list[str]:
+    errors: list[str] = []
+    matrix = _lower_keys(body.get("matrix_pct"))
+    if not isinstance(matrix, dict):
+        return ["matrix_pct must be an object {channel: {stage: percent}}"]
+    for ch in cfg.channels:
+        row = _lower_keys(matrix.get(ch))
+        if not isinstance(row, dict):
+            errors.append(f"matrix_pct.{ch} is missing")
+            continue
+        for st in cfg.stages:
+            v = _num(row.get(st))
+            if v is None or v < 0:
+                errors.append(f"matrix_pct.{ch}.{st} must be a number >= 0")
+    if not errors and sum(_num(_lower_keys(matrix[c])[s]) for c in cfg.channels for s in cfg.stages) <= 0:
+        errors.append("matrix_pct adds to 0")
+    just = _lower_keys(body.get("matrix_justification"))
+    if not isinstance(just, dict):
+        errors.append("matrix_justification must be an object with one text per cell and per total")
+    else:
+        missing = [k for k in cfg.io_keys + cfg.total_keys if not str(just.get(k) or "").strip()]
+        if missing:
+            errors.append(f"matrix_justification is missing: {', '.join(missing)}")
+    lines = body.get("line_items")
+    if not isinstance(lines, list):
+        errors.append("line_items must be a list")
+    else:
+        for key in cfg.io_keys:
+            mine = [li for li in lines if isinstance(li, dict) and str(li.get("io_key", "")).lower() == key]
+            if len(mine) < cfg.lines_per_io:
+                errors.append(f"insertion order {key} needs {cfg.lines_per_io} line items, got {len(mine)}")
+            for li in mine[:cfg.lines_per_io]:
+                empty = [f for f in TEXT_FIELDS if not str(li.get(f) or "").strip()]
+                if empty:
+                    errors.append(f"line item of {key} is missing: {', '.join(empty)}")
+    if not isinstance(body.get("cell_changes", []), list):
+        errors.append("cell_changes must be a list")
+    layers = body.get("layers") or {}
+    proposed, justified = layers.get("proposed"), layers.get("justified")
+    if not isinstance(proposed, dict) or not proposed.get("summary"):
+        errors.append("layers.proposed.summary is required")
+    if not isinstance(justified, dict) or not justified.get("reasoning"):
+        errors.append("layers.justified.reasoning is required")
+    return errors[:12]
+
+
+def parse_body(text: str, cfg: StrategyConfig) -> tuple[dict | None, list[str]]:
+    try:
+        body = extract_json(text)
+    except (ValueError, json.JSONDecodeError) as exc:
+        return None, [f"output is not a JSON object: {exc}"]
+    errors = body_errors(body, cfg)
+    return (body, []) if not errors else (None, errors)
+
+
+# ---- money ------------------------------------------------------------------------------------------------
+def normalise_pct(raw: dict[str, float]) -> dict[str, float]:
+    """Percentages with 2 decimals that add to exactly 100. The rounding difference goes to the largest entry."""
+    total = sum(max(v, 0.0) for v in raw.values())
+    if total <= 0:
+        share = round(100 / len(raw), 2)
+        out = {k: share for k in raw}
+    else:
+        out = {k: round(max(v, 0.0) * 100 / total, 2) for k, v in raw.items()}
+    largest = max(out, key=out.get)
+    out[largest] = round(out[largest] + 100 - sum(out.values()), 2)
+    return out
+
+
+def split_amount(total: float, pct: dict[str, float]) -> dict[str, float]:
+    """Amounts with 2 decimals that add to exactly `total`. The rounding difference goes to the largest share."""
+    out = {k: round(total * v / 100, 2) for k, v in pct.items()}
+    largest = max(pct, key=pct.get)
+    out[largest] = round(out[largest] + total - sum(out.values()), 2)
+    return out
+
+
+def _split_pct(raw: dict, cfg: StrategyConfig) -> dict[str, float]:
+    raw = _lower_keys(raw) or {}
+    return normalise_pct({c: _num(raw.get(c)) or 0.0 for c in cfg.channels})
+
+
+def _value_like(old, new):
+    """Keep the type of the original cell: a number stays a number when the new value parses as one."""
+    if isinstance(old, (int, float)) and not isinstance(old, bool):
+        n = _num(new)
+        if n is not None:
+            return int(n) if isinstance(old, int) and n.is_integer() else n
+    return new
+
+
+def check_cell_changes(changes: list, extract, budget_cell: str | None) -> tuple[list[dict], list[str]]:
+    kept, warnings = [], []
+    names = {s.name.lower(): s.name for s in extract.sheets}
+    for change in changes or []:
+        if not isinstance(change, dict):
+            continue
+        sheet = names.get(str(change.get("sheet", "")).strip().lower())
+        cell = str(change.get("cell", "")).strip().upper().replace("$", "")
+        if "!" in cell:
+            cell = cell.split("!")[-1]
+        if sheet is None or not re.fullmatch(r"[A-Z]{1,3}\d{1,6}", cell):
+            warnings.append(f"cell change dropped: sheet '{change.get('sheet')}' cell '{change.get('cell')}' is not in the brief")
+            continue
+        old = extract.cell(sheet, cell)
+        if old is None:
+            warnings.append(f"cell change dropped: {sheet}!{cell} is empty in the brief")
+            continue
+        new = _value_like(old, change.get("new_value"))
+        if new == old or new is None:
+            continue
+        kept.append({"sheet": sheet, "cell": cell, "old_value": old, "new_value": new,
+                     "reasoning": str(change.get("reasoning") or "").strip(),
+                     "touches_total_budget": budget_cell == f"{sheet}!{cell}"})
+    return kept, warnings
+
+
+# ---- assembly ---------------------------------------------------------------------------------------------
+def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: StrategyConfig,
+             ai_initial: dict | None = None, client: dict | None = None) -> tuple[dict, list[str]]:
+    """Returns (plan document, warnings from assembly). `ref` is the code-made reference saved in run params."""
+    total = float(ref["total_budget"])
+    matrix_raw = _lower_keys(body["matrix_pct"])
+    flat_raw = {f"{c}_{s}": _num(_lower_keys(matrix_raw[c])[s]) or 0.0 for c in cfg.channels for s in cfg.stages}
+    pct = normalise_pct(flat_raw)
+    budget = split_amount(total, pct)
+    row_pct = {c: round(sum(pct[f"{c}_{s}"] for s in cfg.stages), 2) for c in cfg.channels}
+    col_pct = {s: round(sum(pct[f"{c}_{s}"] for c in cfg.channels), 2) for s in cfg.stages}
+    row_budget = {c: round(sum(budget[f"{c}_{s}"] for s in cfg.stages), 2) for c in cfg.channels}
+    col_budget = {s: round(sum(budget[f"{c}_{s}"] for c in cfg.channels), 2) for s in cfg.stages}
+    just = _lower_keys(body["matrix_justification"])
+
+    explanations = []
+    for c in cfg.channels:
+        for s in cfg.stages:
+            key = f"{c}_{s}"
+            explanations.append({"element": key, "label": f"{c.title()} x {s.title()}", "kind": "cell",
+                                 "pct": pct[key], "budget": budget[key], "justification": str(just[key]).strip()})
+    for c in cfg.channels:
+        explanations.append({"element": f"total_{c}", "label": f"Total {c.title()}", "kind": "channel_total",
+                             "pct": row_pct[c], "budget": row_budget[c],
+                             "justification": str(just[f"total_{c}"]).strip()})
+    for s in cfg.stages:
+        explanations.append({"element": f"total_{s}", "label": f"Total {s.title()}", "kind": "stage_total",
+                             "pct": col_pct[s], "budget": col_budget[s],
+                             "justification": str(just[f"total_{s}"]).strip()})
+
+    ios = []
+    for c in cfg.channels:
+        for s in cfg.stages:
+            key = f"{c}_{s}"
+            mine = [li for li in body["line_items"] if str(li.get("io_key", "")).lower() == key][:cfg.lines_per_io]
+            shares = normalise_pct({str(i): _num(li.get("share_of_io_pct")) or 0.0 for i, li in enumerate(mine)})
+            amounts = split_amount(budget[key], shares) if budget[key] > 0 else {k: 0.0 for k in shares}
+            lines = []
+            for i, li in enumerate(mine):
+                lines.append({"line_item_id": f"LI-{c.upper()}-{s.upper()}-{i + 1}", "io_key": key,
+                              "channel": c, "stage": s, "name": str(li["name"]).strip(),
+                              "geography": str(li["geography"]).strip(), "device": str(li["device"]).strip(),
+                              "creative": str(li["creative"]).strip(), "share_of_io_pct": shares[str(i)],
+                              "budget": amounts[str(i)], "kpi": str(li.get("kpi") or "").strip(),
+                              "justification": str(li["justification"]).strip()})
+            ios.append({"io_id": f"IO-{c.upper()}-{s.upper()}", "io_key": key, "channel": c, "stage": s,
+                        "name": f"{ref['profile'].get('brand') or 'Campaign'} | {c.title()} | {s.title()}",
+                        "pct": pct[key], "budget": budget[key], "status": "funded" if budget[key] > 0 else "not funded",
+                        "line_items": lines})
+
+    changes, warnings = check_cell_changes(body.get("cell_changes"), extract, ref["profile"]["sources"].get("total_budget"))
+    client_in = client or body.get("client_split") or {}
+    client = _split_pct(client_in, cfg)
+    current = dict(row_pct)
+    initial = ai_initial or current
+    lead = max(row_pct, key=row_pct.get)
+    channel_split = [{"channel": c, "share_pct": row_pct[c], "amount": row_budget[c],
+                      "role": "lead" if c == lead else "support"} for c in cfg.channels]
+    allocated = round(sum(budget.values()), 2)
+    layers_in = body.get("layers") or {}
+    proposed = dict(layers_in.get("proposed") or {})
+    proposed.setdefault("highlights", [])
+    justified = dict(layers_in.get("justified") or {})
+    llm_profile = body.get("brief_profile") or {}
+    llm_total = _num(llm_profile.get("total_budget"))
+    if llm_total is not None and abs(llm_total - total) > TOLERANCE:
+        warnings.append(f"the model read the total budget as {llm_total:,.2f}; code uses {total:,.2f} from "
+                        f"{ref['profile']['sources'].get('total_budget', 'the brief')}")
+
+    plan = {
+        "schema_version": SCHEMA_VERSION,
+        "use_case": "strategy",
+        "plan_meta": {"plan_id": new_id("pln"), "run_id": run_id, "version": 1, "parent_version": None,
+                      "change_request": None, "created_at": now_iso(),
+                      "provider": {**provider, "prompt_version": PROMPT_VERSION},
+                      "source_upload": ref["source_upload"]},
+        "campaign": {k: ref["profile"].get(k) for k in ("brand", "domain", "subdomain", "objective", "market",
+                                                         "currency")},
+        "budget": {"total": total, "currency": ref["profile"].get("currency"),
+                   "source_cell": ref["profile"]["sources"].get("total_budget"), "allocated": allocated,
+                   "unallocated": round(total - allocated, 2), "within_budget": allocated <= total + TOLERANCE},
+        "split_journey": {"client": {**client, "basis": str(client_in.get("basis") or "")},
+                          "ai_initial": initial, "current": current},
+        "channel_split": channel_split,
+        "matrix": {"channels": list(cfg.channels), "stages": list(cfg.stages),
+                   "pct": {c: {s: pct[f"{c}_{s}"] for s in cfg.stages} for c in cfg.channels},
+                   "budget": {c: {s: budget[f"{c}_{s}"] for s in cfg.stages} for c in cfg.channels},
+                   "row_totals_pct": row_pct, "col_totals_pct": col_pct,
+                   "row_totals_budget": row_budget, "col_totals_budget": col_budget},
+        "matrix_explanations": explanations,
+        "insertion_orders": ios,
+        "refined_brief": {"file": ref["source_upload"].get("filename"), "sheets": [s["sheet"] for s in ref["sheets"]],
+                          "cell_changes": changes},
+        "memory": ref["memory"],
+        "projections": body.get("projections") or [],
+        "layers": {
+            "observed": {"brief_file": ref["source_upload"].get("filename"), "sheets": ref["sheets"],
+                         "profile": {k: v for k, v in ref["profile"].items() if k != "sources"},
+                         "profile_sources": ref["profile"]["sources"],
+                         "memory": {"basis": ref["memory"]["basis"], "domains": ref["memory"]["domains"],
+                                    "campaign_ids": [m["campaign_id"] for m in ref["memory"]["campaigns"]]},
+                         "playbook": ref["playbook"]},
+            "analysed": {"client_split_pct": client, "ai_initial_split_pct": initial, "current_split_pct": current,
+                         "change_vs_client_points": {c: round(current[c] - client[c], 2) for c in cfg.channels},
+                         "stage_totals_pct": col_pct,
+                         "budget_check": f"9 cells add to {sum(pct.values()):.2f}% and {allocated:,.2f} of {total:,.2f}",
+                         "cells_changed_in_brief": len(changes)},
+            "proposed": proposed,
+            "justified": justified,
+        },
+        "validation": {"schema_valid": True, "budget_check": False, "grounding_check": True, "warnings": [],
+                       "checked_by": "code"},
+    }
+    return plan, warnings
+
+
+def checks(plan: dict, cfg: StrategyConfig) -> tuple[tuple[str, str] | None, list[str]]:
+    """Blocking (code, message) or None, and warnings."""
+    total = plan["budget"]["total"]
+    blocking = None
+    warnings: list[str] = []
+    cells = [plan["matrix"]["pct"][c][s] for c in cfg.channels for s in cfg.stages]
+    if abs(sum(cells) - 100) > 0.01 or plan["budget"]["allocated"] > total + TOLERANCE:
+        blocking = ("BUDGET_EXCEEDED", f"matrix adds to {sum(cells):.2f}% and {plan['budget']['allocated']:,.2f} "
+                                       f"against a budget of {total:,.2f}")
+    for io in plan["insertion_orders"]:
+        lines = round(sum(li["budget"] for li in io["line_items"]), 2)
+        if abs(lines - io["budget"]) > TOLERANCE:
+            blocking = blocking or ("BUDGET_EXCEEDED", f"{io['io_id']}: line items add to {lines:,.2f}, "
+                                                       f"the order is {io['budget']:,.2f}")
+    for change in plan["refined_brief"]["cell_changes"]:
+        if change["touches_total_budget"]:
+            blocking = blocking or ("BUDGET_CHANGED", f"the plan changes the brief total budget cell "
+                                                      f"{change['sheet']}!{change['cell']}; the client budget is fixed")
+    short = [e["element"] for e in plan["matrix_explanations"] if not 3 <= sentences(e["justification"]) <= 6]
+    short += [li["line_item_id"] for io in plan["insertion_orders"] for li in io["line_items"]
+              if not 3 <= sentences(li["justification"]) <= 6]
+    short += [f"{c['sheet']}!{c['cell']}" for c in plan["refined_brief"]["cell_changes"]
+              if not 3 <= sentences(c["reasoning"]) <= 6]
+    if short:
+        warnings.append(f"{len(short)} justification(s) are outside 3 to 6 sentences: {', '.join(short[:6])}")
+    return blocking, warnings

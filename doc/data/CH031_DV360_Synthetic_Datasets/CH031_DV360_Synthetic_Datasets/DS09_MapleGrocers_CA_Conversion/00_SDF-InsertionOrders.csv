@@ -1,3 +1,0 @@
-Io Id,Campaign Id,Name,Timestamp,Status,Io Type,Pacing,Pacing Rate,Pacing Amount,Frequency Enabled,Frequency Exposures,Frequency Period,Frequency Amount,Kpi Type,Kpi Value,Budget Type,Budget Segments,Auto Budget Allocation,Billable Outcome
-37248241,47522007,MPG_CA_PR_Prospecting_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,178.0,Amount,(174400.00; 11/05/2026; 12/05/2026; ; ;);,FALSE,Impression
-33502886,47522007,MPG_CA_PF_Performance_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,42.0,Amount,(161300.00; 11/05/2026; 12/05/2026; ; ;);,FALSE,Impression

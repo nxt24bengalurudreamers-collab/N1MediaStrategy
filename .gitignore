@@ -40,6 +40,7 @@ crash.log
 # V1 demo (local runtime data and secrets)
 .env
 localOnly/
+archive/
 .venv/
 __pycache__/
 .pytest_cache/

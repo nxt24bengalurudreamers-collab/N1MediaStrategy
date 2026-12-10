@@ -1,5 +1,8 @@
 # 08 — Dataset Contract (CH031 DV360 pack and IO workbook)
 
+> Update 2026-12-10 (I-53): optimization no longer reads one daily file. It reads the whole campaign folder (brief plus every CSV), see `optimization_campaign_folder_v1.md`. The file layouts below still hold, and each CSV is read the same way.
+
+
 Status: **Proposal for Gate A.** Source: `platform_svc/doc/CH031_DV360_Synthetic_Datasets.zip` (30 datasets, plus an answer key). Column headers below are logical names; exact headers are confirmed on the first ingest test and then frozen here.
 
 ## 1. What the pack contains
@@ -94,3 +97,4 @@ The harness writes results to `platform.test_runs` **[V1 table, add in Phase 2 D
 - The pack is labelled synthetic. Real client files follow the same contract but need the approval steps in `governance/12_compliance_privacy_security.md` first.
 - Age and gender dimensions (file 06) are shown only at aggregate levels with at least `PII_MIN_GROUP_SIZE` rows per group.
 - Advertiser and campaign names are business data, not personal data. Any personal identifier found by the PII scan blocks the upload until masked.
+

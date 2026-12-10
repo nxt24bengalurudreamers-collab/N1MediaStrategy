@@ -1,6 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-13 00:05:00 UTC,Insertion Order,45813590,LFP_SG_AI_AppInstalls_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-13 00:05:00 UTC,Insertion Order,60809300,LFP_SG_VD_VideoSupport_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-14 09:12:00 UTC,Insertion Order,45813590,LFP_SG_AI_AppInstalls_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-15 14:40:00 UTC,Creative,618224587,LFP_APP_Install_320x480_v1,Click-through URL,...?utm_campaign=lfp,...?utm_campaign=lfp&utm_content=v1,adops.r@agency.example
-2026-11-16 08:30:00 UTC,Line Item,709828171,LFP_SG_AI_AppInstall_Interstitial,Inventory Source Targeting - Include,Selected exchanges (7),Selected exchanges (8): + BlueReef Exchange,trader.m@agency.example

@@ -8,5 +8,7 @@ for part in ("platform_svc/src", "strategy_svc/src", "optimization_svc/src"):
 
 from platform_svc.testing import configure, prepare  # noqa: E402
 
+import os
+os.environ.setdefault("CAMPAIGN_FOLDERS_ROOT", str(ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"))
 configure()
 prepare()

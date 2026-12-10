@@ -1,7 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-03 00:05:00 UTC,Insertion Order,51032692,RVT_BR_CN_Consideration_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-03 00:05:00 UTC,Insertion Order,11063893,RVT_BR_VD_VideoSupport_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-14 09:12:00 UTC,Insertion Order,51032692,RVT_BR_CN_Consideration_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-15 14:40:00 UTC,Creative,771159405,RVT_NAT_Article_1200x627_v1,Click-through URL,...?utm_campaign=rvt,...?utm_campaign=rvt&utm_content=v1,adops.r@agency.example
-2026-11-16 08:30:00 UTC,Line Item,160453191,RVT_BR_CN_Prospecting_Display_InMarket,Viewability Targeting Active View,0.70,None,trader.m@agency.example
-2026-11-16 08:30:00 UTC,Line Item,160453191,RVT_BR_CN_Prospecting_Display_InMarket,Inventory Source Targeting - Include,Selected exchanges (7),All exchanges,trader.m@agency.example

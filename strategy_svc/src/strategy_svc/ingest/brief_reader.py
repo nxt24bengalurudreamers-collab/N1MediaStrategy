@@ -1,14 +1,15 @@
-"""Brief ingest: read the stored upload, parse the workbook, store the brief facts row for the run (decision D-033).
+"""Brief ingest: read the stored upload, extract every worksheet, read the profile, store the brief facts row.
 
-The parser itself (platform_svc.brief.parse_brief) is shared with optimization and is not copied here.
+Used by the pipeline (first read) and by the chat and the Excel writer (re-read of the same stored file).
 """
 from __future__ import annotations
 
-from platform_svc.services.brief import parse_brief
-from platform_svc.common.helpers import now_iso
 from platform_svc.common.db import execute, fetch_one
+from platform_svc.common.helpers import now_iso
 
 from ..models.brief_facts import BriefFacts
+from .extractors import BriefExtract, extract
+from .profile import read_profile
 
 
 def save_brief_facts(engine, facts: BriefFacts) -> None:
@@ -20,10 +21,22 @@ def save_brief_facts(engine, facts: BriefFacts) -> None:
                     ":io_count, :line_item_count, :facts_json, :created_at)", facts.to_row(now_iso()))
 
 
-def ingest_brief(ctx) -> tuple[dict, dict, BriefFacts]:
-    """Returns (upload row, parsed brief with date objects, brief facts snapshot). Stores the facts row."""
+def source_upload(ctx) -> dict:
     upload = fetch_one(ctx.engine, "SELECT * FROM uploads WHERE upload_id = :u", {"u": ctx.upload_id})
-    brief = parse_brief(ctx.read(upload["storage_uri"]))
-    facts = BriefFacts.from_brief(brief, ctx.run_id, ctx.env)
-    save_brief_facts(ctx.engine, facts)
-    return upload, brief, facts
+    return {"upload_id": upload["upload_id"], "filename": upload["filename"], "sha256": upload["sha256"],
+            "storage_uri": upload["storage_uri"]}
+
+
+def read_brief(read_bytes, upload: dict) -> BriefExtract:
+    """read_bytes(uri) -> bytes (RunContext.read or ObjectStore.get)."""
+    return extract(upload["filename"], read_bytes(upload["storage_uri"]))
+
+
+def ingest_brief(ctx, io_count: int, lines_per_io: int) -> tuple[dict, BriefExtract, dict]:
+    """Returns (source upload, extract, profile). Stores the facts row."""
+    upload = source_upload(ctx)
+    brief = read_brief(ctx.read, upload)
+    profile = read_profile(brief)
+    sheets = [s.summary() for s in brief.sheets]
+    save_brief_facts(ctx.engine, BriefFacts.from_profile(profile, sheets, ctx.run_id, ctx.env, io_count, lines_per_io))
+    return upload, brief, profile

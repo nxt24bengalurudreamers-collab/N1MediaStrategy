@@ -1,3 +1,0 @@
-Io Id,Campaign Id,Name,Timestamp,Status,Io Type,Pacing,Pacing Rate,Pacing Amount,Frequency Enabled,Frequency Exposures,Frequency Period,Frequency Amount,Kpi Type,Kpi Value,Budget Type,Budget Segments,Auto Budget Allocation,Billable Outcome
-71624473,49588943,CCT_AU_PR_Prospecting_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,209.0,Amount,(97100.00; 11/07/2026; 12/06/2026; ; ;);,FALSE,Impression
-60978462,49588943,CCT_AU_PF_Performance_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,46.0,Amount,(89800.00; 11/07/2026; 12/06/2026; ; ;);,FALSE,Impression

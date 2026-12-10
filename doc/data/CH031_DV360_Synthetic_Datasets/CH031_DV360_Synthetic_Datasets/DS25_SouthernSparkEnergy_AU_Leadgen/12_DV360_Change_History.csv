@@ -1,6 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-10 00:05:00 UTC,Insertion Order,47806750,SSE_AU_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-10 00:05:00 UTC,Insertion Order,45146187,SSE_AU_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-11 09:12:00 UTC,Insertion Order,47806750,SSE_AU_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-12 14:40:00 UTC,Creative,802118484,SSE_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=sse,...?utm_campaign=sse&utm_content=v1,adops.r@agency.example
-2026-11-13 08:30:00 UTC,Line Item,641393626,SSE_AU_PR_Prospecting_Display_InMarket,Audience Targeting - Include,1P: SiteVisitors_30d,1P: CRM_Lapsed_2024,trader.m@agency.example

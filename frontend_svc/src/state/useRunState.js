@@ -84,7 +84,10 @@ export function useRunState({ service, envId }) {
       setActionError(null);
       setStarting(true);
       try {
-        const upload = await api.upload(file, useCase.use_case_id);
+        // Strategy uploads a brief. Optimization selects the campaign folder (its dataset id) instead.
+        const upload = file
+          ? await api.upload(file, useCase.use_case_id)
+          : await api.selectFolder(service, useCase.dataset_id);
         const started = await api.startRun(service, {
           upload_id: upload.upload_id,
           use_case_id: useCase.use_case_id,

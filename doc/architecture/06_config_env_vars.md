@@ -140,3 +140,35 @@ Rules that apply to every variable:
 - Each container reads its own `.env`. `scripts/run_service.py` clears the template keys from the process first, so a machine-level `DATABASE_URL` is never used by the local runner. Each container's values are listed in `architecture/12_v1_demo_build_spec.md` section 16.
 - Secrets are not written to any tracked file. `.env` is git-ignored. `.env.example` holds placeholders only.
 - Tests set their own values and do not read the machine environment (`tests/conftest.py`).
+
+## 9. OpenRouter variables (2026-12-11, D-058)
+
+| Variable | Example | Purpose |
+|---|---|---|
+| `LLM_PROVIDER` | `openrouter` | Routes every LLM call of the service through the OpenRouter adapter |
+| `LLM_FALLBACK_PROVIDER` | `none` | No silent fallback in the strategy and optimization services |
+| `OPENROUTER_API_TYPE` | `openai` | OpenAI-compatible chat completions. Any other value is refused |
+| `OPENROUTER_ENDPOINT` | `https://openrouter.ai/api/v1` | Base URL. Set in `.env`, never in code |
+| `OPENROUTER_MODEL` | `openai/gpt-4o-mini` | Any OpenRouter model id. Falls back to `LLM_MODEL` |
+| `OPENROUTER_API_KEY` | (secret) | The OpenRouter key. The older name `OpenRouter_APIkey` is still read as a fallback |
+| `OPENROUTER_JSON_MODE` | `true` | Sends `response_format` `json_object` |
+| `OPENROUTER_SITE_URL`, `OPENROUTER_APP_TITLE` | empty | Optional attribution headers |
+
+The key is kept only in git-ignored `.env` files and in the cloud secret store. Templates (`.env.example`) hold blank values.
+
+## 10. Strategy brief refinement variables (2026-12-11, D-060 to D-065)
+
+Read by `strategy_svc` only. Design: `doc/data/strategy_brief_refinement_v1.md` section 9.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `STRATEGY_PLAYBOOK_FILE` | `platform_svc/doc/Media_Strategy_and_Optimization_Playbook_v2.pptx` | Whole playbook given to the model (`.pptx`, `.md` or `.txt`) |
+| `STRATEGY_MEMORY_FILE` | `strategy_svc/data/historical_memory_v1.xlsx` | Historical memory table (sheet `historical_memory`) |
+| `STRATEGY_MEMORY_MAX_ROWS` | `15` | Most memory rows placed in one prompt |
+| `STRATEGY_CHANNELS` | `search,social,programmatic` | Matrix rows |
+| `STRATEGY_FUNNEL_STAGES` | `awareness,consideration,conversion` | Matrix columns |
+| `STRATEGY_LINES_PER_IO` | `2` | Line items per insertion order |
+| `LLM_TIMEOUT_SECONDS` | `180` (strategy `.env`) | One full plan answer takes one to two minutes |
+| `LLM_MAX_OUTPUT_TOKENS` | `16000` (strategy `.env`) | Room for the full plan body |
+
+`CHANNEL_MIX_PRIORS_FILE` is no longer read by the strategy pipeline (the playbook and memory replace the priors).

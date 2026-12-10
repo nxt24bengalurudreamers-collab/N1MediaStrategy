@@ -15,7 +15,9 @@ function isAccepted(fileName, accepts) {
   return accepts.some((ext) => lower.endsWith(ext));
 }
 
-export default function UploadPanel({ useCases, loadError, starting, disabled, error, onRun }) {
+// Strategy: choose a use case, upload a brief file, run.
+// Optimization (folderMode): choose a campaign, select its folder on the server, run. No file is uploaded.
+export default function UploadPanel({ useCases, loadError, starting, disabled, error, onRun, folderMode = false }) {
   const ids = { useCase: useId(), file: useId() };
   const [useCaseId, setUseCaseId] = useState('');
   const [file, setFile] = useState(null);
@@ -28,7 +30,12 @@ export default function UploadPanel({ useCases, loadError, starting, disabled, e
   async function handleSubmit(event) {
     event.preventDefault();
     setLocalError(null);
-    if (!selected || !file) return;
+    if (!selected) return;
+    if (folderMode) {
+      await onRun(selected, null);
+      return;
+    }
+    if (!file) return;
     if (!isAccepted(file.name, accepts)) {
       setLocalError(new ApiError('FILE_TYPE_NOT_ALLOWED', `This use case accepts ${accepts.join(', ')} files.`));
       return;
@@ -43,11 +50,11 @@ export default function UploadPanel({ useCases, loadError, starting, disabled, e
 
   return (
     <section className="panel upload-box" aria-labelledby="upload-title">
-      <h2 id="upload-title">Upload</h2>
+      <h2 id="upload-title">{folderMode ? 'Campaign folder' : 'Upload'}</h2>
       {loadError && <ErrorAlert error={loadError} title="Could not load use cases" />}
       <form className="upload-form" onSubmit={handleSubmit}>
         <div className="field">
-          <label htmlFor={ids.useCase}>Use case</label>
+          <label htmlFor={ids.useCase}>{folderMode ? 'Campaign' : 'Use case'}</label>
           <select
             id={ids.useCase}
             value={useCaseId}
@@ -62,27 +69,38 @@ export default function UploadPanel({ useCases, loadError, starting, disabled, e
             ))}
           </select>
         </div>
-        <div className="field">
-          <label htmlFor={ids.file}>File</label>
-          <input
-            id={ids.file}
-            type="file"
-            accept={accepts.join(',')}
-            disabled={disabled || !selected}
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          />
-          <span className="hint">{selected ? `Accepted: ${accepts.join(', ')}` : 'Choose a use case first.'}</span>
-        </div>
-        <button type="submit" className="btn" disabled={disabled || !selected || !file}>
-          Upload and run
+        {folderMode ? (
+          <p className="hint">
+            The campaign folder holds the media brief and every CSV file. The server reads them; nothing is uploaded.
+            Files with personal data are left out and listed in the run.
+          </p>
+        ) : (
+          <div className="field">
+            <label htmlFor={ids.file}>File</label>
+            <input
+              id={ids.file}
+              type="file"
+              accept={accepts.join(',')}
+              disabled={disabled || !selected}
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            />
+            <span className="hint">{selected ? `Accepted: ${accepts.join(', ')}` : 'Choose a use case first.'}</span>
+          </div>
+        )}
+        <button
+          type="submit"
+          className="btn"
+          disabled={disabled || !selected || (!folderMode && !file)}
+        >
+          {folderMode ? 'Select folder and run' : 'Upload and run'}
         </button>
       </form>
       {starting && (
         <p className="status-line" role="status">
-          Uploading the file and starting the run...
+          {folderMode ? 'Selecting the campaign folder and starting the run...' : 'Uploading the file and starting the run...'}
         </p>
       )}
-      {!starting && disabled && <p className="hint">A run is active. You can upload again when it finishes.</p>}
+      {!starting && disabled && <p className="hint">A run is active. You can start another when it finishes.</p>}
       <ErrorAlert error={localError || error} />
     </section>
   );

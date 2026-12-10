@@ -6,6 +6,7 @@ database at every change so the UI can poll it.
 """
 from __future__ import annotations
 
+from platform_svc.services.trace import add_link
 import hashlib
 import json
 import threading
@@ -315,7 +316,7 @@ def build_router(service: str, stage_names: list[tuple[str, str]], pipeline: Pip
         if upload["use_case_id"] != body.use_case_id:
             raise ApiError(422, "VALIDATION_FAILED", "upload was made for a different use case")
         case = get_use_case(settings, env, body.use_case_id, service)
-        if upload["pii_status"] != "clean":
+        if upload["pii_status"] not in ("clean", "files_excluded"):
             raise ApiError(422, "PII_BLOCKED", "upload was blocked by the PII scan")
         run_id, trace_id = new_id("run"), new_id("trc")
         stages = initial_stages(stage_names)
@@ -331,6 +332,7 @@ def build_router(service: str, stage_names: list[tuple[str, str]], pipeline: Pip
                  "tr": trace_id, "fb": False, "st": json.dumps(stages), "pj": json.dumps(params, default=str),
                  "by": principal.user_id, "t": now_iso()})
         run = _run_for(engine, run_id, env)
+        add_link(engine, run_id, env, "run", run_id, "uses_input", "upload", body.upload_id, principal.user_id)
         ctx = ctx_for(run, principal, request)
         ctx.audit("run_started", "run", run_id, {"use_case_id": body.use_case_id, "upload_id": body.upload_id})
         launch(ctx, case, pipeline)
@@ -397,11 +399,12 @@ def build_router(service: str, stage_names: list[tuple[str, str]], pipeline: Pip
         history.reverse()
         current = ctx.load_version(ctx.current_version())
         user_id = principal.user_id
+        user_msg_id = new_id("msg")
         now = now_iso()
         execute(engine, "INSERT INTO chat_messages (message_id, run_id, environment_id, role, content, layers_json, "
                         "plan_version, regenerated, created_by, created_at) VALUES (:id, :r, :e, 'user', :c, NULL, "
                         ":pv, :rg, :by, :t)",
-                {"id": new_id("msg"), "r": run_id, "e": run["environment_id"], "c": body.message,
+                {"id": user_msg_id, "r": run_id, "e": run["environment_id"], "c": body.message,
                  "pv": ctx.current_version(), "rg": False, "by": user_id, "t": now})
         result = chat_handler(ctx, case, body.message, history, current)
         assistant_id = new_id("msg")
@@ -411,6 +414,17 @@ def build_router(service: str, stage_names: list[tuple[str, str]], pipeline: Pip
                 {"id": assistant_id, "r": run_id, "e": run["environment_id"], "c": result["reply"],
                  "lj": json.dumps(result["layers"], ensure_ascii=False), "pv": result["plan_version"],
                  "rg": bool(result["regenerated"]), "by": user_id, "t": now_iso()})
+        conversation_id = f"conv-{run_id}"
+        env_id = run["environment_id"]
+        add_link(engine, run_id, env_id, "chat_message", user_msg_id, "replied_to", "chat_message", assistant_id, user_id)
+        add_link(engine, run_id, env_id, "conversation", conversation_id, "replied_with", "chat_message", assistant_id, user_id)
+        for call_id in result.get("llm_call_ids", []):
+            add_link(engine, run_id, env_id, "chat_message", assistant_id, "answered_by", "llm_call", call_id, user_id)
+        if result["regenerated"]:
+            new_version = ctx.version_row(result["plan_version"])
+            if new_version:
+                add_link(engine, run_id, env_id, "chat_message", assistant_id, "created_version", "plan_version",
+                         new_version["plan_version_id"], user_id)
         ctx.audit("chat_turn", "run", run_id, {"regenerated": result["regenerated"],
                                                "plan_version": result["plan_version"],
                                                "message_chars": len(body.message)})
@@ -467,6 +481,8 @@ def build_router(service: str, stage_names: list[tuple[str, str]], pipeline: Pip
         ctx.audit("plan_approved", "approval", approval_id, {"plan_version": body.plan_version,
                                                              "plan_sha256": version_row["plan_sha256"]})
         ctx.audit("export_created", "run", run_id, {"file": f"final_plan_{run_id}.xlsx"})
+        add_link(engine, run_id, run["environment_id"], "plan_version", version_row["plan_version_id"], "approved_as", "approval", approval_id, principal.user_id)
+        add_link(engine, run_id, run["environment_id"], "approval", approval_id, "exported_as", "export", f"final_plan_{run_id}.xlsx", principal.user_id)
         file_name = f"{service}_final_plan_{run_id}.xlsx"
         return {"approval_id": approval_id, "plan_version": body.plan_version,
                 "export": {"file_name": file_name, "download_url": f"/api/{service}/v1/runs/{run_id}/export"}}

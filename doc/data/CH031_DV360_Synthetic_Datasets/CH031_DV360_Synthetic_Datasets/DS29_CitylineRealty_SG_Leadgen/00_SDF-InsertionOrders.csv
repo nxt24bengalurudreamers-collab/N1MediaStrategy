@@ -1,3 +1,0 @@
-Io Id,Campaign Id,Name,Timestamp,Status,Io Type,Pacing,Pacing Rate,Pacing Amount,Frequency Enabled,Frequency Exposures,Frequency Period,Frequency Amount,Kpi Type,Kpi Value,Budget Type,Budget Segments,Auto Budget Allocation,Billable Outcome
-77291424,59217639,CLR_SG_PR_Prospecting_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,142.0,Amount,(154000.00; 11/05/2026; 12/05/2026; ; ;);,FALSE,Impression
-33000714,59217639,CLR_SG_PF_Performance_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,33.2,Amount,(51300.00; 11/05/2026; 12/05/2026; ; ;);,FALSE,Impression

@@ -1,6 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-02 00:05:00 UTC,Insertion Order,43292215,TCO_UK_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-02 00:05:00 UTC,Insertion Order,16161434,TCO_UK_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-23 09:12:00 UTC,Insertion Order,43292215,TCO_UK_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-24 14:40:00 UTC,Creative,812553350,TCO_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=tco,...?utm_campaign=tco&utm_content=v1,adops.r@agency.example
-2026-11-26 08:30:00 UTC,Line Item,582789601,TCO_UK_PR_Prospecting_Display_InMarket,Inventory Source Targeting - Include,Selected exchanges (7),Selected exchanges (8): + BlueReef Exchange,trader.m@agency.example

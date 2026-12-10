@@ -1,7 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-07 00:05:00 UTC,Insertion Order,57992774,NLV_DE_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-07 00:05:00 UTC,Insertion Order,35492939,NLV_DE_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-18 09:12:00 UTC,Insertion Order,57992774,NLV_DE_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-19 14:40:00 UTC,Creative,660997249,NLV_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=nlv,...?utm_campaign=nlv&utm_content=v1,adops.r@agency.example
-2026-11-20 08:30:00 UTC,Line Item,979122825,NLV_DE_PR_Prospecting_Display_InMarket,Geography Targeting - Include,All regions,Nordrhein-Westfalen; Bayern,trader.m@agency.example
-2026-11-20 08:30:00 UTC,Line Item,979122825,NLV_DE_PR_Prospecting_Display_InMarket,Audience Targeting - Include,In-market (category),In-market (category) AND 1P high-intent list,trader.m@agency.example

@@ -1,5 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-07 00:05:00 UTC,Insertion Order,32923509,LMA_FR_CN_Consideration_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-07 00:05:00 UTC,Insertion Order,31204269,LMA_FR_VD_VideoSupport_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-28 09:12:00 UTC,Insertion Order,32923509,LMA_FR_CN_Consideration_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-29 14:40:00 UTC,Creative,742258935,LMA_NAT_Article_1200x627_v1,Click-through URL,...?utm_campaign=lma,...?utm_campaign=lma&utm_content=v1,adops.r@agency.example

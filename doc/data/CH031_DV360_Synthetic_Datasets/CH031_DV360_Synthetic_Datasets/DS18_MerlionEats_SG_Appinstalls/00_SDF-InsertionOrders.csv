@@ -1,3 +1,0 @@
-Io Id,Campaign Id,Name,Timestamp,Status,Io Type,Pacing,Pacing Rate,Pacing Amount,Frequency Enabled,Frequency Exposures,Frequency Period,Frequency Amount,Kpi Type,Kpi Value,Budget Type,Budget Segments,Auto Budget Allocation,Billable Outcome
-65073328,45233122,MLE_SG_AI_AppInstalls_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,9.07,Amount,(134600.00; 11/08/2026; 12/07/2026; ; ;);,FALSE,Impression
-67014169,45233122,MLE_SG_VD_VideoSupport_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPV,0.0314,Amount,(45600.00; 11/08/2026; 12/07/2026; ; ;);,FALSE,Impression

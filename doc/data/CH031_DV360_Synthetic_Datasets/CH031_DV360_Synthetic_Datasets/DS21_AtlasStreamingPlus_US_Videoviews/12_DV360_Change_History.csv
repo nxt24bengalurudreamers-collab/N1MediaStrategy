@@ -1,6 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-06 00:05:00 UTC,Insertion Order,87301230,ATS_US_VV_VideoViews_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-06 00:05:00 UTC,Insertion Order,25195992,ATS_US_CT_ConnectedTV_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-16 08:30:00 UTC,Line Item,767656219,ATS_US_CT_CTV_Premium_PG,Inventory Source Targeting - Include,Open auction + deals,Deals only,trader.m@agency.example
-2026-11-17 09:12:00 UTC,Insertion Order,87301230,ATS_US_VV_VideoViews_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-18 14:40:00 UTC,Creative,785215828,ATS_YT_30sHero_1920x1080_v1,Click-through URL,...?utm_campaign=ats,...?utm_campaign=ats&utm_content=v1,adops.r@agency.example

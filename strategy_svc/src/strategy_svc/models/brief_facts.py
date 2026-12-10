@@ -1,7 +1,6 @@
-"""Brief facts snapshot for one strategy run (the strategy_brief_facts row; decision D-033).
+"""Brief facts snapshot for one strategy run (the strategy_brief_facts row; decision D-033, D-060).
 
-Holds the summary columns that are stored for the run, plus the whole parsed brief as JSON-safe data (dates as ISO
-text). The pipeline and the chat both read the brief through this object. Pure data: no I/O.
+Summary columns of the brief profile read by code, plus the profile and the sheet summary as JSON. Pure data: no I/O.
 """
 from __future__ import annotations
 
@@ -13,7 +12,6 @@ from dataclasses import dataclass
 class BriefFacts:
     run_id: str
     environment_id: str
-    dataset_id: str | None
     advertiser: str
     market: str
     currency: str
@@ -21,19 +19,20 @@ class BriefFacts:
     total_budget: float
     io_count: int
     line_item_count: int
-    brief: dict
+    facts: dict
 
     @classmethod
-    def from_brief(cls, brief: dict, run_id: str, environment_id: str) -> "BriefFacts":
-        safe = json.loads(json.dumps(brief, default=str))
-        return cls(run_id=run_id, environment_id=environment_id, dataset_id=safe.get("dataset_id"),
-                   advertiser=safe["advertiser"], market=safe["market"], currency=safe["currency"],
-                   objective=safe["objective"], total_budget=safe["total_budget"], io_count=len(safe["ios"]),
-                   line_item_count=len(safe["line_items"]), brief=safe)
+    def from_profile(cls, profile: dict, sheets: list[dict], run_id: str, environment_id: str, io_count: int,
+                     lines_per_io: int) -> "BriefFacts":
+        return cls(run_id=run_id, environment_id=environment_id, advertiser=str(profile.get("brand") or ""),
+                   market=str(profile.get("market") or ""), currency=str(profile.get("currency") or ""),
+                   objective=str(profile.get("objective") or ""), total_budget=float(profile.get("total_budget") or 0),
+                   io_count=io_count, line_item_count=io_count * lines_per_io,
+                   facts={"profile": profile, "sheets": sheets})
 
     def to_row(self, created_at: str) -> dict:
-        return {"run_id": self.run_id, "environment_id": self.environment_id, "dataset_id": self.dataset_id,
+        return {"run_id": self.run_id, "environment_id": self.environment_id, "dataset_id": None,
                 "advertiser": self.advertiser, "market": self.market, "currency": self.currency,
                 "objective": self.objective, "total_budget": self.total_budget, "io_count": self.io_count,
                 "line_item_count": self.line_item_count,
-                "facts_json": json.dumps(self.brief, ensure_ascii=False, default=str), "created_at": created_at}
+                "facts_json": json.dumps(self.facts, ensure_ascii=False, default=str), "created_at": created_at}

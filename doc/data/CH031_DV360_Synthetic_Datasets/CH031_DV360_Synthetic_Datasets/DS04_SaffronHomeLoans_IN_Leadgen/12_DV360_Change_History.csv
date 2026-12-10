@@ -1,7 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-11 00:05:00 UTC,Insertion Order,55265167,SHL_IN_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-11 00:05:00 UTC,Insertion Order,33346661,SHL_IN_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-11 06:05:00 UTC,Line Item,181074770,SHL_IN_PR_Prospecting_Display_InMarket,Geography Targeting - Include,All regions,Maharashtra; Karnataka,trader.m@agency.example
-2026-11-11 06:05:00 UTC,Line Item,181074770,SHL_IN_PR_Prospecting_Display_InMarket,Audience Targeting - Include,In-market (category),In-market (category) AND 1P high-intent list,trader.m@agency.example
-2026-11-12 09:12:00 UTC,Insertion Order,55265167,SHL_IN_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-13 14:40:00 UTC,Creative,678882606,SHL_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=shl,...?utm_campaign=shl&utm_content=v1,adops.r@agency.example

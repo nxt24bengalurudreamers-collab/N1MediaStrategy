@@ -63,7 +63,7 @@ def test_openrouter_request_shape(monkeypatch):
     assert seen["body"]["model"] == "vendor/model-test"
     assert seen["body"]["messages"][0] == {"role": "system", "content": "SYS"}
     assert seen["body"]["temperature"] == 0
-    assert "response_format" not in seen["body"]
+    assert seen["body"]["response_format"] == {"type": "json_object"}  # JSON mode is the default
     assert usage == {"input_tokens": 7, "output_tokens": 2, "served_model": "vendor/model-test-served"}
 
 

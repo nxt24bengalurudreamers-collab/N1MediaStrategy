@@ -1,3 +1,0 @@
-Io Id,Campaign Id,Name,Timestamp,Status,Io Type,Pacing,Pacing Rate,Pacing Amount,Frequency Enabled,Frequency Exposures,Frequency Period,Frequency Amount,Kpi Type,Kpi Value,Budget Type,Budget Segments,Auto Budget Allocation,Billable Outcome
-94005797,69158323,HKE_JP_PR_Prospecting_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,20700.0,Amount,(20980000.00; 11/08/2026; 12/07/2026; ; ;);,FALSE,Impression
-73765197,69158323,HKE_JP_PF_Performance_Nov26,2026-12-08T05:59:00Z,Active,standard,Flight,Even,,TRUE,10,Weeks,1,CPA,4420.0,Amount,(19480000.00; 11/08/2026; 12/07/2026; ; ;);,FALSE,Impression

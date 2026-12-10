@@ -22,8 +22,8 @@ Suggested additions,Suggestions for a comprehensive product with version and rat
 Recommendation lifecycle diagram,"Draw.io state flow for draft, pending approval, approved, rejected, applied manually, pushback states",doc/governance/recommendation_lifecycle.drawio
 Decision log,Numbered decisions D-001 to D-019 with status and links to detail,doc/decisions/decision_log.md
 Domain expert questions,"CSV of questions for domain people, priority, owner and answer column",doc/questions/domain_expert_questions.csv
-Strategy run flow (V1 demo),"UC-1 V1 steps per UI action, API route, handler, writes and reads; gates, error exits and background state",doc/flowDetails/strategy_run_flow.md
-Strategy run flow diagram (V1),"Draw.io flowchart of the V1 strategy run: upload, PII gate, background pipeline, LLM provider branch, validation, chat, approval, Excel",doc/flowDetails/strategy_run_flow.drawio
+Strategy run flow (V1.2 brief refinement),"UC-1 steps per UI action, API route, handler, writes and reads: Excel extract, playbook and memory, LLM, code checks, chat, approval, N+2 sheet Excel; gates and error exits",doc/flowDetails/strategy_run_flow.md
+Strategy run flow diagram (V1.2),"Draw.io flowchart of the strategy run: upload, PII gate, extract, budget gate, playbook and memory fetch, LLM provider branch, repair retry, budget checks, chat, approval, Excel",doc/flowDetails/strategy_run_flow.drawio
 Optimization run flow (V1 demo),"UC-2 V1 steps per UI action, API route, handler, writes and reads; analysis rules (pacing, KPI index, quadrant), gates, error exits",doc/flowDetails/optimization_run_flow.md
 Optimization run flow diagram (V1),"Draw.io flowchart of the V1 optimization run: daily file, pivots, analysis, LLM provider branch, step-size and tracking gates, chat, approval, Excel, external apply",doc/flowDetails/optimization_run_flow.drawio
 Feedback loop flow,"Rating, triage, change, regression and release loop for SME feedback",doc/flowDetails/feedback_loop_flow.md
@@ -50,3 +50,6 @@ Plan JSON contract v1,"Strategy and optimization plan document: who writes each 
 LLM adapter selection and failover,"Flow for the LLM call: adapter chosen from LLM_PROVIDER, retries and back-off, fallback labelled fallback=true, error exits; OpenRouter planned",doc/flowDetails/llm_adapter_failover_flow.md
 Database and container images,"Database name by version (media_engine_v1, media_engine_v2), setup script and migration rules; Dockerfiles, build context and entrypoint for the four images; gaps G-HEALTH-1 and others",doc/deployment/13_database_and_container_images.md
 LLM adapter selection and failover diagram,"Draw.io flowchart of adapter selection from environment, retries, fallback and failure exits (Bedrock, Dentsu gateway, Vertex AI, OpenRouter, mock)",doc/flowDetails/llm_adapter_failover_flow.drawio
+Optimization campaign folder design,"Campaign folder input, brute-force KPI table and balanced view, insertion-order proposal and checks, traceability by ID (tables and relations)",doc/data/optimization_campaign_folder_v1.md
+Strategy brief refinement design,"Excel brief extractor (DataFrame per sheet), brief profile, whole playbook, historical memory table (50 synthetic campaigns, domain fetch), strategy_plan.v2 contract (3x3 matrix, 15 justifications, 2 line items per IO, cell changes), output workbook N+2 sheets, checks, config",doc/data/strategy_brief_refinement_v1.md
+Progress note 2026-12-11,"Strategy service rebuilt for media brief refinement: what was built, tested, and what is open",doc/progress/2026-12-11_progress.md

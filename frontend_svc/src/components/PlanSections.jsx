@@ -6,12 +6,6 @@ import Stat from './Stat.jsx';
 
 const dec2 = (v) => formatNumber(v, 2);
 
-const CHANNEL_COLUMNS = [
-  textCol('channel', 'Channel', ['channel', 'name', 'label']),
-  numCol('share', 'Share', ['share_pct', 'share'], formatPercent),
-  numCol('allocated', 'Allocated', ['allocated', 'amount']),
-];
-
 const LINE_ITEM_COLUMNS = [
   textCol('name', 'Line item', ['name', 'label', 'line_item_id']),
   textCol('channel', 'Channel', ['channel']),
@@ -87,25 +81,6 @@ function InsertionOrders({ orders }) {
   ));
 }
 
-export function StrategySections({ plan }) {
-  return (
-    <>
-      <section className="plan-section" aria-labelledby="channel-title">
-        <h3 id="channel-title">
-          Channel split <LayerBadge layer="proposed" />
-        </h3>
-        <DataTable columns={CHANNEL_COLUMNS} rows={plan.channel_split ?? []} empty="No channel split returned." />
-      </section>
-      <section className="plan-section" aria-labelledby="io-title">
-        <h3 id="io-title">
-          Insertion orders <LayerBadge layer="proposed" />
-        </h3>
-        <InsertionOrders orders={plan.insertion_orders ?? []} />
-      </section>
-    </>
-  );
-}
-
 function HorizonBlock({ horizon }) {
   if (horizon === null || horizon === undefined) return null;
   if (typeof horizon !== 'object') {
@@ -135,6 +110,7 @@ function HorizonBlock({ horizon }) {
 export function OptimizationSections({ plan }) {
   return (
     <>
+      <InsertionOrders orders={plan.insertion_orders ?? []} />
       <section className="plan-section" aria-labelledby="diagnosis-title">
         <h3 id="diagnosis-title">Diagnosis</h3>
         <DataTable columns={DIAGNOSIS_COLUMNS} rows={plan.diagnosis ?? []} empty="No diagnosis rows returned." />

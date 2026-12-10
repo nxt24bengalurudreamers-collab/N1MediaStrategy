@@ -1,7 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-07 00:05:00 UTC,Insertion Order,71624473,CCT_AU_PR_Prospecting_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-07 00:05:00 UTC,Insertion Order,60978462,CCT_AU_PF_Performance_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-28 09:12:00 UTC,Insertion Order,71624473,CCT_AU_PR_Prospecting_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-29 14:40:00 UTC,Creative,503582981,CCT_PROS_Hero_300x250_v1,Click-through URL,...?utm_campaign=cct,...?utm_campaign=cct&utm_content=v1,adops.r@agency.example
-2026-11-30 08:30:00 UTC,Line Item,454247556,CCT_AU_PR_Prospecting_Display_InMarket,Pacing Rate,Even,ASAP,trader.m@agency.example
-2026-11-30 08:30:00 UTC,Line Item,454247556,CCT_AU_PR_Prospecting_Display_InMarket,Bid Strategy Value,1.00x,1.40x,trader.m@agency.example

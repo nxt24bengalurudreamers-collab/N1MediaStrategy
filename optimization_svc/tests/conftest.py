@@ -26,6 +26,7 @@ THRESHOLD_ENV = ("DEFAULT_WINDOW_DAYS", "DEFAULT_HORIZON_DAYS", "MAX_STEP_SIZE_P
                  "PACING_BAND_HIGH_PCT", "KPI_GOOD_INDEX", "TRACKING_BREAK_MIN_CLICKS", "KPI_DEFINITIONS_FILE")
 for _name in THRESHOLD_ENV:
     os.environ.pop(_name, None)
+os.environ.setdefault("CAMPAIGN_FOLDERS_ROOT", str(ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"))
 configure()
 prepare()
 
@@ -35,7 +36,7 @@ from optimization_svc.ingest.daily_file import parse_daily  # noqa: E402
 from platform_svc.services.brief import parse_brief  # noqa: E402
 from platform_svc.common.settings import Settings  # noqa: E402
 
-DATA_ROOT = ROOT / "doc/data/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"
+DATA_ROOT = Path(os.environ.get("CAMPAIGN_FOLDERS_ROOT", ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"))
 FIXTURES_DIR = ROOT / "optimization_svc/fixtures"
 DS01_USE_CASE = "optimization_ds01_northwind_us_awareness"
 DS02_USE_CASE = "optimization_ds02_lumora_uk_conversion"
@@ -44,7 +45,7 @@ DS02_USE_CASE = "optimization_ds02_lumora_uk_conversion"
 @pytest.fixture(scope="session")
 def pack_root() -> Path:
     if not DATA_ROOT.exists():
-        pytest.skip("the CH031 dataset pack is not in doc/data; dataset tests are skipped")
+        pytest.skip("the CH031 campaign folders are not on this machine; dataset tests are skipped")
     return DATA_ROOT
 
 

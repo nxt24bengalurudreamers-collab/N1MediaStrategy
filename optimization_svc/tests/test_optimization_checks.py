@@ -1,4 +1,5 @@
-"""Code checks on a plan: grounding, tracking first, step size (G-10), budget, and warnings (services/checks.py)."""
+"""Code checks on a plan: grounding, tracking first, step size (G-10), budget, insertion-order totals, warnings
+(services/checks.py). Plans here are built with a matching insertion-order block unless a test says otherwise."""
 from __future__ import annotations
 
 from optimization_svc.services.checks import checks
@@ -9,9 +10,13 @@ def action(action_id: str, line: str, action_type: str = "shift_budget", change:
     return {"action_id": action_id, "line_item_id": line, "action_type": action_type, "change_pct": change}
 
 
-def plan(actions: list[dict], allocated: float, analysis_days: int = 15, guardrails: list[dict] | None = None) -> dict:
+def plan(actions: list[dict], allocated: float, analysis_days: int = 15, guardrails: list[dict] | None = None,
+         insertion_orders="auto") -> dict:
+    if insertion_orders == "auto":
+        lines = [{"line_item_id": a["line_item_id"], "budget": allocated / len(actions)} for a in actions]
+        insertion_orders = [{"io_id": "IO-1", "budget": allocated, "line_items": lines}] if actions else []
     return {"actions": actions, "budget": {"allocated": allocated}, "guardrails": guardrails or [],
-            "optimization_window": {"analysis_days": analysis_days}}
+            "optimization_window": {"analysis_days": analysis_days}, "insertion_orders": insertion_orders}
 
 
 ANALYSIS = {
@@ -93,3 +98,28 @@ def test_analysis_warnings_are_carried_into_the_result():
     analysis = {**ANALYSIS, "warnings": ["line Z is not in the reference brief; pacing and KPI not evaluated"]}
     _, warnings, _ = checks(plan([action("ACT-01", "L1")], 500.0), analysis, Settings())
     assert warnings[0].startswith("line Z")
+
+
+def test_a_plan_without_insertion_orders_is_not_grounded():
+    blocking, _, grounding_ok = checks(plan([action("ACT-01", "L1")], 500.0, insertion_orders=None), ANALYSIS,
+                                       Settings())
+    assert blocking[0] == "GROUNDING_FAILED" and "insertion orders" in blocking[1]
+    assert grounding_ok is False
+
+
+def test_insertion_order_line_outside_the_brief_fails_but_a_new_line_is_allowed():
+    ios = [{"io_id": "IO-1", "budget": 500.0, "line_items": [{"line_item_id": "NEW-9", "budget": 500.0}]}]
+    blocking, _, _ = checks(plan([action("ACT-01", "L1")], 500.0, insertion_orders=ios), ANALYSIS, Settings())
+    assert blocking[0] == "GROUNDING_FAILED" and "NEW-9" in blocking[1]
+    ios[0]["line_items"][0]["line_item_id"] = "PROP-1"
+    allowed, _, _ = checks(plan([action("ACT-01", "L1")], 500.0, insertion_orders=ios), ANALYSIS, Settings())
+    assert allowed is None
+
+
+def test_insertion_order_budget_must_add_to_its_lines_and_to_the_horizon_total():
+    ios = [{"io_id": "IO-1", "budget": 480.0, "line_items": [{"line_item_id": "L1", "budget": 500.0}]}]
+    blocking, _, _ = checks(plan([action("ACT-01", "L1")], 500.0, insertion_orders=ios), ANALYSIS, Settings())
+    assert blocking[0] == "GROUNDING_FAILED" and "does not add to its line items" in blocking[1]
+    ios = [{"io_id": "IO-1", "budget": 400.0, "line_items": [{"line_item_id": "L1", "budget": 400.0}]}]
+    blocking, _, _ = checks(plan([action("ACT-01", "L1")], 500.0, insertion_orders=ios), ANALYSIS, Settings())
+    assert blocking[0] == "GROUNDING_FAILED" and "must add to the horizon total" in blocking[1]

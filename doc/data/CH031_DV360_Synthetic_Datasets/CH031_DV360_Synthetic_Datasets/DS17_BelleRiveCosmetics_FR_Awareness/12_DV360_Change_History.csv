@@ -1,7 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-05 00:05:00 UTC,Insertion Order,89565098,BRC_FR_UF_UpperFunnelReach_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-05 00:05:00 UTC,Insertion Order,40498568,BRC_FR_RX_ReachExtension_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-16 09:12:00 UTC,Insertion Order,89565098,BRC_FR_UF_UpperFunnelReach_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-17 14:40:00 UTC,Creative,738840564,BRC_CTV_30sTV_1920x1080_v1,Click-through URL,...?utm_campaign=brc,...?utm_campaign=brc&utm_content=v1,adops.r@agency.example
-2026-11-19 08:30:00 UTC,Line Item,919667709,BRC_FR_RX_Prospecting_Display_InMarket,Pacing Rate,Even,ASAP,trader.m@agency.example
-2026-11-19 08:30:00 UTC,Line Item,919667709,BRC_FR_RX_Prospecting_Display_InMarket,Bid Strategy Value,1.00x,1.40x,trader.m@agency.example

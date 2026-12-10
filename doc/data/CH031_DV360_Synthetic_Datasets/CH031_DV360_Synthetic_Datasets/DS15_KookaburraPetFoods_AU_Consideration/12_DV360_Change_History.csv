@@ -1,5 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-10 00:05:00 UTC,Insertion Order,26053197,KPF_AU_CN_Consideration_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-10 00:05:00 UTC,Insertion Order,29078062,KPF_AU_VD_VideoSupport_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-21 09:12:00 UTC,Insertion Order,26053197,KPF_AU_CN_Consideration_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-22 14:40:00 UTC,Creative,768889867,KPF_NAT_Article_1200x627_v1,Click-through URL,...?utm_campaign=kpf,...?utm_campaign=kpf&utm_content=v1,adops.r@agency.example

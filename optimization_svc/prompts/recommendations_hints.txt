@@ -1,0 +1,23 @@
+recommendations = {
+    "High": [
+        "Increase budget by 20–30% for top-performing ASC campaigns.",
+        "Duplicate winning creatives with small variations for scaling.",
+        "Expand lookalike audiences using high-value converters.",
+        "Enable broader placements or Advantage+ placements for reach.",
+        "Raise frequency cap moderately to sustain performance.",
+    ],
+    "Medium": [
+        "Run A/B tests on creatives, headlines, and CTAs to lift CTR.",
+        "Refine audience targeting or test narrower segments.",
+        "Optimize bidding strategy to balance ROAS and CPA.",
+        "Refresh creative assets to improve engagement and relevance.",
+        "Reallocate budget within this cluster based on subcampaign efficiency.",
+    ],
+    "Low": [
+        "Pause ASC campaigns with zero or minimal conversions.",
+        "Reassess audience targeting and exclude non-performing segments.",
+        "Lower bids to control CPA and CPC escalation.",
+        "Test new creatives or messaging angles for better engagement.",
+        "Shift budget to high-performing BAU campaigns with better CPA.",
+    ],
+}

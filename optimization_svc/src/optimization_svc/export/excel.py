@@ -1,7 +1,26 @@
-"""Final optimization plan as Excel (decision D-038)."""
+"""Final optimization plan as Excel (decision D-038). The first two sheets are the insertion orders and line items
+of the approved proposal (doc/data/optimization_campaign_folder_v1.md section 5)."""
 from __future__ import annotations
 
 from platform_svc.services.plan_export import build_workbook
+
+
+def _insertion_order_sheets(plan: dict) -> list[dict]:
+    orders = plan.get("insertion_orders") or []
+    io_rows = [[io["io_id"], io["name"], io["budget"], io["pacing"], io["status"]] for io in orders]
+    line_headers = ["IO ID", "Line item ID", "Line item", "Channel", "Platform", "Type", "Budget (horizon)", "Status",
+                    "KPI", "KPI target", "KPI direction", "Frequency cap per week", "Start", "End", "Basis"]
+    line_rows = [[io["io_id"], li["line_item_id"], li["name"], li["channel"], li["platform"], li["type"], li["budget"],
+                  li["status"], li["kpi"]["name"], li["kpi"]["target"], li["kpi"]["direction"],
+                  li["frequency_cap_per_week"], li["start_date"], li["end_date"], li["basis"]]
+                 for io in orders for li in io["line_items"]]
+    return [
+        {"name": "Insertion orders", "title": "Insertion orders (proposed for the next window)",
+         "blocks": [{"headers": ["IO ID", "Insertion order", "IO budget", "Pacing", "Status"],
+                     "rows": io_rows or [["none", "", "", "", ""]]}]},
+        {"name": "Line items", "title": "Line items (proposed for the next window)",
+         "blocks": [{"headers": line_headers, "rows": line_rows or [["none"] + [""] * (len(line_headers) - 1)]}]},
+    ]
 
 
 def _layers_sheet(plan: dict) -> dict:
@@ -11,10 +30,10 @@ def _layers_sheet(plan: dict) -> dict:
                      for c in plan["layers"]["analysed"]["calculations"]]
     justified = plan["layers"]["justified"]
     return {"name": "Four layers", "title": "Four layers: observed, analysed, proposed, justified", "blocks": [
-        {"heading": "1. Observed (from the daily file and the reference brief)",
+        {"heading": "1. Observed (from the campaign folder files and the brief)",
          "headers": ["Id", "Label", "Value", "Unit", "Source"], "rows": observed_rows},
-        {"heading": "2. Analysed (calculations made by code)",
-         "headers": ["Id", "Label", "Formula", "Value", "Inputs"], "rows": analysed_rows},
+        {"heading": "2. Analysed (calculations made by code, including the KPI totals)",
+         "headers": ["Id", "Label", "Formula", "Value", "Inputs (KPI row ids)"], "rows": analysed_rows},
         {"heading": "3. Proposed",
          "headers": ["Item", "Text"],
          "rows": [["Summary", plan["layers"]["proposed"]["summary"]]]
@@ -41,17 +60,17 @@ def build_optimization_xlsx(plan: dict, meta: dict) -> bytes:
         ["Analysis window", f"{window['analysis_start']} to {window['analysis_end']} ({window['analysis_days']} days)"],
         ["Horizon (proposed)", f"{window['horizon_start']} to {window['horizon_end']} ({window['horizon_days']} days)"],
         ["Campaign budget total", budget["total"]], ["Currency", budget["currency"]],
-        ["Horizon allocated (sum of actions)", budget["allocated"]],
+        ["Horizon allocated (insertion orders and line items)", budget["allocated"]],
         ["Unallocated of the remaining budget", budget["unallocated"]],
         ["Quadrant counts", ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))],
         ["Plan version", plan["plan_meta"]["version"]],
         ["Provider", f"{plan['plan_meta']['provider']['name']} ({plan['plan_meta']['provider']['model']})"],
         ["Fallback used", "yes" if plan["plan_meta"]["provider"]["fallback"] else "no"],
-        ["Source file", plan["plan_meta"]["source_upload"]["filename"]],
-        ["Source sha256", plan["plan_meta"]["source_upload"]["sha256"]],
+        ["Campaign folder", plan["plan_meta"]["source_upload"]["filename"]],
+        ["Manifest sha256", plan["plan_meta"]["source_upload"]["sha256"]],
         ["Projections", "Assumption-based. Not observed performance (see Projections sheet)."],
     ]
-    sheets = [
+    sheets = _insertion_order_sheets(plan) + [
         {"name": "Summary", "title": "Optimization plan (proposal, approved by a human)",
          "blocks": [{"headers": ["Field", "Value"], "rows": summary_rows},
                     {"heading": "Highlights", "headers": ["#", "Highlight"],
@@ -66,11 +85,6 @@ def build_optimization_xlsx(plan: dict, meta: dict) -> bytes:
          "blocks": [{"headers": ["Action", "Line item ID", "Type", "Quadrant", "From", "To", "Change %", "Rationale"],
                      "rows": [[a["action_id"], a["line_item_id"], a["action_type"], a["quadrant"], a["from_amount"],
                                a["to_amount"], a["change_pct"], a["rationale"]] for a in plan["actions"]]}]},
-        {"name": "Next window", "title": "Next-window (horizon) plan per line item",
-         "blocks": [{"headers": ["Line item ID", "Name", "Horizon from", "Horizon to", "Change %"],
-                     "rows": [[a["line_item_id"], next((d["name"] for d in plan["diagnosis"]
-                                                        if d["line_item_id"] == a["line_item_id"]), ""),
-                               a["from_amount"], a["to_amount"], a["change_pct"]] for a in plan["actions"]]}]},
         {"name": "Guardrails", "title": "Guardrails",
          "blocks": [{"headers": ["Id", "Metric", "Operator", "Threshold", "Applies to", "Status", "Observed"],
                      "rows": [[g["guardrail_id"], g["metric"], g["operator"], g["threshold"], g["applies_to"],

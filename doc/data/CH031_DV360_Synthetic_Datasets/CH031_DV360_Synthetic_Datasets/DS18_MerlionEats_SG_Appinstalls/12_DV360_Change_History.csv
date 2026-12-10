@@ -1,5 +1,0 @@
-Date/Time (UTC),Entity Type,Entity ID,Entity Name,Field,Old Value,New Value,Changed By
-2026-11-08 00:05:00 UTC,Insertion Order,65073328,MLE_SG_AI_AppInstalls_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-08 00:05:00 UTC,Insertion Order,67014169,MLE_SG_VD_VideoSupport_Nov26,Status,Draft,Active,trader.m@agency.example
-2026-11-19 09:12:00 UTC,Insertion Order,65073328,MLE_SG_AI_AppInstalls_Nov26,Details,,Weekly optimisation review scheduled (Mondays),planner.k@agency.example
-2026-11-20 14:40:00 UTC,Creative,564820277,MLE_APP_Install_320x480_v1,Click-through URL,...?utm_campaign=mle,...?utm_campaign=mle&utm_content=v1,adops.r@agency.example

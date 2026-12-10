@@ -1,13 +1,14 @@
-"""Payloads sent to the model, and the prompt text they go with (prompts/ folder; decision D-033).
+"""Payloads sent to the model, and the prompt text they go with (prompts/ folder; doc/data/strategy_brief_refinement_v1.md).
 
-The base payload carries the brief facts, observed and analysed items and the priors. The chat payload adds the
-planner's message, the recent history and the current plan version.
+The plan payload carries the cell-addressed brief text, the code-read profile, the whole playbook and the memory rows.
+The chat payload adds the current plan, the recent history and the planner's message.
 """
 from __future__ import annotations
 
 from platform_svc.common.settings import PROJECT_ROOT
 
 from ..models.constants import PROMPT_VERSION
+from .config import StrategyConfig
 
 PROMPTS_DIR = PROJECT_ROOT / "strategy_svc" / "prompts"
 
@@ -16,44 +17,57 @@ def prompt_text(name: str) -> str:
     return (PROMPTS_DIR / name).read_text(encoding="utf-8")
 
 
-def base_payload(ctx, task: str) -> dict:
-    p = ctx.params
-    brief = p["brief"]
+def _memory_for_prompt(campaigns: list[dict]) -> list[dict]:
+    keep = ("campaign_id", "company_name", "brand_name", "domain", "subdomain", "market", "objective", "start_date",
+            "end_date", "duration_days", "total_budget", "currency", "allocation_matrix_pct", "top_kpis",
+            "kpi_results", "learnings")
+    return [{k: c.get(k) for k in keep} for c in campaigns]
+
+
+def plan_payload(ref: dict, brief_text: str, playbook_text: str, cfg: StrategyConfig) -> dict:
     return {
-        "task": task,
+        "task": "strategy_plan",
         "prompt_version": PROMPT_VERSION,
-        "campaign": p["reference"]["campaign"],
-        "budget": {"total": brief["total_budget"], "currency": brief["currency"], "basis": p["reference"]["budget_basis"]},
-        "ios": [{"io_id": io["io_id"], "name": io["name"], "budget": io["budget"], "pacing": io["pacing"]}
-                for io in brief["ios"]],
-        "line_items": [{"line_item_id": li["line_item_id"], "name": li["name"], "io_id": li["io_id"],
-                        "type": li["type"], "channel": li["channel"], "budget": li["budget"],
-                        "kpi": {"name": li["kpi_name"], "target": li["kpi_target"], "direction": li["kpi_direction"]},
-                        "frequency_cap_per_week": li["frequency_cap_per_week"]} for li in brief["line_items"]],
-        "guardrails": p["reference"]["guardrails"],
-        "priors": p["priors"],
-        "observed": p["reference"]["layers"]["observed"]["items"],
-        "analysed": p["reference"]["layers"]["analysed"]["calculations"],
-        "source_files": p["reference"]["layers"]["observed"]["source_files"],
-        "output_contract": "return only the plan body: channel_split, insertion_orders, projections, layers.proposed, "
-                           "layers.justified. Code adds campaign, budget, kpi, guardrails, observed and analysed.",
+        "matrix_definition": {"channels": list(cfg.channels), "funnel_stages": list(cfg.stages),
+                              "insertion_order_keys": cfg.io_keys, "total_keys": cfg.total_keys,
+                              "line_items_per_insertion_order": cfg.lines_per_io},
+        "brief_file": ref["source_upload"]["filename"],
+        "brief_profile_read_by_code": {k: v for k, v in ref["profile"].items() if k != "sources"},
+        "brief_profile_cells": ref["profile"]["sources"],
+        "total_budget": ref["total_budget"],
+        "media_brief_text": brief_text,
+        "playbook": {"file": ref["playbook"]["file"], "text": playbook_text},
+        "historical_memory": {"match_basis": ref["memory"]["basis"], "domains": ref["memory"]["domains"],
+                              "campaigns": _memory_for_prompt(ref["memory"]["campaigns"])},
+        "output_contract": "Return one JSON object with the keys of strategy_plan.v2 exactly as the system prompt "
+                           "shows. Percentages only; code computes every amount.",
     }
 
 
-def chat_payload(ctx, message: str, history: list[dict], current: dict) -> dict:
-    payload = base_payload(ctx, "strategy_chat")
-    payload["user_message"] = message
+def current_plan_for_prompt(plan: dict) -> dict:
+    return {
+        "version": plan["plan_meta"]["version"],
+        "split_journey": plan["split_journey"],
+        "matrix_pct": plan["matrix"]["pct"],
+        "matrix_budget": plan["matrix"]["budget"],
+        "matrix_justification": {e["element"]: e["justification"] for e in plan["matrix_explanations"]},
+        "line_items": [{k: li[k] for k in ("io_key", "name", "geography", "device", "creative", "share_of_io_pct",
+                                           "budget", "kpi", "justification")}
+                       for io in plan["insertion_orders"] for li in io["line_items"]],
+        "cell_changes": [{k: c[k] for k in ("sheet", "cell", "old_value", "new_value", "reasoning")}
+                         for c in plan["refined_brief"]["cell_changes"]],
+        "projections": plan.get("projections"),
+        "layers": {"proposed": plan["layers"]["proposed"], "justified": plan["layers"]["justified"]},
+    }
+
+
+def chat_payload(ref: dict, brief_text: str, playbook_text: str, cfg: StrategyConfig, message: str,
+                 history: list[dict], current: dict) -> dict:
+    payload = plan_payload(ref, brief_text, playbook_text, cfg)
+    payload["task"] = "strategy_chat"
+    payload["current_plan"] = current_plan_for_prompt(current)
     payload["history"] = history
-    payload["current_shares"] = {e["channel"]: e["share_pct"] for e in current["channel_split"]}
-    payload["current_plan"] = {
-        "version": current["plan_meta"]["version"],
-        "summary": current["layers"]["proposed"]["summary"],
-        "channel_split": current["channel_split"],
-        "insertion_orders": [{"io_id": io["io_id"], "name": io["name"], "budget": io["budget"]}
-                             for io in current["insertion_orders"]],
-        "highlights": current["layers"]["proposed"]["highlights"],
-        "justified": current["layers"]["justified"],
-    }
-    payload["output_contract"] = ("reply, layers, regenerate_plan, and plan as the plan body (channel_split, "
-                                  "insertion_orders, projections, layers.proposed, layers.justified) when regenerating")
+    payload["user_message"] = message
+    payload["output_contract"] = ("Return {reply, layers, regenerate_plan, plan}. plan is the full strategy_plan.v2 "
+                                  "body when regenerate_plan is true, else null.")
     return payload

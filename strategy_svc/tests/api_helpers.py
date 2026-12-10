@@ -1,24 +1,19 @@
-"""Helpers shared by the strategy tests: demo pack paths, fixtures, sign-in, upload, start a run and wait for it."""
+"""Helpers shared by the strategy tests: demo pack paths, sign-in, upload, start a run and wait for it."""
 from __future__ import annotations
 
-import json
 import time
 from pathlib import Path
 
 from platform_svc.common.settings import PROJECT_ROOT
 from platform_svc.testing import TEST_ENV
 
-PACK = PROJECT_ROOT / "doc/data/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"
-DS01_BRIEF = PACK / "DS01_NorthwindSnacks_US_Awareness/00_Media_Brief_IO.xlsx"
+PACK = PROJECT_ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"
+SIMPLIFIED = PROJECT_ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/DS01_NorthwindSnacks_US_Awareness_simplified"
+DS01_BRIEF = SIMPLIFIED / "00_Media_Brief_IO.xlsx"
 DS02_BRIEF = PACK / "DS02_LumoraSkincare_UK_Conversion/00_Media_Brief_IO.xlsx"
 DS01_CASE = "strategy_ds01_northwind_us_awareness"
 DS02_CASE = "strategy_ds02_lumora_uk_conversion"
-FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 TERMINAL = ("succeeded", "needs_review", "failed")
-
-
-def load_fixture(name: str) -> dict:
-    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
 def sign_in(platform_client, username: str, password_env: str) -> dict:

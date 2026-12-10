@@ -1,12 +1,13 @@
 """Constants for the optimization use case: service name, prompt version, stage list, states and check tolerance.
 
 No I/O here. Numeric thresholds (pacing band, step size, KPI good index, tracking-break click minimum) are not in this
-file: they come from environment variables through platform_svc.settings.
+file: they come from environment variables through platform_svc.settings. The KPI catalogue is config
+(optimization_svc/config/kpi_catalogue.json).
 """
 from __future__ import annotations
 
 SERVICE = "optimization"
-PROMPT_VERSION = "optimization.v1"
+PROMPT_VERSION = "optimization.v2"
 
 # Stage names shown in the UI, in run order (doc/flowDetails/optimization_run_flow.md).
 STAGE_NAMES = [
@@ -14,6 +15,7 @@ STAGE_NAMES = [
     ("extracting_data", "Extracting data"),
     ("building_pivots", "Building pivot tables"),
     ("analysing", "Analysing performance"),
+    ("building_kpis", "Building KPI table"),
     ("calling_llm", "Calling LLM"),
     ("parsing_llm_output", "Parsing LLM output"),
     ("validating", "Validating plan"),

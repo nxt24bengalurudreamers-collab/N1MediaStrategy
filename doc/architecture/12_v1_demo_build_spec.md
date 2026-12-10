@@ -12,7 +12,7 @@ This document is the V1 contract. Code follows it. A change to behaviour, API, d
 
 - Front end with three areas: **Strategy** tab, **Optimization** tab, **Admin** tab (admins only).
 - **Strategy**: upload a client media brief (Excel). Engine extracts the brief, asks the LLM for a plan, shows the plan, runs review and approval (HITL) chat, and on approval produces a final Excel plan for download.
-- **Optimization**: upload one DV360 Standard Daily Line Item file. Engine builds pivot tables in the background, computes pacing, KPI index and quadrant in code, asks the LLM for the next-window strategy, runs HITL chat, and on approval produces a final Excel plan for download.
+- **Optimization**: choose a campaign folder on the server (the media brief and every CSV file of the campaign; D-052). Engine builds pivot tables in the background, computes pacing, KPI index and quadrant in code, asks the LLM for the next-window strategy, runs HITL chat, and on approval produces a final Excel plan for download.
 - Two demo use cases from the CH031 pack: **DS01** (Northwind Snacks, US, awareness) and **DS02** (Lumora Skincare, UK, conversion). The framework reads use cases from config, so more can be added without code.
 - Two demo environments, **Nike** and **Target**, with isolated data. A platform admin switches between them.
 - Local-only folder for test and demo. Cloud mode (S3 + PostgreSQL) selected by environment variables. Same code path for both.
@@ -23,7 +23,7 @@ This document is the V1 contract. Code follows it. A change to behaviour, API, d
 **Not in V1** (moved to V2, see `governance/16_suggested_additions.md`)
 
 - Live connectors and any write-back to ad platforms (`FEATURE_WRITEBACK=false`, hard rule).
-- Multi-file optimization input (owner: "later"). V1 accepts one file.
+- Optimization input is the campaign folder (D-052): every CSV is read, and the KPI engine uses all of them. Browser upload of a folder is V2.
 - Learning DB and memory of historical runs (D-022).
 - SSO, MFA, fine-grained RBAC, row-level security in a shared database.
 - Quadrant time evolution, scenario feedback sets, answer-key harness UI.
@@ -47,7 +47,7 @@ strategy_svc/
   prompts/                    strategy_plan.md, strategy_chat.md   (prompt_version strategy.v1)
   src/strategy_svc/           pipeline (plan and chat), mock (offline responder), excel, routes
 optimization_svc/
-  prompts/                    optimization_plan.md, optimization_chat.md (prompt_version optimization.v1)
+  prompts/                    optimization_plan.md, optimization_chat.md (prompt_version optimization.v2)
   src/optimization_svc/       daily (parser and pivots), analysis, mock (offline responder), pipeline (plan and chat), excel, routes
 localOnly/                    runtime data (git-ignored): see section 3
 scripts/                      run_backend.ps1, run_frontend.ps1, smoke_test.py
@@ -245,7 +245,7 @@ Seeded into `environments` at start-up. A new client adds one row and one stack 
 
 Plus the two DS02 entries (UK conversion, `GBP`, KPI `CPA`). Adding a dataset is a config change.
 
-`reference_brief` is the signed IO workbook. It supplies campaign budget, IO and line-item budgets, KPI targets and guardrails for optimization. The daily file carries none of these, so V1 reads them from the reference brief. This is assumption A-OPT-01 and question Q-053.
+The media brief in the campaign folder is the signed IO workbook (`reference_brief` in the use-case config is not read for optimization any more; D-052). It supplies campaign budget, IO and line-item budgets, KPI targets and guardrails for optimization. The daily file carries none of these, so V1 reads them from the reference brief. This is assumption A-OPT-01 and question Q-053.
 
 `DEMO_DATA_ROOT` is an environment variable. Its default is the CH031 pack folder under `doc/data/`. The pack may move out of `doc/` (open item from the handoff). The `_answer_key` folder is never read.
 
@@ -278,7 +278,7 @@ Budget basis. The brief defines it as advertiser-billed revenue including fees (
 | 2 | `extracting_data` | Parse the daily CSV: skip the footer (rows whose Date is not `YYYY/MM/DD`), read by header label, coerce numbers. Load the reference brief (section 6). Check duplicate (line item, date) and the window | `run_stages` | `DATA_INVALID` (no date rows, unknown header, duplicates) |
 | 3 | `building_pivots` | Pivot tables in background: by line item, by day, by channel type (Line Item Type). Written as CSV | `output/.../pivot_*.csv` | `PIVOT_FAILED` |
 | 4 | `analysing` | Code only: pacing % (cumulative revenue vs budget × elapsed ÷ flight days, from the brief's pacing rule), KPI index (trailing 3 days, brief rule), quadrant (Q1 to Q4 per glossary section 3), tracking-break check, guardrail check (viewability and IVT where data exists; `not_evaluated` otherwise), next-window envelope | `reasoning_traces` (analysed) | — |
-| 5 | `calling_llm` | Prompt (optimization.v1) with aggregated pivot summary and diagnosis only. No row-level data | `llm_calls` | as strategy |
+| 5 | `calling_llm` | Prompt (optimization.v2) with aggregated pivot summary and diagnosis only. No row-level data | `llm_calls` | as strategy |
 | 6 | `parsing_llm_output` | Schema validation, one repair retry | `raw_llm_*` | as strategy |
 | 7 | `validating` | Step size ≤ 20% per change (G-10); tracking break means no budget action (G-11); horizon total ≤ remaining budget; diagnosis numbers unchanged from stage 4 | `plan_versions` | `STEP_SIZE_EXCEEDED` → `needs_review` |
 | 8 | `saved` | Write `plan_v<n>.json`. Run `succeeded` or `needs_review` | `runs`, `plan_versions` | — |
@@ -393,8 +393,8 @@ Deterministic. Given the same observed input, it produces the same plan. Used fo
 |---|---|---|
 | Strategy plan | `strategy_svc/prompts/strategy_plan.md` | `strategy.v1` |
 | Strategy chat | `strategy_svc/prompts/strategy_chat.md` | `strategy.v1` |
-| Optimization plan | `optimization_svc/prompts/optimization_plan.md` | `optimization.v1` |
-| Optimization chat | `optimization_svc/prompts/optimization_chat.md` | `optimization.v1` |
+| Optimization plan | `optimization_svc/prompts/optimization_plan.md` | `optimization.v2` |
+| Optimization chat | `optimization_svc/prompts/optimization_chat.md` | `optimization.v2` |
 
 Chat response contract (`platform_svc/schemas/chat_response_schema_v1.json`):
 
@@ -549,6 +549,8 @@ Schema changes after this point go through a numbered SQL migration folder (`pla
 | `USE_CASES_FILE` | `platform_svc/config/demo_use_cases.json` | same | |
 | `ENVIRONMENTS_FILE` | `platform_svc/config/environments.json` | same | |
 | `SEED_USERS_FILE` | `platform_svc/config/seed_users.json` | same | |
+| `CAMPAIGN_FOLDERS_ROOT` | `localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets` | `DEMO_DATA_ROOT` | Server folder with one sub-folder per campaign (media brief and CSV files). Optimization container only (D-052) |
+| `KPI_CATALOGUE_FILE` | `optimization_svc/config/kpi_catalogue.json` | same | KPI catalogue: fields, metrics, objectives, breakdowns, file roles (D-053) |
 | `VITE_API_BASE` | `/api` | `/api` | front end |
 
 ---
@@ -560,7 +562,7 @@ Schema changes after this point go through a numbered SQL migration folder (`pla
 3. Approve strategy → modal → "Let me review once again" closes with no change. Approve → Download Excel appears. Download opens with the sheets listed in 7.4.
 4. Log in as `nike.admin` → Admin tab shows the run, the approval and the LLM call in AI Ops; governance shows the upload and PII scan.
 5. Admin switches environment to Target. Nike runs are not visible. `nike.planner` login cannot switch environments.
-6. Optimization tab. Upload DS01 daily CSV. Stages through `saved`. Pivot files exist. Diagnosis shows pacing %, KPI index and quadrant per line. Actions stay within 20%. Chat and approve as in 2 and 3.
+6. Optimization tab. Choose campaign DS01 and select folder and run. Stages through `saved`. Pivot files exist. Diagnosis shows pacing %, KPI index and quadrant per line. Actions stay within 20%. Chat and approve as in 2 and 3.
 7. Upload a file containing an email column → `422 PII_BLOCKED` names the column; an event is audited.
 8. Run with `LLM_PROVIDER=dentsu_gpt` and no reachable endpoint → `LLM_PROVIDER_ERROR`; with `LLM_FALLBACK_PROVIDER=mock` the run continues and every trace says `fallback=true`.
 9. Run with `LLM_PROVIDER=openrouter` and `LLM_API_KEY` blank → `LLM_NOT_CONFIGURED`. With a rejected key → `LLM_PROVIDER_ERROR`, not retried. With `LLM_FALLBACK_PROVIDER=mock` both runs continue and are labelled `fallback=true`. Needs the `openrouter` adapter (D-047).
@@ -579,6 +581,7 @@ Automated: `pytest` covers the parsers (DS01 and DS02 numbers), the analysis fun
 - Q-057: environment and admin scope (does a platform admin see every client environment?).
 - Q-058: SME playbook split rules by objective and market (replaces the demo priors in `strategy_svc/config/channel_mix_priors.json`).
 - Q-059: the brief and daily file layouts accepted from clients beyond the CH031 pack (for example a different sheet name for line items).
+- Q-062: CTC and CTI definitions (assumed in config). Q-063: six campaigns that cannot fit the budget under the 20 percent step. Q-064: PII exclusion policy for folders (D-055).
 - Q-060: confirm OpenRouter as the demo route (I-48, D-048), the approved model slugs, and whether OpenRouter is the primary with `mock` as fallback.
 - Q-061: data-processing approval for OpenRouter as a third-party router (gate G-B), and whether routing must exclude providers that retain prompts.
 
@@ -609,5 +612,12 @@ API documentation: each container serves `/api/docs` on its own address. Each co
 
 **Folder layout of the service containers.**
 - strategy_svc: `main.py`, `api/` (routes), `models/` (constants), `services/` (facts, assembly, checks, payload, pipeline, chat, mock responder), `ingest/` (stored brief to brief facts), `export/` (Excel), `config/` (channel priors), `prompts/`, `migrations/` (brief facts table), `fixtures/` (expected numbers for DS01 and DS02), `tools/` (smoke run over HTTP), `tests/`.
-- optimization_svc: `main.py`, `api/`, `models/`, `ingest/` (daily file, reference brief), `analytics/` (pivots, analysis), `services/`, `export/`, `config/` (KPI definitions), `prompts/`, `migrations/` (analysis summary table), `fixtures/`, `tools/`, `tests/`.
+- optimization_svc: `main.py`, `api/`, `models/`, `ingest/` (campaign folder, daily file, reference brief), `analytics/` (pivots, analysis), `services/`, `export/`, `config/` (KPI definitions), `prompts/`, `migrations/` (analysis summary table), `fixtures/`, `tools/`, `tests/`.
 - platform_svc: the shared library (`src/platform_svc/`), `llm/` adapters, `migrations/`, `schemas/` (plan and chat contracts), `config/`, `fixtures/`, `tools/` (environment check, user creation), `tests/`. Its `prompts/` folder is empty by design: the platform makes no LLM calls.
+
+## 17. Layout, theme and LLM routing (2026-12-11)
+
+- **Layout (I-55, D-057).** The workspace has two columns: left 70% for the strategy or optimization work (input, stages, AI output, approval bar); right 30% for the review and approval chat. Narrow screens stack the columns (existing breakpoint).
+- **Theme (D-057).** Plain CSS variables in `frontend_svc/src/styles/app.css`, taken from the palette of the team's flow diagrams: light grey board, white panels with a blue top edge, dark blue top bar, and green, purple and yellow for the four layers.
+- **LLM routing (I-54, D-058).** Every LLM call of the strategy and optimization services (plan, repair, chat) goes through the OpenRouter adapter when `LLM_PROVIDER=openrouter`. The model id is `OPENROUTER_MODEL`. JSON mode is on by default. There is no silent fallback to the mock in these services (`LLM_FALLBACK_PROVIDER=none`).
+- **Model answers (D-059).** Each prompt states the exact answer shape. Code sets the money after the answer: channel amounts from the shares, insertion-order and line budgets from the brief and the approved actions.

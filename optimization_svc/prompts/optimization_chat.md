@@ -31,3 +31,18 @@ One JSON object, nothing else:
 - Never change the diagnosis numbers. They come from code.
 - Never invent line items or ids.
 - Do not include personal data.
+
+## Exact shape of your answer
+
+Return one JSON object with exactly these keys: `reply`, `layers`, `regenerate_plan` and `plan`. Do not add keys.
+
+```json
+{
+  "reply": "string, the answer to the human",
+  "layers": {"observed": ["string"], "analysed": ["string"], "proposed": ["string"], "justified": ["string"]},
+  "regenerate_plan": false,
+  "plan": null
+}
+```
+
+Every layer is an array of strings. Use `regenerate_plan` true only when the human asked for a change; then `plan` holds the full plan body in the shape given in the plan prompt (insertion_orders, actions, projections and layers with proposed and justified). Otherwise `plan` is null.

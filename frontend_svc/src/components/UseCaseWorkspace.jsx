@@ -31,6 +31,7 @@ export default function UseCaseWorkspace({ service, envId }) {
     <div className="workspace">
       <div className="col-left">
         <UploadPanel
+          folderMode={service === 'optimization'}
           useCases={useCases}
           loadError={loadError}
           starting={state.starting}

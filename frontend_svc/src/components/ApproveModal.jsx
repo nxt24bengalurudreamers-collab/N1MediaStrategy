@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api/client.js';
-import { formatCell, formatNumber } from '../format.js';
+import { formatCell, formatNumber, formatPercent } from '../format.js';
 import { ErrorAlert } from './Alert.jsx';
 import DataTable, { numCol, textCol } from './DataTable.jsx';
 import Stat from './Stat.jsx';
 
 const CHANNEL_COLUMNS = [
   textCol('channel', 'Channel', ['channel', 'name', 'label']),
+  numCol('share', 'Share', ['share_pct'], formatPercent),
   numCol('amount', 'Allocated', ['allocated', 'amount']),
 ];
 

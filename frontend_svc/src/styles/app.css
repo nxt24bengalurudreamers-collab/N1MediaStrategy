@@ -1,26 +1,29 @@
 /* Media Strategy & Optimization Engine: plain CSS, no UI kit. */
 
 :root {
-  --c-bg: #f3f5f8;
+  /* Theme from the team's flow diagrams (CH031 palette): blue, green, purple, yellow and grey on a light board. */
+  --c-bg: #f5f5f5;
   --c-surface: #ffffff;
-  --c-text: #1c2430;
-  --c-muted: #5a6474;
-  --c-border: #d3d9e2;
-  --c-brand: #1d3b5c;
+  --c-text: #1f2937;
+  --c-muted: #5b6474;
+  --c-border: #c5d5ea;
+  --c-brand: #2f5597;
+  --c-accent: #6c8ebf;
+  --c-accent-bg: #dae8fc;
   --c-focus: #2563eb;
-  --c-danger: #a4262c;
-  --c-danger-bg: #fdf0f0;
-  --c-warn: #7a5200;
-  --c-warn-bg: #fff6df;
-  --c-warn-border: #e8c46a;
-  --c-ok: #1e6b35;
-  --c-ok-bg: #e9f6ee;
-  --c-na-bg: #eceff3;
-  --layer-observed: #2b5b84;
-  --layer-analysed: #1b7468;
-  --layer-proposed: #6b3fa0;
-  --layer-justified: #8a5a14;
-  --layer-projected: #4b5563;
+  --c-danger: #b85450;
+  --c-danger-bg: #f8cecc;
+  --c-warn: #7a5a0c;
+  --c-warn-bg: #fff2cc;
+  --c-warn-border: #d6b656;
+  --c-ok: #3f6b2a;
+  --c-ok-bg: #d5e8d4;
+  --c-na-bg: #f5f5f5;
+  --layer-observed: #2f5597;
+  --layer-analysed: #3f6b2a;
+  --layer-proposed: #6b4a8a;
+  --layer-justified: #7a5a0c;
+  --layer-projected: #666666;
   --radius: 6px;
   --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
@@ -233,7 +236,7 @@ p {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); /* left 70 percent: strategy or optimization; right 30 percent: chat */
   grid-template-rows: minmax(0, 1fr);
   gap: 16px;
   padding: 16px 20px;
@@ -1013,4 +1016,76 @@ textarea:disabled {
   .two-up {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Strategy plan v2: matrices, justifications, memory (StrategyPlan.jsx) */
+.matrix-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.matrix-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+.data-table .total-row th,
+.data-table .total-row td,
+.data-table td.total-cell {
+  background: #f1f3f6;
+  font-weight: 600;
+}
+
+.data-table .strong,
+.strong {
+  font-weight: 600;
+}
+
+.delta-up {
+  color: var(--c-ok);
+}
+
+.delta-down {
+  color: var(--c-danger);
+}
+
+.justify-text {
+  min-width: 280px;
+  max-width: 520px;
+  white-space: normal;
+  line-height: 1.45;
+}
+
+.plan-details {
+  margin-top: 16px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  background: var(--c-surface);
+}
+
+.plan-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.memory-card {
+  border-top: 1px solid var(--c-border);
+  padding: 8px 0;
+}
+
+.memory-card h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.learnings {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
 }

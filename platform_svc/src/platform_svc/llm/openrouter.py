@@ -1,13 +1,15 @@
-"""OpenRouter adapter (LLM_PROVIDER=openrouter). Decision D-047; design in doc/architecture/12 section 10.2a.
+"""OpenRouter adapter (LLM_PROVIDER=openrouter). Decision D-047; configuration decision D-058; doc/architecture/12 section 10.2a.
 
-OpenAI-compatible chat completions. Settings used (service .env):
-  LLM_BASE_URL          https://openrouter.ai/api/v1
-  OpenRouter_APIkey     the OpenRouter API key (the variable name is fixed; see decision D-051)
-  LLM_MODEL             an OpenRouter model slug, <vendor>/<model>; never hard-coded here
-  OPENROUTER_SITE_URL   optional, sent as HTTP-Referer
-  OPENROUTER_APP_TITLE  optional, sent as X-Title
+Every LLM call of the strategy and optimization containers goes through this adapter when LLM_PROVIDER=openrouter.
+It uses the OpenAI-compatible chat completions request. Settings used (service .env):
+  OPENROUTER_API_TYPE    openai (the only type supported)
+  OPENROUTER_ENDPOINT    https://openrouter.ai/api/v1
+  OPENROUTER_MODEL       any OpenRouter model id, for example openai/gpt-4o-mini (falls back to LLM_MODEL)
+  OPENROUTER_API_KEY     the OpenRouter key (falls back to the older name OpenRouter_APIkey)
+  OPENROUTER_JSON_MODE   true sends response_format json_object (the default)
+  OPENROUTER_SITE_URL    optional attribution header HTTP-Referer
+  OPENROUTER_APP_TITLE   optional attribution header X-Title
 HTTP_TRANSPORT is None in production. Tests replace it with an httpx.MockTransport.
-No response_format is sent: JSON support differs by model, so the prompt asks for JSON and the schema check guards it.
 """
 from __future__ import annotations
 
@@ -23,26 +25,41 @@ class OpenRouterProvider:
     name = "openrouter"
 
     def model_for(self, settings) -> str:
-        return settings.llm_model or "not-set"
+        return self._model(settings) or "not-set"
+
+    @staticmethod
+    def _model(settings) -> str | None:
+        return getattr(settings, "openrouter_model", None) or settings.llm_model
+
+    @staticmethod
+    def _endpoint(settings) -> str | None:
+        return getattr(settings, "openrouter_endpoint", None) or settings.llm_base_url
 
     def complete(self, settings, system: str, user_text: str) -> tuple[str, dict]:
-        missing = [name for name, value in (("LLM_BASE_URL", settings.llm_base_url),
-                                             ("OpenRouter_APIkey", settings.openrouter_api_key),
-                                             ("LLM_MODEL", settings.llm_model)) if not value]
+        api_type = (getattr(settings, "openrouter_api_type", None) or "openai").strip().lower()
+        if api_type != "openai":
+            raise ProviderError("LLM_NOT_CONFIGURED", "OPENROUTER_API_TYPE must be openai", False)
+        model = self._model(settings)
+        endpoint = self._endpoint(settings)
+        missing = [name for name, value in (("OPENROUTER_API_KEY", settings.openrouter_api_key),
+                                             ("OPENROUTER_MODEL", model), ("OPENROUTER_ENDPOINT", endpoint))
+                   if not value]
         if missing:
             raise ProviderError("LLM_NOT_CONFIGURED", "missing " + ", ".join(missing), False)
-        url = settings.llm_base_url.rstrip("/") + CHAT_PATH
+        url = endpoint.rstrip("/") + CHAT_PATH
         headers = {"Authorization": f"Bearer {settings.openrouter_api_key}", "Content-Type": "application/json"}
         if settings.openrouter_site_url:
             headers["HTTP-Referer"] = settings.openrouter_site_url
         if settings.openrouter_app_title:
             headers["X-Title"] = settings.openrouter_app_title
         body = {
-            "model": settings.llm_model,
+            "model": model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user_text}],
             "temperature": 0,
             "max_tokens": settings.llm_max_output_tokens,
         }
+        if getattr(settings, "openrouter_json_mode", True):
+            body["response_format"] = {"type": "json_object"}
         try:
             with httpx.Client(timeout=settings.llm_timeout_seconds, transport=HTTP_TRANSPORT) as client:
                 response = client.post(url, headers=headers, json=body)
@@ -54,7 +71,7 @@ class OpenRouterProvider:
         if status == 429 or status >= 500:
             raise ProviderError("LLM_PROVIDER_ERROR", f"OpenRouter returned HTTP {status}", True)
         if status >= 400:
-            # 401 bad key, 402 no credit, 403 no access, 404 unknown model slug: not retried.
+            # 401 bad key, 402 no credit, 403 no access, 404 unknown model id: not retried.
             raise ProviderError("LLM_PROVIDER_ERROR", f"OpenRouter returned HTTP {status}", False)
         try:
             data = response.json()

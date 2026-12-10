@@ -2,12 +2,12 @@ import { formatCell } from '../format.js';
 import { isTerminal } from '../state/useRunState.js';
 import { ErrorAlert } from './Alert.jsx';
 import FourLayers from './FourLayers.jsx';
+import StrategyPlan from './StrategyPlan.jsx';
 import {
   BudgetSection,
   GuardrailsSection,
   OptimizationSections,
   ProjectionsBox,
-  StrategySections,
 } from './PlanSections.jsx';
 
 function ValidationWarnings({ run, plan }) {
@@ -39,8 +39,8 @@ function PlanBody({ service, plan }) {
   return (
     <div className="plan-body">
       <BudgetSection budget={plan.budget} />
-      {service === 'strategy' ? <StrategySections plan={plan} /> : <OptimizationSections plan={plan} />}
-      <GuardrailsSection guardrails={plan.guardrails} />
+      {service === 'strategy' ? <StrategyPlan plan={plan} /> : <OptimizationSections plan={plan} />}
+      {service !== 'strategy' && <GuardrailsSection guardrails={plan.guardrails} />}
       <ProjectionsBox projections={plan.projections} />
       <section className="plan-section">
         <h3>Four layers</h3>

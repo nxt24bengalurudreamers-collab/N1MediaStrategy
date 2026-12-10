@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from platform_svc.common.settings import PROJECT_ROOT
 
-PACK = PROJECT_ROOT / "doc/data/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"
+PACK = PROJECT_ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"
 DS01_BRIEF = PACK / "DS01_NorthwindSnacks_US_Awareness/00_Media_Brief_IO.xlsx"
 DS01_DAILY = PACK / "DS01_NorthwindSnacks_US_Awareness/01_DV360_Standard_Daily_LineItem.csv"
 DS02_BRIEF = PACK / "DS02_LumoraSkincare_UK_Conversion/00_Media_Brief_IO.xlsx"
@@ -125,7 +125,7 @@ def test_strategy_flow_ds01_to_excel(client, planner):
     run_id = run.json()["run_id"]
     final = _poll(client, planner, "strategy", run_id)
     assert final["status"] == "succeeded", final
-    assert [s["name"] for s in final["stages"]][:3] == ["uploading", "extracting_text", "calling_llm"]
+    assert [s["name"] for s in final["stages"]][:4] == ["uploading", "extracting_text", "loading_context", "calling_llm"]
     assert all(s["status"] == "done" for s in final["stages"])
 
     plan = client.get(f"/api/strategy/v1/runs/{run_id}/plan", headers=planner).json()
@@ -137,10 +137,10 @@ def test_strategy_flow_ds01_to_excel(client, planner):
     assert abs(sum(c["share_pct"] for c in plan["channel_split"]) - 100) < 0.1
     io_total = sum(io["budget"] for io in plan["insertion_orders"])
     assert abs(io_total - 235300) < 0.5
-    assert plan["campaign"]["advertiser"] == "Northwind Snacks"
+    assert plan["campaign"]["brand"] == "Northwind Snacks"
     for layer in ("observed", "analysed", "proposed", "justified"):
         assert plan["layers"][layer], f"layer {layer} is empty"
-    assert plan["layers"]["analysed"]["calculations"][1]["value"] == 0  # reconciliation difference
+    assert len(plan["matrix_explanations"]) == 15
 
     # Question: no new version.
     chat = client.post(f"/api/strategy/v1/runs/{run_id}/chat", headers=planner,
@@ -150,7 +150,7 @@ def test_strategy_flow_ds01_to_excel(client, planner):
 
     # Change request: new version, total unchanged.
     chat = client.post(f"/api/strategy/v1/runs/{run_id}/chat", headers=planner,
-                       json={"message": "Shift 5 points from social to search"}).json()
+                       json={"message": "Use search 25, social 40, programmatic 35"}).json()
     assert chat["regenerated"] is True and chat["plan_version"] == 2
     v2 = client.get(f"/api/strategy/v1/runs/{run_id}/plan", headers=planner).json()
     assert v2["plan_meta"]["parent_version"] == 1
@@ -171,8 +171,8 @@ def test_strategy_flow_ds01_to_excel(client, planner):
     export = client.get(f"/api/strategy/v1/runs/{run_id}/export", headers=planner)
     assert export.status_code == 200 and export.content[:2] == b"PK"
     book = openpyxl.load_workbook(io.BytesIO(export.content))
-    assert {"Summary", "Channel split", "Insertion orders", "Line items", "Guardrails", "Projections",
-            "Four layers", "Approval"} <= set(book.sheetnames)
+    assert book.sheetnames == ["IO Summary", "Insertion Orders", "Line Items", "Guardrails",
+                               "AI Insertion Order Matrix", "AI Line Items"]
     assert client.post(f"/api/strategy/v1/runs/{run_id}/approval", headers=planner,
                        json={"plan_version": 2, "decision": "approve"}).status_code == 409
 
@@ -201,12 +201,9 @@ def test_answer_key_path_is_rejected(client, planner):
 
 
 def test_optimization_flow_ds01(client, planner):
-    with DS01_DAILY.open("rb") as handle:
-        up = client.post("/api/platform/v1/uploads", headers=planner,
-                         files={"file": (DS01_DAILY.name, handle, "text/csv")},
-                         data={"use_case_id": "optimization_ds01_northwind_us_awareness"})
-    assert up.status_code == 201, up.text
-    upload_id = up.json()["upload_id"]
+    sel = client.post("/api/optimization/v1/campaign-folders/DS01/select", headers=planner)
+    assert sel.status_code == 201, sel.text
+    upload_id = sel.json()["upload_id"]
     run = client.post("/api/optimization/v1/runs", headers=planner,
                       json={"upload_id": upload_id, "use_case_id": "optimization_ds01_northwind_us_awareness",
                             "window_days": 15, "horizon_days": 15})
@@ -215,7 +212,7 @@ def test_optimization_flow_ds01(client, planner):
     final = _poll(client, planner, "optimization", run_id)
     assert final["status"] == "succeeded", final
     names = [s["name"] for s in final["stages"]]
-    assert names == ["uploading", "extracting_data", "building_pivots", "analysing", "calling_llm",
+    assert names == ["uploading", "extracting_data", "building_pivots", "analysing", "building_kpis", "calling_llm",
                      "parsing_llm_output", "validating", "saved"]
 
     pivots = client.get(f"/api/optimization/v1/runs/{run_id}/pivots", headers=planner).json()["items"]

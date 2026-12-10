@@ -43,6 +43,8 @@ class Settings:
     demo_data_root: str = field(default_factory=lambda: _env(
         "DEMO_DATA_ROOT",
         "doc/data/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"))
+    campaign_folders_root: str = field(default_factory=lambda: _env(
+        "CAMPAIGN_FOLDERS_ROOT", _env("DEMO_DATA_ROOT", "doc/data/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets")))
 
     llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER", "mock"))
     llm_fallback_provider: str = field(default_factory=lambda: _env("LLM_FALLBACK_PROVIDER", "none"))
@@ -53,7 +55,11 @@ class Settings:
     llm_base_url: str | None = field(default_factory=lambda: _env("LLM_BASE_URL"))
     llm_api_key: str | None = field(default_factory=lambda: _env("LLM_API_KEY"))
     # OpenRouter key: read from the variable named OpenRouter_APIkey (decision D-051), not LLM_API_KEY.
-    openrouter_api_key: str | None = field(default_factory=lambda: _env("OpenRouter_APIkey"))
+    openrouter_api_key: str | None = field(default_factory=lambda: _env("OPENROUTER_API_KEY", _env("OpenRouter_APIkey")))
+    openrouter_api_type: str | None = field(default_factory=lambda: _env("OPENROUTER_API_TYPE"))
+    openrouter_endpoint: str | None = field(default_factory=lambda: _env("OPENROUTER_ENDPOINT"))
+    openrouter_model: str | None = field(default_factory=lambda: _env("OPENROUTER_MODEL"))
+    openrouter_json_mode: bool = field(default_factory=lambda: _bool("OPENROUTER_JSON_MODE", True))
     openrouter_site_url: str | None = field(default_factory=lambda: _env("OPENROUTER_SITE_URL"))
     openrouter_app_title: str | None = field(default_factory=lambda: _env("OPENROUTER_APP_TITLE"))
     llm_api_version: str | None = field(default_factory=lambda: _env("LLM_API_VERSION"))
@@ -88,6 +94,10 @@ class Settings:
     use_cases_file: str = field(default_factory=lambda: _env("USE_CASES_FILE", "platform_svc/config/demo_use_cases.json"))
     channel_mix_priors_file: str = field(default_factory=lambda: _env(
         "CHANNEL_MIX_PRIORS_FILE", "strategy_svc/config/channel_mix_priors.json"))
+
+    @property
+    def campaign_root(self) -> Path:
+        return _path(self.campaign_folders_root)
 
     @property
     def store_is_s3(self) -> bool:
