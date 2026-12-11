@@ -17,10 +17,19 @@ export default function UseCaseWorkspace({ service, envId }) {
 
   useEffect(() => {
     let cancelled = false;
-    api
-      .useCases()
-      .then((data) => {
-        if (!cancelled) setUseCases((data.items ?? []).filter((u) => u.service === service));
+    // Optimization lists only the campaigns whose folder is on the server; if that list fails, all are shown.
+    const onServer =
+      service === 'optimization'
+        ? api.campaignFolders(service).then(
+            (data) => new Set((data.items ?? []).map((f) => f.use_case_id)),
+            () => null
+          )
+        : Promise.resolve(null);
+    Promise.all([api.useCases(), onServer])
+      .then(([data, available]) => {
+        if (cancelled) return;
+        const cases = (data.items ?? []).filter((u) => u.service === service);
+        setUseCases(available ? cases.filter((u) => available.has(u.use_case_id)) : cases);
       })
       .catch((err) => {
         if (!cancelled) setLoadError(err);

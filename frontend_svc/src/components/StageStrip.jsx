@@ -12,11 +12,22 @@ function failureText(stage, run) {
 export default function StageStrip({ run, collapsed = false, onToggle }) {
   const stages = run?.stages ?? [];
   const stageFailed = stages.some((s) => s.status === 'failed');
+  // The stage running now (for example "Uploading"), shown beside the heading while the run is active.
+  const runningStage = stages.find((s) => s.status === 'running');
+  const current = runningStage ? runningStage.label || humanize(runningStage.name) : null;
 
   return (
     <section className={`panel stage-strip${collapsed ? ' collapsed' : ''}`} aria-labelledby="stages-title">
       <div className="section-head">
-        <h2 id="stages-title">Stages</h2>
+        <h2 id="stages-title" className="stages-title">
+          Stages
+          {current && (
+            <span className="stage-current" role="status">
+              <span className="stage-current-dot" aria-hidden="true" />
+              {current}
+            </span>
+          )}
+        </h2>
         <span className="head-actions">
           {run && !['succeeded', 'needs_review', 'failed'].includes(run.status) && (
             <span className="spinner" aria-label="Run in progress" />

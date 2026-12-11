@@ -13,7 +13,7 @@ export function initials(username) {
 }
 
 // Avatar button with the profile menu: who is signed in, the role and environment, and log out.
-function UserMenu({ user, envName, onLogout }) {
+function UserMenu({ user, onLogout }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -52,20 +52,13 @@ function UserMenu({ user, envName, onLogout }) {
             </span>
             <span className="menu-identity">
               <strong>{user.username}</strong>
-              <span className="menu-meta">
-                {role}
-                {envName ? ` · ${envName}` : ''}
-              </span>
+              <span className="menu-meta">{role}</span>
             </span>
           </div>
           <dl className="menu-facts">
             <div>
               <dt>Role</dt>
               <dd>{role}</dd>
-            </div>
-            <div>
-              <dt>Environment</dt>
-              <dd>{envName || '—'}</dd>
             </div>
           </dl>
           <button type="button" role="menuitem" className="menu-item menu-item-danger" onClick={onLogout}>
@@ -77,22 +70,8 @@ function UserMenu({ user, envName, onLogout }) {
   );
 }
 
-// Top bar: product name, section tabs, environment and the account menu, all in one row.
-export default function TopBar({
-  user,
-  environments,
-  activeEnvId,
-  envBusy,
-  onSwitchEnvironment,
-  onLogout,
-  tabs,
-  activeTab,
-  onSelectTab,
-}) {
-  const isAdmin = user.role === 'admin';
-  const current = environments.find((env) => env.environment_id === activeEnvId);
-  const envName = current?.display_name ?? activeEnvId ?? '';
-
+// Top bar: product name, section tabs and the account menu, in one row. The environment is not shown.
+export default function TopBar({ user, onLogout, tabs, activeTab, onSelectTab }) {
   return (
     <header className="topbar">
       <div className="product">
@@ -116,22 +95,7 @@ export default function TopBar({
         ))}
       </nav>
       <div className="topbar-right">
-        <label className="env-chip">
-          <span className="env-dot" aria-hidden="true" />
-          <span className="sr-only">Active environment</span>
-          {isAdmin ? (
-            <select value={activeEnvId ?? ''} disabled={envBusy} onChange={(e) => onSwitchEnvironment(e.target.value)}>
-              {environments.map((env) => (
-                <option key={env.environment_id} value={env.environment_id}>
-                  {env.display_name}
-                </option>
-              ))}
-            </select>
-          ) : (
-            <span className="env-name">{envName}</span>
-          )}
-        </label>
-        <UserMenu user={user} envName={envName} onLogout={onLogout} />
+        <UserMenu user={user} onLogout={onLogout} />
       </div>
     </header>
   );

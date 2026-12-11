@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { api } from '../api/client.js';
+import { api, ApiError } from '../api/client.js';
 
 export const TERMINAL_STATUSES = ['succeeded', 'needs_review', 'failed'];
 const POLL_INTERVAL_MS = 1000;
@@ -72,12 +72,26 @@ export function useRunState({ service, envId }) {
         setOutputError(null);
       })
       .catch((err) => {
-        if (!cancelled) setOutputError(err);
+        if (cancelled) return;
+        // The run is recorded but its saved plan file is gone (for example the local output folder was cleared):
+        // forget the run so the page offers a new one, and say why.
+        if (err.code === 'NOT_FOUND') {
+          sessionStorage.removeItem(storageKey(envId, service));
+          setRunId(null);
+          setRun(null);
+          setPlan(null);
+          setOutputError(null);
+          setActionError(
+            new ApiError('RUN_FILES_MISSING', 'The saved files of the last run are no longer on the server. Start a new run.')
+          );
+          return;
+        }
+        setOutputError(err);
       });
     return () => {
       cancelled = true;
     };
-  }, [service, runId, outputReady, currentVersion, selectedVersion]);
+  }, [service, envId, runId, outputReady, currentVersion, selectedVersion]);
 
   const startRun = useCallback(
     async (useCase, file) => {

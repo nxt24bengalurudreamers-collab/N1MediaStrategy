@@ -4,8 +4,9 @@ Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
 
 - **Sign in**: username and password. The token is kept in the browser session only.
 - **Top bar** (one row, I-62): product name; the section tabs **Strategy**, **Optimization** and **Admin** (admins
-  only); the environment chip (switcher for admins); and a round **avatar with the user's initials**. Clicking the
-  avatar opens the account menu: name, role, environment and **Log out**. There is no demo banner.
+  only); and a round **avatar with the user's initials**. Clicking the avatar opens the account menu: name, role
+  and **Log out**. The environment (client) is not shown and cannot be switched from the UI. There is no demo
+  banner.
 - **Strategy and Optimization tabs** (same layout):
   - Top row, side by side (each half of the main area): **Upload** and **Stages**. One minimize button on
     either panel collapses both to their headers.
@@ -13,7 +14,8 @@ Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
       case is the first one whose accepted file types match the chosen file. A file no use case accepts is
       refused with the accepted types listed. Optimization keeps the campaign picker, sized to its content with
       "Select folder and run" next to it (the server reads the campaign folder; nothing is uploaded).
-    - Stages: the stage strip (uploading, extracting, calling the LLM, parsing the output, validating, saved)
+    - The top row is capped at 28 percent of the work area (compact padding).
+    - Stages: beside the heading, a pulsing chip names the stage running now (for example "Uploading"); then the stage strip (uploading, extracting, calling the LLM, parsing the output, validating, saved)
       polled from the run, run status and trace id. A spinner shows on the running stage and in the header
       while the run is active. The LLM provider and model name are not shown.
   - Below: **Proposed strategy** (Strategy tab) or **Proposed optimization** (Optimization tab). The section
@@ -33,13 +35,19 @@ Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
       with the amount and currency, the line item it comes from and the one it goes to (remaining budget before and
       after for each), and its justification beside it; then settings changes and dimension actions, each with its
       evidence. Moves are paired by code from the plan's line-item amounts (largest first); nothing is re-allocated.
+      The new assignment matrix shows one card per insertion order: name and stage, remaining before and
+      after, the change and the new flight budget in the header; below, a fixed-column table of its line items
+      (original, spent, remaining now, proposed, change, new flight), with each line's reason and settings under
+      its name.
       The guardrails table shows the metric, the rule (for example "≥ 70%"), what it applies to, the result, and the
       failing line items or the note. Historical memory shows only domain, checkpoint, verdict, situation and
       action (no brand, company or subdomain). Then "What is working and what is not", the analysis, verdict, reasoning, new assignment
       matrix, pivots and memory. Strategy: split journey, matrices, justifications, line items, brief changes,
       memory.
-    - The four layers as a 2 × 2 grid of cards (observed, analysed, proposed, justified), each with a coloured
-      top edge and a one-line hint; labels and values line up in two columns. Layer labels throughout are small
+    - The four layers, always shown (not collapsible): one full-width card per layer (observed, analysed,
+      proposed, justified) with a coloured left edge and a one-line hint. Inside a layer, each top-level item
+      (for example dataset, source files, line items, campaign pacing) is a sub-heading; lists of records show as
+      compact tables, flat objects as small fact tiles, lists of text as bullets. Layer labels throughout are small
       coloured eyebrow text with a dot, not pills.
     - V1: output that failed validation (for example, shares not summing to 100) is shown as returned, under a
       warning that lists the failed checks; approval stays blocked. If the output cannot be laid out, it is
@@ -47,8 +55,8 @@ Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
   - **Review and approval** is closed by default: a floating chat-icon button at the bottom right opens it as the
     right 30 percent column (upload and stages then take 35 percent each). Its close button minimizes it again;
     the chat keeps its state. Inside: chat bubbles (planner on the right, assistant on the left), suggestion
-    chips when the chat is empty, each reply's four layers (collapsed; hidden when the reply has none, for example
-    a greeting) and a "new plan version" tag. The message box floats at the bottom of the column. While the model is answering, a "Thinking..." bubble with a spinner shows and the Send button
+    chips when the chat is empty, each reply's four layers shown directly under it (hidden only when the reply has
+    none, for example a greeting) and a "new plan version" tag. The message box floats at the bottom of the column. While the model is answering, a "Thinking..." bubble with a spinner shows and the Send button
     spins. The approve button opens the approval pop-up: Approve, or "Let me review once again" (closes, no
     call). After approval: Download Excel and a 1 to 5 rating.
 - **Admin tab** (admins only): analytics, AI ops (LLM calls, providers, errors, fallbacks), governance (audit

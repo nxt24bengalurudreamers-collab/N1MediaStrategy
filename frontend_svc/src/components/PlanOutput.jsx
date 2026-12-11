@@ -53,12 +53,10 @@ function PlanBody({ service, plan }) {
       {service === 'strategy' ? <StrategyPlan plan={plan} /> : <OptimizationOutput plan={plan} />}
       {service !== 'strategy' && <GuardrailsSection guardrails={plan.guardrails} />}
       <ProjectionsBox projections={plan.projections} />
-      <details className="plan-section layers-section" open>
-        <summary>
-          <h3>Four layers</h3>
-        </summary>
+      <section className="plan-section layers-section" aria-labelledby="layers-title">
+        <h3 id="layers-title">Four layers</h3>
         <FourLayers layers={plan.layers} />
-      </details>
+      </section>
     </div>
   );
 }

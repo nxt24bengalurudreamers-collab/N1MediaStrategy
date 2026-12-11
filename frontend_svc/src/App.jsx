@@ -39,7 +39,6 @@ export default function App() {
   const [environments, setEnvironments] = useState([]);
   const [activeEnvId, setActiveEnvId] = useState(null);
   const [savedTab, setSavedTab] = useState(() => sessionStorage.getItem(TAB_KEY) || 'strategy');
-  const [envBusy, setEnvBusy] = useState(false);
   const [envError, setEnvError] = useState(null);
 
   const isAdmin = user?.role === 'admin';
@@ -114,20 +113,6 @@ export default function App() {
     endSession();
   }
 
-  async function handleSwitchEnvironment(environmentId) {
-    if (!environmentId || environmentId === activeEnvId) return;
-    setEnvBusy(true);
-    setEnvError(null);
-    try {
-      const res = await api.switchEnvironment(environmentId);
-      setActiveEnvId(res?.active_environment_id ?? environmentId);
-    } catch (err) {
-      setEnvError(err);
-    } finally {
-      setEnvBusy(false);
-    }
-  }
-
   if (phase === 'checking') {
     return <div className="centered muted">Loading session...</div>;
   }
@@ -146,10 +131,6 @@ export default function App() {
     <div className="app-shell">
       <TopBar
         user={user}
-        environments={environments}
-        activeEnvId={activeEnvId}
-        envBusy={envBusy}
-        onSwitchEnvironment={handleSwitchEnvironment}
         onLogout={handleLogout}
         tabs={tabs}
         activeTab={tab}

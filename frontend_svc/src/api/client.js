@@ -155,6 +155,7 @@ export const api = {
     return json(`${PLATFORM}/uploads`, { method: 'POST', form });
   },
 
+  campaignFolders: (service) => json(`/api/${service}/v1/campaign-folders`),
   selectFolder: (service, folderId) =>
     json(`/api/${service}/v1/campaign-folders/${enc(folderId)}/select`, { method: 'POST' }),
 

@@ -105,10 +105,9 @@ export default function ChatThread({ service, runId, historyReady, enabled, bloc
                 </ul>
               )}
               {m.role === 'assistant' && !layersEmpty(m.layers) && (
-                <details className="layer-block">
-                  <summary>Four layers</summary>
+                <div className="layer-block">
                   <FourLayers layers={m.layers} compact />
-                </details>
+                </div>
               )}
             </li>
           ))}

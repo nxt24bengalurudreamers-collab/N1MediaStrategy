@@ -58,23 +58,6 @@ const LI_COLUMNS = [
   },
 ];
 
-const NEW_LI_COLUMNS = [
-  textCol('name', 'Line item', ['name']),
-  numCol('orig', 'Original budget', ['original_budget'], money),
-  numCol('spend', 'Spent', ['spend_to_date'], money),
-  numCol('base', 'Baseline remaining', ['baseline_remaining'], money),
-  numCol('new', 'New remaining', ['new_remaining'], money),
-  numCol('chg', 'Change', ['change_pct'], signed),
-  numCol('total', 'New flight budget', ['new_total_budget'], money),
-  {
-    id: 'settings',
-    header: 'Settings changes',
-    keys: ['settings_changes'],
-    render: (r) => (r.settings_changes?.length ? r.settings_changes.join('; ') : '—'),
-  },
-  textCol('reason', 'Reason', ['reason']),
-];
-
 const SPLIT_COLUMNS = [
   textCol('stage', 'Funnel stage', ['stage']),
   numCol('b', 'Baseline share', ['baseline_share_pct'], formatPercent),
@@ -410,26 +393,95 @@ function ReasoningBlock({ reasoning }) {
   );
 }
 
+function changeClass(v) {
+  if (typeof v !== 'number' || Math.abs(v) < 0.05) return 'chg chg-flat';
+  return v > 0 ? 'chg chg-up' : 'chg chg-down';
+}
+
+// One insertion order: header with its numbers, then its line items in a fixed-column table, so every
+// insertion order lines up the same way. Each line's reason and settings sit under its name.
+function IoCard({ io, currency }) {
+  const m = (v) => formatMoney(v, currency);
+  return (
+    <article className="io-card">
+      <header className="io-card-head">
+        <div className="io-card-title">
+          <h4 title={io.name}>{io.name}</h4>
+          <span className="tag">{formatCell(io.stage)}</span>
+        </div>
+        <div className="io-card-facts">
+          <span className="io-fact">
+            <span className="io-fact-label">Remaining</span>
+            {m(io.baseline_remaining)} → <strong>{m(io.new_remaining)}</strong>
+          </span>
+          <span className={changeClass(io.change_pct)}>{signed(io.change_pct)}</span>
+          <span className="io-fact">
+            <span className="io-fact-label">New flight budget</span>
+            <strong>{m(io.new_total_budget)}</strong> of {m(io.original_budget)}
+          </span>
+        </div>
+      </header>
+      <div className="table-wrap">
+        <table className="data-table io-table">
+          <colgroup>
+            <col className="io-col-name" />
+            <col span="6" className="io-col-num" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Line item</th>
+              <th scope="col" className="num">Original</th>
+              <th scope="col" className="num">Spent</th>
+              <th scope="col" className="num">Remaining now</th>
+              <th scope="col" className="num">Proposed</th>
+              <th scope="col" className="num">Change</th>
+              <th scope="col" className="num">New flight</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(io.line_items ?? []).map((li) => (
+              <tr key={li.line_item_id ?? li.name}>
+                <th scope="row" className="io-li">
+                  <span className="io-li-name" title={li.name}>{li.name}</span>
+                  {li.reason && <span className="io-li-reason">{li.reason}</span>}
+                  {li.settings_changes?.length > 0 && (
+                    <span className="io-li-settings">Settings: {li.settings_changes.join('; ')}</span>
+                  )}
+                </th>
+                <td className="num">{m(li.original_budget)}</td>
+                <td className="num">{m(li.spend_to_date)}</td>
+                <td className="num">{m(li.baseline_remaining)}</td>
+                <td className="num strong">{m(li.new_remaining)}</td>
+                <td className="num">
+                  <span className={changeClass(li.change_pct)}>{signed(li.change_pct)}</span>
+                </td>
+                <td className="num">{m(li.new_total_budget)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  );
+}
+
 function MatrixBlock({ proposal, currency }) {
   return (
-    <Block n="7" title={`New assignment matrix (remaining ${money(proposal.remaining_budget)} ${currency}, ${proposal.days_remaining} days)`} layer="proposed">
-      {proposal.insertion_orders.map((io) => (
-        <article key={io.io_id} className="io-block">
-          <h4>
-            {io.name} <span className="muted small">({io.stage})</span>
-          </h4>
-          <p className="small">
-            Remaining {money(io.baseline_remaining)} → {money(io.new_remaining)} ({signed(io.change_pct)}); new flight
-            budget {money(io.new_total_budget)} of original {money(io.original_budget)}
-          </p>
-          <DataTable columns={NEW_LI_COLUMNS} rows={io.line_items} />
-        </article>
-      ))}
-      <h4>Funnel stage split of the remaining budget</h4>
+    <Block
+      n="7"
+      title={`New assignment matrix · ${formatMoney(proposal.remaining_budget, currency)} remaining over ${proposal.days_remaining} days`}
+      layer="proposed"
+    >
+      <div className="io-cards">
+        {proposal.insertion_orders.map((io) => (
+          <IoCard key={io.io_id} io={io} currency={currency} />
+        ))}
+      </div>
+      <h4 className="sub-head">Funnel stage split of the remaining budget</h4>
       <DataTable columns={SPLIT_COLUMNS} rows={proposal.stage_split} />
       {proposal.dimension_actions.length > 0 && (
         <>
-          <h4>Dimension actions</h4>
+          <h4 className="sub-head">Dimension actions</h4>
           <DataTable
             columns={[textCol('d', 'Dimension', ['dimension']), textCol('v', 'Value', ['value']),
               textCol('c', 'Change', ['change']), textCol('e', 'Evidence', ['evidence'])]}
