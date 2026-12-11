@@ -40,8 +40,8 @@ def plan_payload(ref: dict, brief_text: str, playbook_text: str, cfg: StrategyCo
         "historical_memory": {"match_basis": ref["memory"]["basis"], "domains": ref["memory"]["domains"],
                               "benchmark_computed_by_code": ref["memory"].get("benchmark"),
                               "campaigns": _memory_for_prompt(ref["memory"]["campaigns"])},
-        "output_contract": "Return one JSON object with the keys shown in the system prompt. No line items in this "
-                           "answer. Percentages only; code computes every amount.",
+        "output_contract": "Return one JSON object with the keys shown in the system prompt. No line items and no "
+                           "brief cell changes in this answer. Percentages only; code computes every amount.",
     }
 
 
@@ -75,6 +75,35 @@ def line_items_payload(ref: dict, brief_text: str, playbook_text: str, cfg: Stra
     return payload
 
 
+def brief_changes_payload(ref: dict, brief_text: str, cfg: StrategyConfig, body: dict, preview: dict,
+                          client_split: dict, previous: list[dict] | None = None) -> dict:
+    """Third call: the brief cells that change so the brief matches the decided matrix."""
+    split = {c: round(sum(preview[f"{c}_{s}"]["pct"] for s in cfg.stages), 2) for c in cfg.channels}
+    budgets = {c: round(sum(preview[f"{c}_{s}"]["budget"] for s in cfg.stages), 2) for c in cfg.channels}
+    just = body.get("matrix_justification") or {}
+    payload = {
+        "task": "strategy_brief_changes",
+        "prompt_version": PROMPT_VERSION,
+        "brief_profile_read_by_code": {k: v for k, v in ref["profile"].items() if k != "sources"},
+        "total_budget": ref["total_budget"],
+        "total_budget_cell": ref["profile"]["sources"].get("total_budget"),
+        "media_brief_text": brief_text,
+        "client_split_pct": {c: client_split.get(c, 0) for c in cfg.channels},
+        "plan_split_pct": split,
+        "plan_channel_budgets": budgets,
+        "plan_matrix": {c: {s: preview[f"{c}_{s}"] for s in cfg.stages} for c in cfg.channels},
+        "plan_reasoning": {"summary": ((body.get("layers") or {}).get("proposed") or {}).get("summary"),
+                           **{k: just.get(k) for k in cfg.total_keys}},
+        "historical_memory": {"campaigns": [{k: c.get(k) for k in ("campaign_id", "brand_name", "kpi_results",
+                                                                    "learnings")}
+                                            for c in ref["memory"]["campaigns"]]},
+        "output_contract": "Return {\"cell_changes\": [...]}.",
+    }
+    if previous:
+        payload["previous_cell_changes"] = previous
+    return payload
+
+
 def current_plan_for_prompt(plan: dict) -> dict:
     return {
         "version": plan["plan_meta"]["version"],
@@ -100,6 +129,6 @@ def chat_payload(ref: dict, brief_text: str, playbook_text: str, cfg: StrategyCo
     payload["history"] = history
     payload["user_message"] = message
     payload["output_contract"] = ("Return {reply, layers, regenerate_plan, plan}. plan is the strategy_plan.v2 body "
-                                  "without line items when regenerate_plan is true, else null. Code regenerates the "
-                                  "line items for the new matrix.")
+                                  "without line items and cell changes when regenerate_plan is true, else null. "
+                                  "Code regenerates the line items and the brief changes for the new matrix.")
     return payload

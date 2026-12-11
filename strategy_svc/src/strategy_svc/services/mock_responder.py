@@ -93,11 +93,6 @@ def _body(payload: dict, matrix: dict) -> dict:
     just = {f"{c}_{s}": _text(4, f"{c.title()} at the {s} stage") for c in channels for s in stages}
     just.update({f"total_{c}": _text(3, f"The {c} total") for c in channels})
     just.update({f"total_{s}": _text(3, f"The {s} total") for s in stages})
-    changes = []
-    cell = _budget_cell(payload["media_brief_text"])
-    if cell:
-        changes.append({"sheet": cell[0], "cell": cell[1], "new_value": round(cell[2] * 0.9),
-                        "reasoning": _text(3, "Reducing this line budget by 10 percent")})
     return {
         "brief_profile": {**{k: profile.get(k) for k in ("brand", "domain", "subdomain", "objective", "market",
                                                          "currency")},
@@ -106,7 +101,6 @@ def _body(payload: dict, matrix: dict) -> dict:
         "client_split": _client_split(payload["media_brief_text"]),
         "matrix_pct": matrix,
         "matrix_justification": just,
-        "cell_changes": changes,
         "projections": [{"metric": "Blended CPM", "value": "about 8 in the brief currency",
                          "basis": "assumption: memory campaigns in the same domain"}],
         "layers": {"proposed": {"summary": "Rebalanced 3x3 plan led by the objective's lead channels.",
@@ -148,6 +142,14 @@ def respond(payload: dict) -> str:
         return json.dumps(_body(payload, _matrix(payload)))
     if payload.get("task") == "strategy_line_items":
         return json.dumps({"line_items": _line_items(payload)})
+    if payload.get("task") == "strategy_brief_changes":
+        cell = _budget_cell(payload["media_brief_text"])
+        changes = [] if not cell else [{"sheet": cell[0], "cell": cell[1], "new_value": round(cell[2] * 0.9),
+                                        "reasoning": {"change": f"{cell[1]} moves from {cell[2]:g} to {round(cell[2] * 0.9)}",
+                                                      "why": "The plan moves part of the programmatic budget to new channels",
+                                                      "evidence": "Memory campaigns in this domain used a mixed split",
+                                                      "impact": "The brief's programmatic budgets now follow the plan"}}]
+        return json.dumps({"cell_changes": changes})
     if payload.get("task") == "strategy_chat":
         channels = payload["matrix_definition"]["channels"]
         totals = _requested_totals(payload["user_message"], channels)

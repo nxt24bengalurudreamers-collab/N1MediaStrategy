@@ -1,5 +1,7 @@
 # Optimization input: campaign folder, KPI table, proposal and traceability (V1)
 
+> **Superseded 2026-12-11 by optimization v1 (decision D-076).** Current design: `doc/data/optimization_v1_pipeline.md`; flows: `doc/flowDetails/optimization_v1_flow.md`, `doc/flowDetails/optimization_v1_review_memory_flow.md`. Kept for history; the daily-file, quadrant and KPI-table code it describes was removed.
+
 Status: **Implemented** (owner instruction I-53, 2026-12-10; decisions D-052 to D-056). The code follows this page. Flow: `doc/flowDetails/optimization_run_flow.md`. Config: `optimization_svc/config/kpi_catalogue.json`.
 
 ## 1. What changes from the daily-file design

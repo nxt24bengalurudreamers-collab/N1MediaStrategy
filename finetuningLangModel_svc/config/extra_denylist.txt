@@ -1,0 +1,3 @@
+# Extra terms that must never reach the domain SLM: competitor names, product lines, agencies, people.
+# One term per line. Lines starting with # are ignored. Matching is case-insensitive.
+# Policy: doc/governance/18_slm_learning_anonymisation.md section 2 (T2).

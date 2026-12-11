@@ -1,4 +1,4 @@
-"""Historical optimization memory (doc/data/optimization_memory_v1.md, decision D-072).
+"""Historical optimization memory (doc/data/optimization_memory_v1.md, decision D-079).
 
 Table optimization_memory (migration optimization_svc/0003). The first time the table is empty it is seeded from the
 synthetic CSV (OPTIMIZATION_MEMORY_SEED_FILE, 50 rows). Every approved optimization run adds one row: brand, domain,
@@ -69,8 +69,9 @@ def all_rows(engine) -> list[dict]:
 
 
 def fetch_similar(engine, brief: dict, brief_text: str, checkpoint_day: int, max_rows: int,
-                  domain: str | None, subdomain: str | None) -> dict:
-    rows = all_rows(engine)
+                  domain: str | None, subdomain: str | None, environment_id: str | None = None) -> dict:
+    """Tenant isolation: only seed rows (shared, fictional) and pipeline rows of the caller's environment."""
+    rows = [r for r in all_rows(engine) if r["source"] == "synthetic_seed" or r["environment_id"] == environment_id]
     wanted = [w for w in (_norm(domain), _norm(subdomain)) if w]
     hits = [r for r in rows if _norm(r["domain"]) in wanted or _norm(r["subdomain"]) in wanted]
     basis = "brief vertical equals a memory domain or subdomain"

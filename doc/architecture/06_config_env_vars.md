@@ -172,3 +172,27 @@ Read by `strategy_svc` only. Design: `doc/data/strategy_brief_refinement_v1.md` 
 | `LLM_MAX_OUTPUT_TOKENS` | `16000` (strategy `.env`) | Room for the full plan body |
 
 `CHANNEL_MIX_PRIORS_FILE` is no longer read by the strategy pipeline (the playbook and memory replace the priors).
+
+## 11. Optimization v1 variables (2026-12-11, D-076 to D-084)
+
+Read by `optimization_svc/src/optimization_svc/config.py` at every run. Details: `doc/data/optimization_v1_pipeline.md` section 9.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `CAMPAIGN_FOLDERS_ROOT` | `localOnly/general/inputs/CH031_DV360_Synthetic_Datasets` (local `.env`) | Folder of campaign folders (test pack: DS01 simplified) |
+| `OPTIMIZATION_DIMENSION_FILES` | `creative=*Creative*.csv,device=*Device*.csv,geography=*Geography*.csv` | Dimension → file glob |
+| `OPTIMIZATION_DIMENSION_COLUMNS` | `creative=Creative\|Creative Size\|Creative Type,device=Device Type\|Environment,geography=Country\|Region` | Group-by columns per dimension |
+| `OPTIMIZATION_LINE_ITEM_SOURCE` | `creative` | Dimension file for line pacing and KPIs |
+| `OPTIMIZATION_SDF_IO_FILE` / `OPTIMIZATION_SDF_LI_FILE` | `*SDF-InsertionOrders*.csv` / `*SDF-LineItems*.csv` | SDF globs |
+| `OPTIMIZATION_PIVOT_KPIS_FILE` | `optimization_svc/config/pivot_kpis_v1.json` | KPI formulas and brief KPI aliases |
+| `OPTIMIZATION_TRAILING_DAYS` | `3` | Trailing window for KPI trend and run rate |
+| `OPTIMIZATION_STAGE_KEYWORDS` | see config.py | Funnel stage keywords per insertion order name |
+| `OPTIMIZATION_PLAYBOOK_FILE` / `OPTIMIZATION_PLAYBOOK_MAX_CHARS` | playbook `.pptx` / `60000` | Playbook and prompt cap |
+| `OPTIMIZATION_MEMORY_SEED_FILE` / `OPTIMIZATION_MEMORY_MAX_ROWS` | `optimization_svc/data/optimization_memory_seed_v1.csv` / `8` | Memory seed, rows per prompt |
+| `OPTIMIZATION_RESCALE_WARN_PCT` | `1` | Allocation gap tolerated before repair / reconcile warning |
+| `OPTIMIZATION_SEVERE_KPI_INDEX` / `OPTIMIZATION_SEVERE_PACING_POINTS` | `0.85` / `15` | Code-signal thresholds |
+| `OPTIMIZATION_REASONING_MIN_LINES` / `OPTIMIZATION_REASONING_MAX_LINES` | `5` / `10` | Reasoning length |
+
+## 12. Domain SLM fine-tuning variables (2026-12-11, D-085 to D-090)
+
+Container `finetuningLangModel_svc` (command line only in V1). The full list with defaults is in `doc/architecture/18_domain_slm_finetuning_v1.md` section 7 and `finetuningLangModel_svc/.env.example`. Secrets: `FT_LINEAGE_SALT`, `HF_TOKEN` (empty in the template). Gates: `FT_MIN_COMPANIES_PER_GROUP`, `FT_MIN_RECORDS_PER_GROUP`, `FT_REQUIRE_APPROVAL`, `FT_MIN_TRAIN_RECORDS`. Model: `FT_BASE_MODEL_KEY`.

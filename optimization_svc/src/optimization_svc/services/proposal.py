@@ -142,20 +142,47 @@ def body_from_plan(plan: dict) -> dict:
             "projections": plan.get("projections", [])}
 
 
-def _allocate(remaining: float, raw: dict[str, float], baseline: dict[str, float]) -> tuple[dict[str, float], float]:
-    """Scale the model amounts so they add to the remaining budget exactly (cents). Returns (amounts, scale)."""
+def _allocate(remaining: float, raw: dict[str, float], baseline: dict[str, float]
+              ) -> tuple[dict[str, float], float, str]:
+    """Make the model amounts add to the remaining budget exactly (cents), keeping the model's intent.
+
+    Lines the model cut keep their cut. A shortfall goes to the lines it increased (else the lines it kept), in
+    proportion to their amounts. An excess is taken from the increases first, then from every line in proportion.
+    Returns (amounts, model total / remaining, method)."""
     total = sum(raw.values())
     if total <= 0:
         raw, total = dict(baseline), sum(baseline.values())
-    if total <= 0:
-        return {k: 0.0 for k in raw}, 1.0
-    scale = remaining / total
-    out = {k: round(v * scale, 2) for k, v in raw.items()}
+    if total <= 0 or remaining <= 0:
+        return {k: 0.0 for k in raw}, 1.0, "nothing to allocate"
+    out = dict(raw)
+    gap = remaining - total
+    method = "exact"
+    if abs(gap) > 0.5:
+        up = {k: v for k, v in out.items() if v > baseline.get(k, 0) + 0.5}
+        if gap > 0:
+            receivers = up or {k: v for k, v in out.items() if v >= baseline.get(k, 0) - 0.5 and v > 0} or out
+            weight = sum(receivers.values()) or 1.0
+            for k, v in receivers.items():
+                out[k] = v + gap * v / weight
+            method = "shortfall added to the lines the model increased" if up else "shortfall added to kept lines"
+        else:
+            excess = -gap
+            increase = {k: out[k] - baseline.get(k, 0) for k in up}
+            inc_total = sum(increase.values())
+            take = min(excess, inc_total)
+            for k, inc in increase.items():
+                out[k] -= take * inc / inc_total if inc_total else 0
+            left = excess - take
+            if left > 0.5:
+                base_total = sum(out.values())
+                out = {k: v * (base_total - left) / base_total for k, v in out.items()}
+            method = "excess taken from the model's increases" + (" and then from every line" if left > 0.5 else "")
+    out = {k: round(max(v, 0.0), 2) for k, v in out.items()}
     residual = round(remaining - sum(out.values()), 2)
     if out and residual:
         biggest = max(out, key=out.get)
         out[biggest] = round(out[biggest] + residual, 2)
-    return out, scale
+    return out, total / remaining, method
 
 
 def assemble(body: dict, ref: dict, provider: dict, run_id: str, cfg: OptimizationConfig, settings,
@@ -179,10 +206,13 @@ def assemble(body: dict, ref: dict, provider: dict, run_id: str, cfg: Optimizati
             raw[l["line_item_id"]] = kept
         else:
             raw[l["line_item_id"]] = float(_num(item.get("new_remaining_budget")) or 0.0)
-    amounts, scale = _allocate(remaining, raw, baseline)
+    amounts, scale, method = _allocate(remaining, raw, baseline)
     if abs(scale - 1) * 100 > cfg.rescale_warn_pct:
-        warnings.append(f"the model allocated {sum(raw.values()):,.2f} of {remaining:,.2f} remaining; code rescaled "
-                        f"every line by {scale:.4f} so the plan stays exactly within budget")
+        warnings.append(f"the model allocated {sum(raw.values()):,.2f} of {remaining:,.2f} remaining; code reconciled "
+                        f"the difference ({method}) so the plan stays exactly within budget")
+    for l in lines:
+        if baseline[l["line_item_id"]] > 0 and amounts[l["line_item_id"]] == 0:
+            warnings.append(f"{l['name']} gets no remaining budget: this pauses the line for the rest of the flight")
     level = str(body["verdict"]["level"]).strip().lower()
 
     ios = []
@@ -285,7 +315,7 @@ def assemble(body: dict, ref: dict, provider: dict, run_id: str, cfg: Optimizati
         "reasoning": reasoning,
         "proposal": {"remaining_budget": remaining, "days_remaining": analysis["as_of"]["days_remaining"],
                      "insertion_orders": ios, "stage_split": stage_split, "dimension_actions": dimension_actions,
-                     "rescale_factor": round(scale, 6)},
+                     "model_total_vs_remaining": round(scale, 6), "reconcile_method": method},
         "memory_used": {"basis": ref["memory"]["basis"], "rows": ref["memory"]["rows"]},
         "playbook": ref["playbook"],
         "guardrails": analysis["guardrails"],

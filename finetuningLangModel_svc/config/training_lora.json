@@ -1,0 +1,33 @@
+{
+  "_doc": "QLoRA settings for train/train_lora.py. Sized for one 24 GB GPU (NVIDIA L4) and a 4 B model. Design: doc/architecture/18_domain_slm_finetuning_v1.md section 4 (S8).",
+  "quantisation": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_use_double_quant": true
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "task_type": "CAUSAL_LM"
+  },
+  "trainer": {
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 0.0002,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "max_seq_length": 2048,
+    "logging_steps": 10,
+    "eval_strategy": "epoch",
+    "save_strategy": "epoch",
+    "save_total_limit": 2,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "report_to": "none"
+  },
+  "max_train_hours": 6
+}

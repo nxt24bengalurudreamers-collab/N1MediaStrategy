@@ -1,0 +1,51 @@
+{
+  "_doc": "Candidate base models for the domain SLM. Selected by FT_BASE_MODEL_KEY. Comparison and choice: doc/architecture/19_slm_base_model_comparison.md (D-085). Check licence and model card again before the first training run (Q-085).",
+  "default_key": "qwen3_4b_instruct",
+  "models": {
+    "qwen3_4b_instruct": {
+      "hf_model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "params_b": 4.0,
+      "licence": "Apache-2.0",
+      "gated": false,
+      "chat_template": "model",
+      "lora_target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+      "status": "selected"
+    },
+    "smollm3_3b": {
+      "hf_model_id": "HuggingFaceTB/SmolLM3-3B",
+      "params_b": 3.1,
+      "licence": "Apache-2.0",
+      "gated": false,
+      "chat_template": "model",
+      "lora_target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+      "status": "runner_up"
+    },
+    "phi4_mini_instruct": {
+      "hf_model_id": "microsoft/Phi-4-mini-instruct",
+      "params_b": 3.8,
+      "licence": "MIT",
+      "gated": false,
+      "chat_template": "model",
+      "lora_target_modules": ["qkv_proj", "o_proj", "gate_up_proj", "down_proj"],
+      "status": "candidate"
+    },
+    "llama32_3b_instruct": {
+      "hf_model_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "params_b": 3.2,
+      "licence": "Llama 3.2 Community Licence",
+      "gated": true,
+      "chat_template": "model",
+      "lora_target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+      "status": "candidate (legal review needed)"
+    },
+    "gemma3_4b_it": {
+      "hf_model_id": "google/gemma-3-4b-it",
+      "params_b": 4.3,
+      "licence": "Gemma Terms of Use",
+      "gated": true,
+      "chat_template": "model",
+      "lora_target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+      "status": "candidate (legal review needed)"
+    }
+  }
+}

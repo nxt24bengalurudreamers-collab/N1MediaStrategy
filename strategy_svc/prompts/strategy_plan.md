@@ -27,9 +27,8 @@ Write the keys in the order of the shape below: first the evidence, then your ma
 1. **Client split** (`client_split`): the share of budget the client gave to search, social and programmatic, as stated or as implied by the brief's line items (for example, display, video, YouTube and Connected TV bought in DV360 are programmatic). Explain the basis in one sentence.
 2. **Insertion order matrix** (`matrix_pct`): 9 percentages, one per channel and funnel stage, adding to 100. This is your recommended split of the whole budget. Fit the objective, the playbook rules and the memory learnings. Fund a cell with 0 only when the playbook or the market rules it out, and say why.
 3. **Justifications** (`matrix_justification`): one entry per cell (9) and per total (`total_search`, `total_social`, `total_programmatic`, `total_awareness`, `total_consideration`, `total_conversion`). Each entry is a set of named slots, one full sentence each (code joins them into a 3 to 6 sentence paragraph). Fill every slot with specific domain reasoning for this brand: the role of the channel at that stage, the audience, the format, the KPI it is judged on, the playbook rule and the memory learning that support it. A cell you set to 0 still gets all slots: say why it is left out.
-4. **Refined brief cells** (`cell_changes`): the cells of the client's brief whose value you would change (for example a line item budget, a KPI target, a frequency cap, a pacing setting). Use only sheet names and cell addresses that appear in `media_brief_text` and hold a value. Give the new value in the same unit and type as the old one, and a **3 to 6 sentence** reasoning (about 50 to 110 words). Never change the total budget cell, the currency, the flight dates or the advertiser details. When your matrix changes the budget of a channel the client already buys, the brief's budget cells for that channel must change with it: list each of those cells. Keep the changed brief consistent with your matrix: for each channel that already has budget lines in the brief, the changed budgets of those lines add up to that channel's budget in your matrix (new channels live only in the matrix). Do not set a budget to 0 unless the line is meant to stop, and say so. The reasoning uses the four named slots shown below.
-5. **Projections** (`projections`): a few expected outcomes (reach, CPM, CPA ...). Each states its basis. These are assumptions, never observed facts.
-6. **Layers**: `proposed` (summary and 3 to 5 highlights) and `justified` (reasoning, labelled assumptions, confidence, risks, what would change the answer, the memory campaign ids and playbook slides you cited).
+4. **Projections** (`projections`): a few expected outcomes (reach, CPM, CPA ...). Each states its basis. These are assumptions, never observed facts.
+5. **Layers**: `proposed` (summary and 3 to 5 highlights) and `justified` (reasoning, labelled assumptions, confidence, risks, what would change the answer, the memory campaign ids and playbook slides you cited).
 
 ## Exact shape of your answer
 
@@ -69,12 +68,6 @@ Return one JSON object with exactly these keys. No prose outside JSON, no markdo
     "...": "the same four slots for total_social, total_programmatic, total_awareness, total_consideration, total_conversion"
   },
   "client_split": {"search": 0, "social": 0, "programmatic": 100, "basis": "one sentence"},
-  "cell_changes": [
-    {"sheet": "<sheet name from the brief>", "cell": "<cell address that holds a value>",
-     "new_value": "<the refined value, same type and unit as the original>",
-     "reasoning": {"change": "one sentence: what changes", "why": "one sentence: the reason",
-                   "evidence": "one sentence: memory id or playbook slide", "impact": "one sentence: effect on the plan"}}
-  ],
   "projections": [{"metric": "string", "value": "string", "basis": "assumption: ..."}],
   "layers": {
     "proposed": {"summary": "string", "highlights": ["string"]},
@@ -88,7 +81,7 @@ Return one JSON object with exactly these keys. No prose outside JSON, no markdo
 ## Rules
 
 - Percentages only. Code turns your percentages into amounts that add to `total_budget` exactly.
-- Do not write line items in this answer. A second step splits each insertion order into line items for the matrix you decide.
+- Do not write line items or brief cell changes in this answer. Two further steps split each insertion order into line items and refine the brief's cells for the matrix you decide.
 - Respect the guardrails in the brief and the playbook (viewability, invalid traffic, brand safety, frequency caps, market availability). Guardrails are never traded for KPI.
 - Do not include personal data. Do not invent client facts: a number is from the brief, from memory, or a labelled assumption.
 - Write for a media planner: concrete, specific, no filler.

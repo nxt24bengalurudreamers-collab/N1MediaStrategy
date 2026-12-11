@@ -265,7 +265,7 @@ def run_pipeline(ctx: RunContext, case: dict) -> None:
     brief_text = " ".join(str(v) for v in (brief["advertiser"], brief.get("vertical"), brief.get("subdomain"),
                                            brief["campaign_name"], brief["objective"]) if v)
     memory = json_safe(fetch_similar(ctx.engine, brief, brief_text, analysis["as_of"]["days_elapsed"],
-                                     cfg.memory_max_rows, brief.get("vertical"), brief.get("subdomain")))
+                                     cfg.memory_max_rows, brief.get("vertical"), brief.get("subdomain"), ctx.env))
     for row in memory["rows"]:
         add_link(ctx.engine, ctx.run_id, ctx.env, "run", ctx.run_id, "used_memory", "optimization_memory",
                  row["memory_id"], ctx.actor_id)

@@ -1,0 +1,115 @@
+source,target,service,reason
+doc/00_project_instructions_log.md,platform_svc/doc/00_project_instructions_log.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/01_product_vision_and_scope.md,platform_svc/doc/01_product_vision_and_scope.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/02_development_philosophy_and_phases.md,platform_svc/doc/02_development_philosophy_and_phases.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/03_glossary.md,platform_svc/doc/03_glossary.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/api/09_api_contract.md,platform_svc/doc/api/09_api_contract.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/api/api_payload_samples_v1.md,platform_svc/doc/api/api_payload_samples_v1.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/api/api_sequence_optimization_v1.drawio,optimization_svc/doc/api/api_sequence_optimization_v1.drawio,optimization_svc,Optimization use case only
+doc/api/README.md,platform_svc/doc/api/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/04_system_architecture.md,platform_svc/doc/architecture/04_system_architecture.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/05_ai_agent_and_llm_layer.md,platform_svc/doc/architecture/05_ai_agent_and_llm_layer.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/06_config_env_vars.md,platform_svc/doc/architecture/06_config_env_vars.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/12_v1_demo_build_spec.md,platform_svc/doc/architecture/12_v1_demo_build_spec.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/17_v2_parked_optimization_insights_and_three_options.md,optimization_svc/doc/architecture/17_v2_parked_optimization_insights_and_three_options.md,optimization_svc,Optimization use case only
+doc/architecture/18_domain_slm_finetuning_v1.md,finetuningLangModel_svc/doc/architecture/18_domain_slm_finetuning_v1.md,finetuningLangModel_svc,Domain SLM only
+doc/architecture/19_slm_base_model_comparison.md,finetuningLangModel_svc/doc/architecture/19_slm_base_model_comparison.md,finetuningLangModel_svc,Domain SLM only
+doc/architecture/channel_mix_trees_and_markets.jpg,strategy_svc/doc/architecture/channel_mix_trees_and_markets.jpg,strategy_svc,Strategy use case only
+doc/architecture/end_to_end_strategy_to_audit_loop.jpg,platform_svc/doc/architecture/end_to_end_strategy_to_audit_loop.jpg,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/flow1_brief_to_plan_with_analytics_loop.jpg,strategy_svc/doc/architecture/flow1_brief_to_plan_with_analytics_loop.jpg,strategy_svc,Strategy use case only
+doc/architecture/flow1_client_brief_to_final_plan.jpg,strategy_svc/doc/architecture/flow1_client_brief_to_final_plan.jpg,strategy_svc,Strategy use case only
+doc/architecture/flow1_learning_db_and_insights.jpg,strategy_svc/doc/architecture/flow1_learning_db_and_insights.jpg,strategy_svc,Strategy use case only
+doc/architecture/flow2_optimization_strategy_and_memory.jpg,optimization_svc/doc/architecture/flow2_optimization_strategy_and_memory.jpg,optimization_svc,Optimization use case only
+doc/architecture/quadrant_chart_and_ai_tool_review.jpg,optimization_svc/doc/architecture/quadrant_chart_and_ai_tool_review.jpg,optimization_svc,Optimization use case only
+doc/architecture/quadrant_mapping_v1_scope_notes.jpg,optimization_svc/doc/architecture/quadrant_mapping_v1_scope_notes.jpg,optimization_svc,Optimization use case only
+doc/architecture/README.md,platform_svc/doc/architecture/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/sme_playbook_v1_v2_roadmap.jpg,platform_svc/doc/architecture/sme_playbook_v1_v2_roadmap.jpg,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/system_context.drawio,platform_svc/doc/architecture/system_context.drawio,platform_svc,Shared by the whole platform (or by both use cases)
+doc/architecture/testing_legal_governance_checklist.jpg,platform_svc/doc/architecture/testing_legal_governance_checklist.jpg,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/2026-12-11_evidence_db_and_code_checks.md,platform_svc/doc/compliance/2026-12-11_evidence_db_and_code_checks.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/ai_guardrails_evidence.md,platform_svc/doc/compliance/ai_guardrails_evidence.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/ai_impact_assessment.md,platform_svc/doc/compliance/ai_impact_assessment.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/ai_prompt_inventory.md,platform_svc/doc/compliance/ai_prompt_inventory.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/ai_use_case_register_entry.md,platform_svc/doc/compliance/ai_use_case_register_entry.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/audit_event_catalogue.md,platform_svc/doc/compliance/audit_event_catalogue.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/audit_requirement_traceability_matrix.md,platform_svc/doc/compliance/audit_requirement_traceability_matrix.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/data_ownership_classification_register.md,platform_svc/doc/compliance/data_ownership_classification_register.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/data_quality_rules_catalogue.md,platform_svc/doc/compliance/data_quality_rules_catalogue.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/iam_access_control_matrix.md,platform_svc/doc/compliance/iam_access_control_matrix.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/iam_access_lifecycle_and_privileged_access.md,platform_svc/doc/compliance/iam_access_lifecycle_and_privileged_access.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/iam_approval_matrix_and_segregation_of_duties.md,platform_svc/doc/compliance/iam_approval_matrix_and_segregation_of_duties.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/legal_ai_act_classification_memo.md,platform_svc/doc/compliance/legal_ai_act_classification_memo.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/legal_client_ai_and_data_summary.md,platform_svc/doc/compliance/legal_client_ai_and_data_summary.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/legal_data_residency_and_transfer_register.md,platform_svc/doc/compliance/legal_data_residency_and_transfer_register.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/legal_notices_and_terms_drafts.md,platform_svc/doc/compliance/legal_notices_and_terms_drafts.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/legal_open_source_licence_inventory.md,platform_svc/doc/compliance/legal_open_source_licence_inventory.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/legal_subprocessor_register.md,platform_svc/doc/compliance/legal_subprocessor_register.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/ops_observability_and_slo.md,platform_svc/doc/compliance/ops_observability_and_slo.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/privacy_data_inventory_ropa.md,platform_svc/doc/compliance/privacy_data_inventory_ropa.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/privacy_dpia_draft.md,platform_svc/doc/compliance/privacy_dpia_draft.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/privacy_quasi_identifier_and_special_category_review.md,platform_svc/doc/compliance/privacy_quasi_identifier_and_special_category_review.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/privacy_retention_and_rights_procedure.md,platform_svc/doc/compliance/privacy_retention_and_rights_procedure.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/security_controls_assessment_v1.md,platform_svc/doc/compliance/security_controls_assessment_v1.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/security_incident_response_plan.md,platform_svc/doc/compliance/security_incident_response_plan.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/security_key_management_and_rotation.md,platform_svc/doc/compliance/security_key_management_and_rotation.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/security_owasp_llm_top10_mapping.md,platform_svc/doc/compliance/security_owasp_llm_top10_mapping.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/security_threat_model_stride.md,platform_svc/doc/compliance/security_threat_model_stride.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/compliance/vendor_register_and_due_diligence.md,platform_svc/doc/compliance/vendor_register_and_due_diligence.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/data/07_data_model_erd.md,platform_svc/doc/data/07_data_model_erd.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/data/08_dataset_contract_dv360.md,platform_svc/doc/data/08_dataset_contract_dv360.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/data/CH031_DV360_Synthetic_Datasets.zip,platform_svc/doc/data/CH031_DV360_Synthetic_Datasets.zip,platform_svc,Shared by the whole platform (or by both use cases)
+doc/data/data_dictionary_v1.md,platform_svc/doc/data/data_dictionary_v1.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/data/erd_media_engine_v1.drawio,platform_svc/doc/data/erd_media_engine_v1.drawio,platform_svc,Shared by the whole platform (or by both use cases)
+doc/data/optimization_campaign_folder_v1.md,optimization_svc/doc/data/optimization_campaign_folder_v1.md,optimization_svc,Optimization use case only
+doc/data/optimization_memory_v1.md,optimization_svc/doc/data/optimization_memory_v1.md,optimization_svc,Optimization use case only
+doc/data/optimization_v1_pipeline.md,optimization_svc/doc/data/optimization_v1_pipeline.md,optimization_svc,Optimization use case only
+doc/data/plan_json_contract_v1.md,platform_svc/doc/data/plan_json_contract_v1.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/data/README.md,platform_svc/doc/data/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/data/strategy_brief_refinement_v1.md,strategy_svc/doc/data/strategy_brief_refinement_v1.md,strategy_svc,Strategy use case only
+doc/decisions/decision_log.md,platform_svc/doc/decisions/decision_log.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/decisions/README.md,platform_svc/doc/decisions/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/deployment/10_cloud_deployment_plan.md,platform_svc/doc/deployment/10_cloud_deployment_plan.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/deployment/11_build_and_deploy_pipeline.md,platform_svc/doc/deployment/11_build_and_deploy_pipeline.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/deployment/13_database_and_container_images.md,platform_svc/doc/deployment/13_database_and_container_images.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/deployment/README.md,platform_svc/doc/deployment/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/DOC_INDEX.csv,platform_svc/doc/DOC_INDEX.csv,platform_svc,Shared by the whole platform (or by both use cases)
+doc/DOCUMENTATION_LAYOUT.md,platform_svc/doc/DOCUMENTATION_LAYOUT.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/flowDetails/build_deploy_flow.drawio,platform_svc/doc/flowDetails/build_deploy_flow.drawio,platform_svc,Shared by the whole platform (or by both use cases)
+doc/flowDetails/build_deploy_flow.md,platform_svc/doc/flowDetails/build_deploy_flow.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/flowDetails/feedback_loop_flow.drawio,platform_svc/doc/flowDetails/feedback_loop_flow.drawio,platform_svc,Shared by the whole platform (or by both use cases)
+doc/flowDetails/feedback_loop_flow.md,platform_svc/doc/flowDetails/feedback_loop_flow.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/flowDetails/llm_adapter_failover_flow.drawio,platform_svc/doc/flowDetails/llm_adapter_failover_flow.drawio,platform_svc,Shared by the whole platform (or by both use cases)
+doc/flowDetails/llm_adapter_failover_flow.md,platform_svc/doc/flowDetails/llm_adapter_failover_flow.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/flowDetails/optimization_run_flow.drawio,optimization_svc/doc/flowDetails/optimization_run_flow.drawio,optimization_svc,Optimization use case only
+doc/flowDetails/optimization_run_flow.md,optimization_svc/doc/flowDetails/optimization_run_flow.md,optimization_svc,Optimization use case only
+doc/flowDetails/optimization_v1_flow.drawio,optimization_svc/doc/flowDetails/optimization_v1_flow.drawio,optimization_svc,Optimization use case only
+doc/flowDetails/optimization_v1_flow.md,optimization_svc/doc/flowDetails/optimization_v1_flow.md,optimization_svc,Optimization use case only
+doc/flowDetails/optimization_v1_review_memory_flow.drawio,optimization_svc/doc/flowDetails/optimization_v1_review_memory_flow.drawio,optimization_svc,Optimization use case only
+doc/flowDetails/optimization_v1_review_memory_flow.md,optimization_svc/doc/flowDetails/optimization_v1_review_memory_flow.md,optimization_svc,Optimization use case only
+doc/flowDetails/README.md,platform_svc/doc/flowDetails/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/flowDetails/slm_learning_extraction_flow.drawio,finetuningLangModel_svc/doc/flowDetails/slm_learning_extraction_flow.drawio,finetuningLangModel_svc,Domain SLM only
+doc/flowDetails/slm_learning_extraction_flow.md,finetuningLangModel_svc/doc/flowDetails/slm_learning_extraction_flow.md,finetuningLangModel_svc,Domain SLM only
+doc/flowDetails/strategy_run_flow.drawio,strategy_svc/doc/flowDetails/strategy_run_flow.drawio,strategy_svc,Strategy use case only
+doc/flowDetails/strategy_run_flow.md,strategy_svc/doc/flowDetails/strategy_run_flow.md,strategy_svc,Strategy use case only
+doc/flowDetails/v2_parked_optimization_insights_flow.drawio,optimization_svc/doc/flowDetails/v2_parked_optimization_insights_flow.drawio,optimization_svc,Optimization use case only
+doc/flowDetails/v2_parked_optimization_insights_flow.md,optimization_svc/doc/flowDetails/v2_parked_optimization_insights_flow.md,optimization_svc,Optimization use case only
+doc/governance/11_governance_guardrails.md,platform_svc/doc/governance/11_governance_guardrails.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/governance/12_compliance_privacy_security.md,platform_svc/doc/governance/12_compliance_privacy_security.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/governance/13_hitl_pushback_approval.md,platform_svc/doc/governance/13_hitl_pushback_approval.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/governance/14_traceability_explainability_observability.md,platform_svc/doc/governance/14_traceability_explainability_observability.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/governance/15_testing_validation_feedback_loop.md,platform_svc/doc/governance/15_testing_validation_feedback_loop.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/governance/16_suggested_additions.md,platform_svc/doc/governance/16_suggested_additions.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/governance/17_release_readiness_checklist.md,platform_svc/doc/governance/17_release_readiness_checklist.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/governance/18_slm_learning_anonymisation.md,finetuningLangModel_svc/doc/governance/18_slm_learning_anonymisation.md,finetuningLangModel_svc,Domain SLM only
+doc/governance/19_optimization_v1_controls.md,optimization_svc/doc/governance/19_optimization_v1_controls.md,optimization_svc,Optimization use case only
+doc/governance/README.md,platform_svc/doc/governance/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/governance/recommendation_lifecycle.drawio,platform_svc/doc/governance/recommendation_lifecycle.drawio,platform_svc,Shared by the whole platform (or by both use cases)
+doc/incidentAnalysis/README.md,platform_svc/doc/incidentAnalysis/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/inputs/README.md,platform_svc/doc/inputs/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/progress/2026-12-10_progress.md,platform_svc/doc/progress/2026-12-10_progress.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/progress/2026-12-11_progress.md,platform_svc/doc/progress/2026-12-11_progress.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/progress/README.md,platform_svc/doc/progress/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/questions/domain_expert_questions.csv,platform_svc/doc/questions/domain_expert_questions.csv,platform_svc,Shared by the whole platform (or by both use cases)
+doc/questions/README.md,platform_svc/doc/questions/README.md,platform_svc,Shared by the whole platform (or by both use cases)
+doc/README.md,doc/README.md,stays,Owner decision: keep the doc hub README in doc/
+doc/validation/README.md,platform_svc/doc/validation/README.md,platform_svc,Shared by the whole platform (or by both use cases)

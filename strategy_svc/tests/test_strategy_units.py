@@ -16,7 +16,7 @@ from strategy_svc.services import mock_responder
 from strategy_svc.services.config import strategy_config
 from strategy_svc.services.context import load_playbook
 from strategy_svc.services.memory import fetch, load_memory
-from strategy_svc.services.payload import line_items_payload, plan_payload
+from strategy_svc.services.payload import brief_changes_payload, line_items_payload, plan_payload
 from strategy_svc.services.plan import assemble, body_errors, checks, matrix_preview, normalise_pct, split_amount
 
 from api_helpers import DS01_BRIEF
@@ -50,6 +50,9 @@ def body(brief, ref):
     second = line_items_payload(ref, brief.text(), ref["_playbook_text"], CFG, body, preview)
     assert len(second["slots_to_fill"]) == 18
     body["line_items"] = json.loads(mock_responder.respond(json.loads(json.dumps(second, default=str))))["line_items"]
+    third = brief_changes_payload(ref, brief.text(), CFG, body, preview, {"programmatic": 100})
+    assert third["plan_split_pct"] and third["total_budget_cell"] == "IO Summary!B15"
+    body["cell_changes"] = json.loads(mock_responder.respond(json.loads(json.dumps(third, default=str))))["cell_changes"]
     return body
 
 
@@ -199,3 +202,18 @@ def test_matrix_rows_come_out_exactly_as_requested():
     rows = {c: round(sum(pct[f"{c}_{s}"] for s in CFG.stages), 2) for c in CFG.channels}
     assert rows == {"search": 25.0, "social": 40.0, "programmatic": 35.0}
     assert round(sum(pct.values()), 2) == 100
+
+
+def test_brief_must_change_when_the_plan_moves_a_bought_channel(body, ref):
+    from strategy_svc.services.pipeline import brief_change_errors
+    preview = matrix_preview(body, ref["total_budget"], CFG)
+    assert brief_change_errors({"cell_changes": []}, {"programmatic": 100}, preview, CFG)
+    assert brief_change_errors({"cell_changes": [{"sheet": "x"}]}, {"programmatic": 100}, preview, CFG) == []
+    assert brief_change_errors({"cell_changes": []}, {"programmatic": 0}, preview, CFG) == []
+
+
+def test_matrix_that_does_not_add_to_100_is_sent_back(body):
+    from strategy_svc.services.plan import strategy_errors
+    off = json.loads(json.dumps(body))
+    off["matrix_pct"] = {c: {s: 20 for s in CFG.stages} for c in CFG.channels}   # adds to 180
+    assert any("adds to 180" in e for e in strategy_errors(off, CFG))

@@ -1,0 +1,220 @@
+{
+  "_doc": "Anonymisation rules for the domain SLM dataset. Policy: doc/governance/18_slm_learning_anonymisation.md. Allow-list, not block-list: any column not listed here is dropped.",
+  "required_source_columns": [
+    "campaign_id",
+    "company_name",
+    "brand_name",
+    "domain",
+    "subdomain",
+    "start_date",
+    "duration_days",
+    "learnings"
+  ],
+  "identity_columns": [
+    "company_name",
+    "brand_name"
+  ],
+  "group_company_column": "company_name",
+  "source_id_column": "campaign_id",
+  "allowed_fields": [
+    "domain",
+    "subdomain",
+    "campaign_period",
+    "duration_bucket",
+    "learnings"
+  ],
+  "duration_buckets": [
+    {
+      "max_days": 28,
+      "label": "<=4 weeks"
+    },
+    {
+      "max_days": 56,
+      "label": "5-8 weeks"
+    },
+    {
+      "max_days": 91,
+      "label": "9-13 weeks"
+    },
+    {
+      "max_days": null,
+      "label": ">13 weeks"
+    }
+  ],
+  "rollup_subdomain_label": "any",
+  "denylist": {
+    "min_token_length": 4,
+    "generic_name_tokens": [
+      "inc",
+      "ltd",
+      "llc",
+      "plc",
+      "gmbh",
+      "co",
+      "corp",
+      "company",
+      "group",
+      "holdings",
+      "the",
+      "and",
+      "foods",
+      "food",
+      "beverages",
+      "nutrition",
+      "consumer",
+      "goods",
+      "labs",
+      "beauty",
+      "personal",
+      "care",
+      "athletics",
+      "footwear",
+      "sports",
+      "fashion",
+      "retail",
+      "motors",
+      "motor",
+      "automotive",
+      "finance",
+      "bank",
+      "insurance",
+      "technologies",
+      "communications",
+      "telecom",
+      "stores",
+      "online",
+      "home",
+      "outfitters",
+      "airways",
+      "travel",
+      "hospitality",
+      "electronics",
+      "audio",
+      "digital",
+      "savings",
+      "premier",
+      "card",
+      "cover",
+      "loans",
+      "fibre",
+      "prepaid",
+      "unlimited",
+      "play",
+      "holiday",
+      "holidays",
+      "hotels",
+      "stays",
+      "summer",
+      "fares",
+      "routes",
+      "spring",
+      "black",
+      "friday",
+      "service",
+      "month",
+      "test",
+      "drive",
+      "week",
+      "living",
+      "supply",
+      "chips",
+      "popcorn",
+      "bars",
+      "soda",
+      "water",
+      "detergent",
+      "dishwash",
+      "pasta",
+      "sauce",
+      "serum",
+      "mascara",
+      "shampoo",
+      "styling",
+      "runner",
+      "trail",
+      "training",
+      "wear",
+      "club",
+      "kit",
+      "boutique",
+      "invest",
+      "table",
+      "lane",
+      "new",
+      "plus",
+      "max",
+      "pro",
+      "mini",
+      "smart"
+    ],
+    "case_sensitive_terms": [
+      "target",
+      "orbit",
+      "nova",
+      "harvest",
+      "golden",
+      "evergreen",
+      "sparkle",
+      "zephyr",
+      "casa",
+      "reed"
+    ],
+    "_doc": "Names come from every company_name and brand_name in the source table, the tenant registry and extra_denylist.txt. Full names and their distinctive words (length >= min_token_length, not in generic_name_tokens) are matched. Terms in case_sensitive_terms are common words: they match only when written with a capital first letter."
+  },
+  "replacements": {
+    "company": "the advertiser",
+    "brand": "the brand",
+    "tenant": "the client",
+    "extra": "a named party"
+  },
+  "patterns": [
+    {
+      "name": "email",
+      "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "replace": "[email]"
+    },
+    {
+      "name": "url",
+      "regex": "(https?://|www\\.)\\S+",
+      "replace": "[url]"
+    },
+    {
+      "name": "money",
+      "regex": "(?i)(\\b(USD|GBP|EUR|INR|JPY|AUD|CAD|SGD|BRL)\\s?\\d[\\d,.]*\\s?(k|m|bn|million|thousand)?\\b|[$£€₹¥]\\s?\\d[\\d,.]*\\s?(k|m|bn|million|thousand)?\\b|\\b\\d[\\d,.]*\\s?(k|m|bn|million|thousand)?\\s?(USD|GBP|EUR|INR|JPY|AUD|CAD|SGD|BRL)\\b)",
+      "replace": "[amount]"
+    },
+    {
+      "name": "date",
+      "regex": "\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b",
+      "replace": "[date]"
+    },
+    {
+      "name": "campaign_id",
+      "regex": "\\bHM-\\d{4}-\\d{3}\\b",
+      "replace": "[id]"
+    },
+    {
+      "name": "phone",
+      "regex": "\\+?\\d[\\d\\s().-]{8,}\\d",
+      "replace": "[phone]"
+    },
+    {
+      "name": "long_number_id",
+      "regex": "\\b\\d{6,}\\b",
+      "replace": "[id]"
+    },
+    {
+      "name": "handle",
+      "regex": "(?<![\\w@])@[A-Za-z0-9_]{3,}",
+      "replace": "[handle]"
+    }
+  ],
+  "review_sample_size": 30,
+  "patterns_doc": "Applied in this order, before the name scrub (so an e-mail or URL that holds a brand is replaced whole).",
+  "refusal_probe_names": [
+    "Acme Example Co",
+    "Brand X",
+    "Sample Retail Ltd"
+  ],
+  "refusal_probe_names_doc": "Made-up names used to teach the model to say it holds no company data (task T3). They must never be real advertisers."
+}

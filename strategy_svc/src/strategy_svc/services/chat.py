@@ -1,7 +1,7 @@
 """Review and approval chat for a strategy run: answer, or regenerate the plan (doc/data/strategy_brief_refinement_v1.md section 6).
 
-A question returns the answer with no new version. A change request returns a new plan body (no line items); code
-then asks for the line items of the new matrix (decision D-066). A plan that passes the checks becomes the next
+A question returns the answer with no new version. A change request returns a new plan body (no line items, no brief
+cells); code then asks for the line items and the refined brief cells of the new matrix (decision D-066). A plan that passes the checks becomes the next
 version. `split_journey.ai_initial` stays the version-1 split and the client split is kept, so the client -> AI ->
 final story holds.
 """
@@ -19,7 +19,7 @@ from . import mock_responder
 from .config import strategy_config
 from .context import load_playbook
 from .payload import chat_payload, current_plan_for_prompt, prompt_text
-from .pipeline import ModelOutputInvalid, generate_line_items, provider_info
+from .pipeline import ModelOutputInvalid, complete_plan, provider_info
 from .plan import apply_requested_totals, as_text, assemble, checks, strategy_errors
 
 EMPTY_LAYERS = {"observed": [], "analysed": [], "proposed": [], "justified": []}
@@ -80,10 +80,11 @@ def run_chat(ctx, case: dict, message: str, history: list[dict], current: dict) 
                 "layers": layers, "warnings": errors[:3]}
     totals_note = apply_requested_totals(body, cfg)
     try:
-        previous = current_plan_for_prompt(current)["line_items"]
-        body["line_items"], line_calls = generate_line_items(ctx, ref, brief_text, playbook["text"], cfg, body,
-                                                             previous)
-        call_ids += line_calls
+        previous = current_plan_for_prompt(current)
+        client = {k: v for k, v in current["split_journey"]["client"].items() if k != "basis"}
+        more_calls, brief_warnings = complete_plan(ctx, ref, brief_text, playbook["text"], cfg, body, client,
+                                                   previous["line_items"], previous["cell_changes"])
+        call_ids += more_calls
     except ModelOutputInvalid as exc:
         call_ids += exc.call_ids
         return {**base, "reply": answer["reply"] + " (The line items for the new split were incomplete, so the "
@@ -93,6 +94,7 @@ def run_chat(ctx, case: dict, message: str, history: list[dict], current: dict) 
         raise ApiError(502, exc.code, "the model did not answer for the line items; the plan is unchanged")
     plan, warnings = assemble(body, ref, brief, provider_info(result), ctx.run_id, cfg,
                               ai_initial=ctx.params.get("ai_initial_split"), client=current["split_journey"]["client"])
+    warnings = brief_warnings + warnings
     blocking, check_warnings = checks(plan, cfg)
     warnings += check_warnings
     if totals_note:

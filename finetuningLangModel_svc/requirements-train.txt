@@ -1,0 +1,9 @@
+# Training and evaluation stages (S8 to S10). Needs one CUDA GPU of 16 to 24 GB (for example NVIDIA L4).
+-r requirements.txt
+torch>=2.4
+transformers>=4.53
+peft>=0.15
+trl>=0.20
+datasets>=3.0
+accelerate>=1.0
+bitsandbytes>=0.45

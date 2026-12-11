@@ -45,7 +45,7 @@ def _keywords(name: str, default: str) -> dict[str, tuple[str, ...]]:
 
 @dataclass(frozen=True)
 class OptimizationConfig:
-    # One flat CSV per dimension. V1: creative, device, geography (no cross-dimension merge, decision D-070).
+    # One flat CSV per dimension. V1: creative, device, geography (no cross-dimension merge, decision D-077).
     dimension_files: dict[str, str] = field(default_factory=lambda: _pairs(
         "OPTIMIZATION_DIMENSION_FILES",
         "creative=*Creative*.csv,device=*Device*.csv,geography=*Geography*.csv"))

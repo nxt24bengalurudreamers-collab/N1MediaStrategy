@@ -1,38 +1,37 @@
-# optimization_svc: UC-2 Optimization (V1 demo)
+# optimization_svc: optimization v1 (programmatic mid-flight optimization)
 
-Serves `/api/optimization/v1/*` (see `doc/api/09_api_contract.md`). One DV360 Standard Daily Line Item file is uploaded through `platform_svc`, then this service:
+Serves `/api/optimization/v1/*` (catalogue `doc/api/09_api_contract.md`, samples `doc/api/api_payload_samples_v1.md`). Design: `doc/data/optimization_v1_pipeline.md`. Flows: `doc/flowDetails/optimization_v1_flow.md`, `doc/flowDetails/optimization_v1_review_memory_flow.md`. Controls: `doc/governance/19_optimization_v1_controls.md`.
 
-1. parses the file and builds three pivot tables (line item, day, channel);
-2. runs the code analysis: pacing %, KPI index, quadrant, tracking break, horizon envelope, viewability guardrail;
-3. asks the LLM for actions inside the envelope (offline `mock` responder by default);
-4. checks the plan in code (grounding, tracking first, step size, budget) and saves it as a versioned plan;
-5. takes chat requests that can regenerate the plan, and exports an Excel plan after human approval.
+A planner selects a campaign folder (finalized media brief, SDF insertion orders and line items, creative, device and geography CSVs). This service:
 
-Flow: `doc/flowDetails/optimization_run_flow.md` and `doc/flowDetails/optimization_run_flow.drawio`.
+1. reads every file into a DataFrame (PII-flagged files excluded) and builds **one pivot per dimension** with its KPIs (no cross-dimension merge);
+2. computes the **analysis to date** in code: budget, spend, remaining, pacing by campaign, insertion order, funnel stage and line item; KPI index against the brief targets (to date and trailing 3 days); guardrails; what works; a code signal;
+3. loads the **playbook** and the **historical optimization memory** of the same domain (own environment + 50 synthetic seed rows);
+4. asks the LLM for the analysis narrative, the **verdict** (very necessary / can optimize / no need), **5–10 lines of reasoning** and the **new remaining budget per line item**; code checks, repairs once, reconciles and totals;
+5. serves the review chat (explain or regenerate a version), approval (adds **one memory row**) and the **optimized strategy file** (Excel in the brief layout).
 
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `src/optimization_svc/main.py` | FastAPI app (`optimization_svc.main:app`) |
-| `src/optimization_svc/api/` | Run routes from `platform_svc`, plus pivots and analysis-summary reads |
-| `src/optimization_svc/models/` | Constants and the analysis window and horizon types (no I/O) |
-| `src/optimization_svc/ingest/` | DV360 daily file parser and the reference brief loader |
-| `src/optimization_svc/analytics/` | Pivots, and the analysis rules (pacing, KPI index, quadrant, envelope, guardrail) |
-| `src/optimization_svc/services/` | Pipeline, chat, plan assembly, code checks, LLM payload, offline responder |
-| `src/optimization_svc/export/` | Excel workbook of the approved plan |
-| `config/` | `kpi_definitions.json` (KPI names, formulas, source columns) |
-| `prompts/` | Plan and chat prompts (`optimization_plan.md`, `optimization_chat.md`) |
-| `migrations/` | `0001_optimization_v1.sql` (run summary table) |
-| `fixtures/` | Expected results for DS01 and DS02 |
-| `tools/` | `smoke_optimization.py`, a CLI run against a live stack |
-| `tests/` | pytest suite |
+| `src/optimization_svc/config.py` | Optimization settings from environment variables |
+| `src/optimization_svc/api/routes.py` | Run routes (from `platform_svc`), campaign folders, pivots, analysis, trace, memory, `on_approved` |
+| `src/optimization_svc/ingest/campaign_folder.py` | Folder listing, manifest, CSV reader (DV360 footer cut), PII scan, SDF settings |
+| `src/optimization_svc/analytics/` | `kpis.py` (KPI arithmetic), `pivots.py` (dimension, line item, day pivots, highlights), `pacing.py` (analysis to date, code signal) |
+| `src/optimization_svc/services/` | `pipeline.py`, `proposal.py` (contract, checks, assembly), `payload.py`, `chat.py`, `memory.py`, `mock_responder.py` |
+| `src/optimization_svc/export/excel.py` | Optimized strategy workbook |
+| `config/pivot_kpis_v1.json` | KPI formulas, column names, brief KPI aliases |
+| `data/optimization_memory_seed_v1.csv` | 50 synthetic memory rows (built by `tools/build_optimization_memory.py`) |
+| `prompts/` | `optimization_plan.md`, `optimization_chat.md` (`optimization.v3`) |
+| `migrations/` | `0001` run summary (legacy), `0002` inputs, files, KPI tables, `0003` analysis and memory |
+| `tests/` | pytest suite (pivots, analysis, contract, memory, API flow) |
 
 ## Rules
 
 - Imports only `platform_svc`. Never imports `strategy_svc`.
-- All arithmetic is done in code. The model reads the results and proposes actions; it never writes to an ad platform.
-- Thresholds and identifiers come from environment variables (`platform_svc/src/platform_svc/settings.py`) or from `config/`.
+- All arithmetic is done in code. The model proposes; it never writes to an ad platform. A human approves every plan.
+- Thresholds, file patterns and models come from environment variables (`config.py`, `platform_svc` settings).
 
 ## Commands
 
@@ -40,10 +39,6 @@ From the repository root:
 
 ```
 .venv\Scripts\python.exe scripts\run_service.py optimization_svc
-.venv\Scripts\python.exe -m pytest optimization_svc/tests -q -W ignore
-.venv\Scripts\python.exe optimization_svc\tools\smoke_optimization.py
+.venv\Scripts\python.exe -m pytest optimization_svc/tests -q
+.venv\Scripts\python.exe optimization_svc\tools\build_optimization_memory.py
 ```
-
-## Status
-
-Implemented for the V1 demo (instruction I-38). Product-owner review of the documents is still open.

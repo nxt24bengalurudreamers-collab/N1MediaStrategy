@@ -73,8 +73,14 @@ def strategy_errors(body: dict, cfg: StrategyConfig) -> list[str]:
             v = _num(row.get(st))
             if v is None or v < 0:
                 errors.append(f"matrix_pct.{ch}.{st} must be a number >= 0")
-    if not errors and sum(_num(_lower_keys(matrix[c])[s]) for c in cfg.channels for s in cfg.stages) <= 0:
-        errors.append("matrix_pct adds to 0")
+    if not errors:
+        total = sum(_num(_lower_keys(matrix[c])[s]) for c in cfg.channels for s in cfg.stages)
+        if total <= 0:
+            errors.append("matrix_pct adds to 0")
+        elif abs(total - 100) > 1 and not body.get("requested_channel_totals"):
+            # Code would rescale the cells, and the justifications would then quote numbers the plan does not have.
+            errors.append(f"matrix_pct adds to {total:g}, not 100; give the 9 percentages that add to 100 and "
+                          "quote those numbers in the justifications")
     just = _lower_keys(body.get("matrix_justification"))
     if not isinstance(just, dict):
         errors.append("matrix_justification must be an object with one text per cell and per total")

@@ -6,7 +6,7 @@ Status: **Living folder.** Created 2026-12-10 with the design set; filled as the
 
 ## What goes here
 
-- Files `11_` to `16_`
+- Files `11_` to `17_` (`17_` is the release-readiness checklist; its workbooks live in `releaseChecklist/`)
 - Lifecycle diagram (`recommendation_lifecycle.drawio`)
 
 ## What does not go here

@@ -1,13 +1,15 @@
 """Strategy pipeline: uploaded media brief to plan version 1 (doc/flowDetails/strategy_run_flow.md).
 
 Stages after 'uploading' (which the route marks done): extracting_text, loading_context, calling_llm,
-parsing_llm_output, validating, saved. Two model calls (decision D-066): the plan (matrix, justifications, brief cell
-changes, layers), then the line items for the decided matrix, one slot per line item. Each call has one repair retry.
+parsing_llm_output, validating, saved. Three model calls (decision D-066): the plan (evidence, matrix, justifications,
+client split, layers); then, in parallel, the line items (one slot per line item) and the refined brief cells for the
+decided matrix. Each call has one repair retry.
 A plan that fails the code checks is saved as an invalid version and the run ends in needs_review.
 """
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
 from platform_svc.llm import LLMFailed, call_llm
@@ -19,8 +21,8 @@ from . import mock_responder
 from .config import StrategyConfig, strategy_config
 from .context import load_playbook
 from .memory import fetch, load_memory
-from .payload import line_items_payload, plan_payload, prompt_text
-from .plan import _num, assemble, checks, line_item_errors, matrix_preview, parse_json, strategy_errors
+from .payload import brief_changes_payload, line_items_payload, plan_payload, prompt_text
+from .plan import _num, _split_pct, assemble, checks, line_item_errors, matrix_preview, parse_json, strategy_errors
 
 
 class ModelOutputInvalid(Exception):
@@ -64,6 +66,48 @@ def generate_line_items(ctx: RunContext, ref: dict, brief_text: str, playbook_te
     return answer["line_items"], calls
 
 
+def brief_change_errors(answer: dict, client_split: dict, preview: dict, cfg: StrategyConfig) -> list[str]:
+    changes = answer.get("cell_changes")
+    if not isinstance(changes, list):
+        return ["cell_changes must be a list"]
+    moved = [c for c in cfg.channels if client_split.get(c, 0) > 0
+             and abs(sum(preview[f"{c}_{s}"]["pct"] for s in cfg.stages) - client_split[c]) > 1]
+    if moved and not changes:
+        return [f"the plan changes the budget of {', '.join(moved)}, which the brief already buys, so the brief's "
+                "budget cells for it must change"]
+    return []
+
+
+def refine_brief(ctx: RunContext, ref: dict, brief_text: str, cfg: StrategyConfig, body: dict, client_split: dict,
+                 previous: list[dict] | None = None) -> tuple[list[dict], list[str], list[str]]:
+    """Third call. Returns (cell changes, llm call ids, warnings). An incomplete answer is a warning, not a failure."""
+    preview = matrix_preview(body, float(ref["total_budget"]), cfg)
+    user_text = json.dumps(brief_changes_payload(ref, brief_text, cfg, body, preview, client_split, previous),
+                           default=str, ensure_ascii=False)
+    try:
+        answer, _, calls = ask(ctx, "strategy_brief_changes", prompt_text("strategy_brief_changes.md"), user_text,
+                               lambda b: brief_change_errors(b, client_split, preview, cfg))
+    except ModelOutputInvalid as exc:
+        return [], exc.call_ids, [f"refined brief: {exc}"]
+    return answer["cell_changes"], calls, []
+
+
+def complete_plan(ctx: RunContext, ref: dict, brief_text: str, playbook_text: str, cfg: StrategyConfig, body: dict,
+                  client_split: dict, previous_lines: list[dict] | None = None,
+                  previous_changes: list[dict] | None = None) -> tuple[list[str], list[str]]:
+    """Line items and refined brief cells for the decided matrix, asked in parallel. Fills body in place.
+
+    Returns (llm call ids, warnings). ModelOutputInvalid from the line items propagates.
+    """
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        lines = pool.submit(generate_line_items, ctx, ref, brief_text, playbook_text, cfg, body, previous_lines)
+        brief = pool.submit(refine_brief, ctx, ref, brief_text, cfg, body, client_split, previous_changes)
+        changes, brief_calls, warnings = brief.result()
+        body["line_items"], line_calls = lines.result()
+    body["cell_changes"] = changes
+    return line_calls + brief_calls, warnings
+
+
 def resolve_total(ref: dict, body: dict, brief) -> None:
     """Code-read total first. Otherwise the model's total, only if the cell it names holds that number."""
     if ref["total_budget"]:
@@ -101,7 +145,7 @@ def run_pipeline(ctx: RunContext, case: dict) -> None:
     ctx.done("loading_context", f"playbook {playbook['slides']} slides; memory {len(memory['campaigns'])} campaigns "
                                 f"({', '.join(memory['domains']) or 'no domain match'})")
 
-    ctx.start("calling_llm", f"provider {ctx.settings.llm_provider}: plan, then line items")
+    ctx.start("calling_llm", f"provider {ctx.settings.llm_provider}: plan, then line items and refined brief")
     user_text = json.dumps(plan_payload(ref, brief_text, playbook["text"], cfg), default=str, ensure_ascii=False)
     try:
         body, result, _ = ask(ctx, "strategy_plan", prompt_text("strategy_plan.md"), user_text,
@@ -111,7 +155,8 @@ def run_pipeline(ctx: RunContext, case: dict) -> None:
         except NeedsReview:
             ctx.failed("calling_llm", "total budget not found")
             raise
-        body["line_items"], _ = generate_line_items(ctx, ref, brief_text, playbook["text"], cfg, body)
+        client = _split_pct(body.get("client_split"), cfg)
+        _, brief_warnings = complete_plan(ctx, ref, brief_text, playbook["text"], cfg, body, client)
     except ModelOutputInvalid as exc:
         ctx.failed("calling_llm", f"{exc.purpose}: {exc}")
         raise NeedsReview("LLM_INVALID_OUTPUT", f"the {exc.purpose} answer missed required parts after one repair: "
@@ -120,6 +165,7 @@ def run_pipeline(ctx: RunContext, case: dict) -> None:
 
     ctx.start("parsing_llm_output", "matrix to 100%, budgets from the total, cell changes against the file")
     plan, warnings = assemble(body, ref, brief, provider_info(result), ctx.run_id, cfg)
+    warnings = brief_warnings + warnings
     ctx.update_params({"reference": ref, "ai_initial_split": plan["split_journey"]["current"]})
     ctx.done("parsing_llm_output", f"{len(plan['insertion_orders'])} insertion orders, "
                                    f"{sum(len(io['line_items']) for io in plan['insertion_orders'])} line items, "

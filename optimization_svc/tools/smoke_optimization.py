@@ -1,5 +1,8 @@
 #!/usr/bin/env python
-"""Smoke test for the optimization V1 flow against a running stack (platform and optimization services over HTTP).
+"""Smoke test for the optimization v1 flow against a running stack (platform and optimization services over HTTP).
+
+Signs in, selects the campaign folder (default DS01 = the simplified test pack), starts a run, waits, and prints the
+stages, the verdict, the reasoning and the new allocation (doc/data/optimization_v1_pipeline.md).
 
 Usage, from the repo root, with both services started (start.bat or scripts/run_service.py):
     .venv\\Scripts\\python.exe optimization_svc\\tools\\smoke_optimization.py
@@ -19,8 +22,7 @@ from pathlib import Path
 import httpx
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_FILE = (ROOT / "doc" / "data" / "CH031_DV360_Synthetic_Datasets" / "CH031_DV360_Synthetic_Datasets"
-                / "DS01_NorthwindSnacks_US_Awareness" / "01_DV360_Standard_Daily_LineItem.csv")
+DEFAULT_FOLDER = "DS01"
 DEFAULT_USE_CASE = "optimization_ds01_northwind_us_awareness"
 ACTIVE_STATUSES = ("queued", "running")
 
@@ -63,16 +65,20 @@ def print_stages(run: dict) -> None:
 
 
 def print_plan(plan: dict) -> None:
+    an, v = plan["analysis_to_date"], plan["verdict"]
+    c = an["campaign"]
     print(f"plan version {plan['plan_meta']['version']}, within budget: {plan['budget']['within_budget']}")
-    print("diagnosis:")
-    for line in plan["diagnosis"]:
-        print(f"  {line['line_item_id']} {line['name']}: pacing {line['pacing_pct']}% ({line['pace_status']}), "
-              f"KPI index {line['kpi_index']} ({line['kpi_status']}), quadrant {line['quadrant']}, "
-              f"tracking break {'yes' if line['tracking_break'] else 'no'}")
-    print("actions:")
-    for action in plan["actions"]:
-        print(f"  {action['action_id']} {action['line_item_id']} {action['action_type']}: "
-              f"{action['from_amount']:,.2f} -> {action['to_amount']:,.2f} ({action['change_pct']:+.2f}%)")
+    print(f"day {an['as_of']['days_elapsed']} of {an['as_of']['flight_days']}: spent {c['spend_to_date']:,.2f} of "
+          f"{c['budget']:,.2f} (pacing {c['pacing_pct']}%), remaining {plan['budget']['remaining']:,.2f}")
+    print(f"verdict: {v['label']} (code signal {v['code_signal']}): {v['headline']}")
+    print("reasoning:")
+    for line in plan["reasoning"]["lines"]:
+        print(f"  - {line}")
+    print("new allocation of the remaining budget:")
+    for io in plan["proposal"]["insertion_orders"]:
+        for li in io["line_items"]:
+            print(f"  {li['line_item_id']} {li['name']}: {li['baseline_remaining']:,.2f} -> {li['new_remaining']:,.2f} "
+                  f"({li['change_pct']:+.2f}%)")
     for warning in plan["validation"].get("warnings", []):
         print(f"warning: {warning}")
 
@@ -84,15 +90,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--user", default="nike.planner")
     parser.add_argument("--password-env", default="SEED_PASSWORD_NIKE_PLANNER",
                         help="name of the environment variable that holds the password")
-    parser.add_argument("--file", type=Path, default=DEFAULT_FILE, help="DV360 daily file (CSV)")
+    parser.add_argument("--folder", default=DEFAULT_FOLDER, help="campaign folder id (dataset id, for example DS01)")
     parser.add_argument("--use-case", default=DEFAULT_USE_CASE)
     parser.add_argument("--timeout", type=float, default=300.0, help="seconds to wait for the run")
     parser.add_argument("--poll", type=float, default=1.0, help="seconds between status checks")
     args = parser.parse_args(argv)
 
-    if not args.file.exists():
-        print(f"error: daily file not found: {args.file}")
-        return 1
     password = resolve_password(args.password_env)
     platform = args.platform_url.rstrip("/") + "/api/platform/v1"
     optimization = args.optimization_url.rstrip("/") + "/api/optimization/v1"
@@ -112,15 +115,12 @@ def run_flow(args: argparse.Namespace, password: str, platform: str, optimizatio
         headers = {"Authorization": f"Bearer {login.json()['token']}"}
         print(f"signed in as {args.user}")
 
-        with args.file.open("rb") as handle:
-            uploaded = client.post(f"{platform}/uploads", headers=headers,
-                                   files={"file": (args.file.name, handle, "text/csv")},
-                                   data={"use_case_id": args.use_case})
-        if uploaded.status_code != 201:
-            print(f"upload failed: {error_text(uploaded)}")
+        selected = client.post(f"{optimization}/campaign-folders/{args.folder}/select", headers=headers)
+        if selected.status_code != 201:
+            print(f"folder selection failed: {error_text(selected)}")
             return 1
-        upload_id = uploaded.json()["upload_id"]
-        print(f"uploaded {args.file.name} as {upload_id}")
+        upload_id = selected.json()["upload_id"]
+        print(f"selected {selected.json()['folder_name']} as {upload_id} ({selected.json()['file_count']} files)")
 
         started = client.post(f"{optimization}/runs", headers=headers,
                               json={"upload_id": upload_id, "use_case_id": args.use_case})
@@ -146,9 +146,9 @@ def run_flow(args: argparse.Namespace, password: str, platform: str, optimizatio
         if run["current_version"] >= 1:
             plan = client.get(f"{optimization}/runs/{run_id}/plan", headers=headers).json()
             print_plan(plan)
-        summary = client.get(f"{optimization}/runs/{run_id}/analysis-summary", headers=headers)
-        if summary.status_code == 200:
-            print(f"quadrant counts: {summary.json()['quadrant_counts']}")
+        memory = client.get(f"{optimization}/runs/{run_id}/memory", headers=headers)
+        if memory.status_code == 200:
+            print(f"memory rows used: {[m['memory_id'] for m in memory.json()['used']]}")
 
     return 0 if run["status"] == "succeeded" else 1
 

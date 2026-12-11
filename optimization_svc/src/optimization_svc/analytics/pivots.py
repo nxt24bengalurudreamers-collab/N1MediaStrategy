@@ -1,7 +1,7 @@
 """Pivot tables for optimization v1 (doc/data/optimization_v1_pipeline.md section 4).
 
 One pivot per dimension file, grouped by that file's dimension columns only: geography and its KPIs, device and its
-KPIs, creative and its KPIs. Dimensions are never crossed with each other (decision D-070). Two structural pivots
+KPIs, creative and its KPIs. Dimensions are never crossed with each other (decision D-077). Two structural pivots
 come from the line item source file: line item totals (pacing and KPI against target) and day totals (run rate).
 """
 from __future__ import annotations

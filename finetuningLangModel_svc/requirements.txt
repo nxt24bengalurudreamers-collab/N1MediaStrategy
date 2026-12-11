@@ -1,0 +1,4 @@
+# Dataset stages (S1 to S6): extraction, anonymisation, SFT dataset. No GPU.
+pandas>=2.1
+openpyxl>=3.1
+pytest>=8.0

@@ -1,5 +1,7 @@
 # Flow — Optimization run (campaign folder, V1 demo)
 
+> **Superseded 2026-12-11 by optimization v1 (decision D-076).** Current design: `doc/data/optimization_v1_pipeline.md`; flows: `doc/flowDetails/optimization_v1_flow.md`, `doc/flowDetails/optimization_v1_review_memory_flow.md`. Kept for history; the daily-file, quadrant and KPI-table code it describes was removed.
+
 Status: **Accepted for build** (owner instruction I-53, decisions D-052 to D-054). Implemented in `optimization_svc`. Diagram: `doc/flowDetails/optimization_run_flow.drawio` (still the earlier single-file design; regenerate from this page). Design: `doc/data/optimization_campaign_folder_v1.md`. Build spec: `doc/architecture/12_v1_demo_build_spec.md` sections 7.2, 7.3 and 11. Contract: `doc/data/plan_json_contract_v1.md`. Containers: `frontend_svc`, `platform_svc`, `optimization_svc`.
 
 ## Trigger
@@ -97,4 +99,4 @@ A planner in the Optimization tab chooses a campaign (use case) and clicks **Sel
 | Submit an action for approval, approval matrix by amount and type | `POST /api/optimization/v1/actions/{action_id}/submit` | V2 (V1 approves the whole plan) |
 | Applied-manually record per action | `optimization_actions` (applied_manually) | V2 (V1 records the approved Excel only) |
 | Browser upload of a campaign folder | Multi-file upload | V2 (V1 reads the server folder) |
-| Graphs and dashboards per campaign | Charts from the KPI tables | V2 (the tables are stored for them) |
+| Graphs and dashboards per campaign | Charts from the KPI tables | V2, parked: `doc/architecture/17_v2_parked_optimization_insights_and_three_options.md` (also the chat dock and three options) |
