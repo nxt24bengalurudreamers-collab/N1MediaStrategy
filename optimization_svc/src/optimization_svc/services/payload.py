@@ -12,7 +12,8 @@ from ..config import VERDICTS, OptimizationConfig
 from .proposal import OUTPUT_CONTRACT, PROMPT_VERSION
 
 PROMPTS_DIR = PROJECT_ROOT / "optimization_svc" / "prompts"
-MEMORY_FIELDS = ("memory_id", "brand_name", "domain", "subdomain", "market", "objective", "checkpoint_label",
+# Memory rows reach the model by domain only: no brand, company or subdomain of another campaign (owner, 2026-12-11).
+MEMORY_FIELDS = ("memory_id", "domain", "market", "objective", "checkpoint_label",
                  "pacing_pct", "kpi_snapshot", "situation", "action_taken", "reasoning", "outcome", "verdict_level",
                  "planner_notes", "source")
 

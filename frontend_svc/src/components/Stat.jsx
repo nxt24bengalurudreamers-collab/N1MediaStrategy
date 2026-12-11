@@ -1,19 +1,15 @@
 import { LayerBadge } from './Badge.jsx';
 
-// One labelled number inside a <dl>. Numbers are right-aligned by the .num class.
-export default function Stat({ label, value, layer }) {
+// One labelled number inside a <dl>, as a small tile: label and layer badge on top, the value below.
+export default function Stat({ label, value, layer, hint }) {
   return (
     <div className="stat">
       <dt>
-        {label}
-        {layer && (
-          <>
-            {' '}
-            <LayerBadge layer={layer} />
-          </>
-        )}
+        <span className="stat-label">{label}</span>
+        {layer && <LayerBadge layer={layer} />}
       </dt>
-      <dd className="num">{value}</dd>
+      <dd>{value}</dd>
+      {hint && <p className="stat-hint">{hint}</p>}
     </div>
   );
 }

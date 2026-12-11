@@ -39,5 +39,14 @@ Rules:
 9. Settings changes (bid, frequency cap, creative rotation, geography or device bid adjustments) go in
    proposal.line_items[].settings_changes and proposal.dimension_actions, each with evidence.
 
+10. Each line item's reason (proposal.line_items[].reason) is numeric and specific: the amount moved with the
+   currency, where it comes from or goes to, and the KPI numbers that justify it. Example: "+2,578 GBP from
+   LUM_UK_PR_Prospecting_Display_InMarket: trailing CPA 159 against a 116 target (index 0.73), while this line holds
+   CPA 98 (index 1.18) and pacing 91%." A line that keeps its amount says why it is kept, with its KPI index and
+   pacing. Never write generic reasons such as "to enhance performance".
+11. If the input carries planner notes or instructions (planner_inputs or chat context), they take priority over your
+   own preferences. Apply them as given unless they break the budget, a failed guardrail or the data, and say in the
+   reasoning how you applied them.
+
 Return one JSON object only, with exactly the keys of output_contract: analysis_summary, verdict, reasoning,
 proposal, projections. No markdown, no text outside the JSON.

@@ -1,17 +1,29 @@
 import { formatCell, humanize } from '../format.js';
 import { LayerBadge } from './Badge.jsx';
 
-const LAYERS = ['observed', 'analysed', 'proposed', 'justified'];
+const LAYERS = [
+  { id: 'observed', hint: 'What the data shows' },
+  { id: 'analysed', hint: 'What was calculated' },
+  { id: 'proposed', hint: 'What to change' },
+  { id: 'justified', hint: 'Why, with risks' },
+];
 
-// Renders any JSON value as readable text: lists, key/value pairs or plain values.
+const isEmpty = (v) =>
+  v === null || v === undefined || v === '' || (Array.isArray(v) && v.length === 0) ||
+  (typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0);
+
+// True when no layer carries anything (for example a chat reply to a greeting).
+export function layersEmpty(layers) {
+  return !layers || LAYERS.every(({ id }) => isEmpty(layers[id]));
+}
+
+// Renders any JSON value as readable text: lists, label/value rows or plain values.
 export function LayerValue({ value }) {
-  if (value === null || value === undefined || value === '') {
-    return <p className="muted">Nothing recorded.</p>;
-  }
+  if (isEmpty(value)) return <p className="muted small">Nothing recorded.</p>;
   if (Array.isArray(value)) {
-    if (value.length === 0) return <p className="muted">Nothing recorded.</p>;
+    const plain = value.every((item) => item === null || typeof item !== 'object');
     return (
-      <ul className="plain-list">
+      <ul className={plain ? 'layer-list' : 'layer-list layer-list-rich'}>
         {value.map((item, index) => (
           <li key={index}>
             <LayerValue value={item} />
@@ -37,19 +49,20 @@ export function LayerValue({ value }) {
   return <span>{formatCell(value)}</span>;
 }
 
-// Four-layer accordion: observed, analysed, proposed, justified.
-export default function FourLayers({ layers }) {
+// Four layers as a grid of cards: observed, analysed, proposed, justified. `compact` stacks them (chat column).
+export default function FourLayers({ layers, compact = false }) {
   return (
-    <div className="four-layers">
-      {LAYERS.map((layer) => (
-        <details key={layer} className="layer">
-          <summary>
-            <LayerBadge layer={layer} />
-          </summary>
+    <div className={compact ? 'four-layers four-layers-compact' : 'four-layers'}>
+      {LAYERS.map(({ id, hint }) => (
+        <article key={id} className={`layer-card layer-card-${id}`}>
+          <header className="layer-card-head">
+            <LayerBadge layer={id} />
+            <span className="layer-hint">{hint}</span>
+          </header>
           <div className="layer-body">
-            <LayerValue value={layers?.[layer]} />
+            <LayerValue value={layers?.[id]} />
           </div>
-        </details>
+        </article>
       ))}
     </div>
   );

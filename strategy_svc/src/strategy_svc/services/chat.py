@@ -93,7 +93,8 @@ def run_chat(ctx, case: dict, message: str, history: list[dict], current: dict) 
     except LLMFailed as exc:
         raise ApiError(502, exc.code, "the model did not answer for the line items; the plan is unchanged")
     plan, warnings = assemble(body, ref, brief, provider_info(result), ctx.run_id, cfg,
-                              ai_initial=ctx.params.get("ai_initial_split"), client=current["split_journey"]["client"])
+                              ai_initial=ctx.params.get("ai_initial_split"), client=current["split_journey"]["client"],
+                              ai_initial_reasoning=ctx.params.get("ai_initial_reasoning"))
     warnings = brief_warnings + warnings
     blocking, check_warnings = checks(plan, cfg)
     warnings += check_warnings

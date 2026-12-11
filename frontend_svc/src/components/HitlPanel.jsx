@@ -14,8 +14,8 @@ function chatBlockedReason(run, approved) {
   return null;
 }
 
-// Right column. Keyed by run id in the parent, so local state resets for each run.
-export default function HitlPanel({ service, state }) {
+// Right column (opens from the bottom-right button). Keyed by run id in the parent, so local state resets for each run.
+export default function HitlPanel({ service, state, onClose }) {
   const { runId, run, approved, canApprove } = state;
   const [modalOpen, setModalOpen] = useState(false);
   const [approvedVersion, setApprovedVersion] = useState(null);
@@ -49,16 +49,23 @@ export default function HitlPanel({ service, state }) {
     <section className="panel hitl" aria-labelledby="hitl-title">
       <div className="section-head">
         <h2 id="hitl-title">Review and approval</h2>
-        {run?.status !== 'needs_review' && (
-          <button
-            type="button"
-            className="btn"
-            disabled={approved || !canApprove}
-            onClick={() => setModalOpen(true)}
-          >
-            {approved ? 'Approved' : approveLabel}
-          </button>
-        )}
+        <span className="head-actions">
+          {run?.status !== 'needs_review' && (
+            <button
+              type="button"
+              className="btn"
+              disabled={approved || !canApprove}
+              onClick={() => setModalOpen(true)}
+            >
+              {approved ? 'Approved' : approveLabel}
+            </button>
+          )}
+          {onClose && (
+            <button type="button" className="icon-btn" onClick={onClose} title="Minimize" aria-label="Minimize review and approval">
+              ✕
+            </button>
+          )}
+        </span>
       </div>
       {approved && (
         <div className="approved-bar" role="status">

@@ -1,13 +1,29 @@
 import { formatCell, formatNumber, formatPercent, humanize } from '../format.js';
 import { LayerBadge } from './Badge.jsx';
+import { Donut } from './Charts.jsx';
+import Stat from './Stat.jsx';
+import Why from './Why.jsx';
+import { confidenceBand } from '../format.js';
 
 // Strategy plan (strategy_plan.v2): split journey, 3x3 matrices, justifications, line items,
 // refined brief cells and the memory used. Values are shown as the API returns them.
 
 const title = (s) => humanize(s ?? '');
 
-function SplitJourney({ journey, channels, version }) {
+// Reasoning per channel: from the split journey, or (plans saved before it carried reasoning) from the
+// channel-total justifications of this version. The AI proposal column falls back only on version 1.
+function channelReasoning(journey, explanations, version) {
+  const fromTotals = Object.fromEntries(
+    (explanations ?? []).filter((e) => e.kind === 'channel_total').map((e) => [e.element.replace(/^total_/, ''), e.justification])
+  );
+  const current = journey.current_reasoning ?? fromTotals;
+  const initial = journey.ai_initial_reasoning ?? (Number(version) === 1 ? fromTotals : null);
+  return { current, initial };
+}
+
+function SplitJourney({ journey, channels, version, explanations }) {
   if (!journey) return null;
+  const why = channelReasoning(journey, explanations, version);
   return (
     <section className="plan-section" aria-labelledby="journey-title">
       <h3 id="journey-title">
@@ -31,8 +47,16 @@ function SplitJourney({ journey, channels, version }) {
                 <tr key={c}>
                   <th scope="row">{title(c)}</th>
                   <td className="num">{formatPercent(journey.client?.[c])}</td>
-                  <td className="num">{formatPercent(journey.ai_initial?.[c])}</td>
-                  <td className="num strong">{formatPercent(journey.current?.[c])}</td>
+                  <td className="num">
+                    <Why reasoning={why.initial?.[c]} title={`Why ${title(c)} at ${formatPercent(journey.ai_initial?.[c])} (AI proposal)`}>
+                      {formatPercent(journey.ai_initial?.[c])}
+                    </Why>
+                  </td>
+                  <td className="num strong">
+                    <Why reasoning={why.current?.[c]} title={`Why ${title(c)} at ${formatPercent(journey.current?.[c])} (v${version})`}>
+                      {formatPercent(journey.current?.[c])}
+                    </Why>
+                  </td>
                   <td className={`num ${delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : ''}`}>
                     {delta > 0 ? '+' : ''}
                     {formatNumber(delta, 2)} pts
@@ -44,6 +68,9 @@ function SplitJourney({ journey, channels, version }) {
         </table>
       </div>
       {journey.client?.basis && <p className="small muted">Client split basis: {journey.client.basis}</p>}
+      {Object.keys(why.current ?? {}).length > 0 && (
+        <p className="small muted">Hover a proposed number to see the model's reasoning for it.</p>
+      )}
     </section>
   );
 }
@@ -223,7 +250,7 @@ function MemoryUsed({ memory }) {
       {campaigns.map((m) => (
         <article key={m.campaign_id} className="memory-card">
           <h4>
-            {m.campaign_id} · {m.brand_name} ({m.subdomain}, {m.market}, {m.objective})
+            {m.domain} · {m.market} · {m.objective}
           </h4>
           <p className="small muted">
             {m.start_date} to {m.end_date} · {m.kpi_results}
@@ -235,6 +262,111 @@ function MemoryUsed({ memory }) {
   );
 }
 
+// Confidence score (0 to 100): how close the proposed channel split is to the client brief's split.
+// The service computes and stores it; the same formula is applied here for plans saved before it did.
+function ConfidenceScore({ journey, channels }) {
+  let score = journey?.confidence_score;
+  if (score == null && journey?.client && journey?.current) {
+    const clientTotal = channels.reduce((s, c) => s + (Number(journey.client[c]) || 0), 0);
+    if (clientTotal > 0) {
+      const moved = channels.reduce((s, c) => s + Math.abs((Number(journey.current[c]) || 0) - (Number(journey.client[c]) || 0)), 0) / 2;
+      score = Math.max(0, Math.round((100 - moved) * 10) / 10);
+    }
+  }
+  if (score == null) return null;
+  const band = confidenceBand(score);
+  return (
+    <div className={`confidence confidence-${band.key}`}>
+      <span className="confidence-label">
+        Confidence score <LayerBadge layer="analysed" />
+      </span>
+      <span className="confidence-value">
+        {formatNumber(score, 0)}
+        <span className="confidence-max">/100</span>
+      </span>
+      <span className="confidence-band">{band.label}</span>
+      <span className="confidence-hint">Agreement between the proposed and the client channel split</span>
+    </div>
+  );
+}
+
+// Executive summary: confidence, budget and the largest channel on the left; on the right, each channel's move
+// against the client brief (points of share), from the client split to the current proposal.
+function ExecutiveSummary({ plan, m }) {
+  const currency = plan.budget?.currency ?? '';
+  const shares = m.channels.map((c) => ({ c, v: Number(m.row_totals_pct?.[c]) || 0 }));
+  const top = [...shares].sort((a, b) => b.v - a.v)[0];
+  const j = plan.split_journey;
+  const moves = j
+    ? m.channels.map((c) => ({
+        c,
+        client: Number(j.client?.[c]) || 0,
+        now: Number(j.current?.[c]) || 0,
+        d: (Number(j.current?.[c]) || 0) - (Number(j.client?.[c]) || 0),
+      }))
+    : [];
+  return (
+    <section className="plan-section exec-summary" aria-labelledby="exec-title">
+      <h3 id="exec-title">Executive summary</h3>
+      <div className="exec-grid">
+        <div className="exec-left">
+          <ConfidenceScore journey={j} channels={m.channels} />
+          <dl className="summary-grid">
+            <Stat label={`Total budget (${currency})`} layer="observed" value={formatNumber(plan.budget?.total, 0)} />
+            <Stat label="Largest channel" layer="proposed" value={top ? `${title(top.c)} · ${formatPercent(top.v)}` : '—'} />
+          </dl>
+        </div>
+        {moves.length > 0 && (
+          <div className="exec-moves" aria-label="Channel moves against the client brief">
+            <span className="exec-moves-title">Against the client brief</span>
+            {moves.map((x) => {
+              const dir = x.d >= 0.05 ? 'up' : x.d <= -0.05 ? 'down' : 'flat';
+              return (
+                <div key={x.c} className={`move-card move-card-${dir}`}>
+                  <span className="move-card-channel">{title(x.c)}</span>
+                  <span className="move-card-delta">
+                    {dir === 'up' ? '▲' : dir === 'down' ? '▼' : '■'} {x.d > 0 ? '+' : ''}
+                    {formatNumber(x.d, 1)} pts
+                  </span>
+                  <span className="move-card-range">
+                    {formatPercent(x.client)} → <strong>{formatPercent(x.now)}</strong>
+                  </span>
+                  <span className="move-card-bar" aria-hidden="true">
+                    <span className="move-card-bar-client" style={{ width: `${Math.min(x.client, 100)}%` }} />
+                    <span className="move-card-bar-now" style={{ width: `${Math.min(x.now, 100)}%` }} />
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function SplitCharts({ m }) {
+  return (
+    <section className="plan-section" aria-labelledby="split-charts-title">
+      <h3 id="split-charts-title">
+        Proposed split <LayerBadge layer="proposed" />
+      </h3>
+      <div className="chart-grid">
+        <Donut
+          title="Share of budget by channel"
+          items={m.channels.map((c) => ({ label: title(c), value: m.row_totals_pct?.[c] }))}
+          centerLabel="Channels"
+        />
+        <Donut
+          title="Share of budget by funnel stage"
+          items={m.stages.map((st) => ({ label: title(st), value: m.col_totals_pct?.[st] }))}
+          centerLabel="Stages"
+        />
+      </div>
+    </section>
+  );
+}
+
 export default function StrategyPlan({ plan }) {
   const m = plan.matrix;
   if (!m) return <p className="muted">This plan version has no insertion order matrix.</p>;
@@ -243,7 +375,14 @@ export default function StrategyPlan({ plan }) {
   const money = (v) => formatNumber(v, 2);
   return (
     <>
-      <SplitJourney journey={plan.split_journey} channels={m.channels} version={plan.plan_meta?.version} />
+      <ExecutiveSummary plan={plan} m={m} />
+      <SplitCharts m={m} />
+      <SplitJourney
+        journey={plan.split_journey}
+        channels={m.channels}
+        version={plan.plan_meta?.version}
+        explanations={plan.matrix_explanations}
+      />
       <section className="plan-section" aria-labelledby="matrix-title">
         <h3 id="matrix-title">
           Insertion order matrix <LayerBadge layer="proposed" />

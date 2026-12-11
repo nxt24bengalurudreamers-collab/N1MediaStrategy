@@ -3,16 +3,53 @@
 Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
 
 - **Sign in**: username and password. The token is kept in the browser session only.
-- **Top bar**: product name, environment (switcher for platform admins only), user and role, log out. A banner
-  reads "Synthetic demo data, AI proposes only, nothing is sent to an ad platform".
+- **Top bar** (one row, I-62): product name; the section tabs **Strategy**, **Optimization** and **Admin** (admins
+  only); the environment chip (switcher for admins); and a round **avatar with the user's initials**. Clicking the
+  avatar opens the account menu: name, role, environment and **Log out**. There is no demo banner.
 - **Strategy and Optimization tabs** (same layout):
-  - Left column, top: use case, file picker (`.xlsx` for strategy, `.csv` for optimization), Upload and run.
-  - Left column, under the upload: the stage strip (uploading, extracting, calling the LLM, parsing the output,
-    validating, saved) polled from the run.
-  - Left column, bottom: the AI output for the chosen version: budget bar, channel split or quadrant diagnosis,
-    insertion orders or actions, guardrails, the four layers, and projections in a dashed box.
-  - Right column: review and approval. Chat, with each reply's four layers and a "new plan version" tag. The
-    top-right button opens the approval pop-up: Approve, or "Let me review once again" (closes, no call). After
-    approval: Download Excel and a 1 to 5 rating.
+  - Top row, side by side (each half of the main area): **Upload** and **Stages**. One minimize button on
+    either panel collapses both to their headers.
+    - Upload (strategy): a drop zone beside the "Upload and run" button (drag and drop, or click to browse). There is no use-case picker: the use
+      case is the first one whose accepted file types match the chosen file. A file no use case accepts is
+      refused with the accepted types listed. Optimization keeps the campaign picker, sized to its content with
+      "Select folder and run" next to it (the server reads the campaign folder; nothing is uploaded).
+    - Stages: the stage strip (uploading, extracting, calling the LLM, parsing the output, validating, saved)
+      polled from the run, run status and trace id. A spinner shows on the running stage and in the header
+      while the run is active. The LLM provider and model name are not shown.
+  - Below: **Proposed strategy** (Strategy tab) or **Proposed optimization** (Optimization tab). The section
+    heading stays pinned while the output scrolls. Only the latest plan version is shown; there is no version picker in V1. Order:
+    - Executive summary at the top. Strategy: the confidence score (0 to 100, agreement between the proposed and
+      the client channel split, banded High, Medium or Low), total budget and largest channel on the left; on the right, one
+      card per channel (search, social, programmatic) with its move in points against the client brief, the client
+      and current shares, and a bar comparing them. Optimization: the verdict, checkpoint, spent, remaining, pacing,
+      line items on KPI target, confidence, and the lead summary line.
+    - Charts. Strategy: donuts of the proposed share by channel and by funnel stage. Optimization: donuts of
+      the remaining budget by funnel stage, baseline beside proposed, and a bar chart of each line item's KPI
+      index to date against target (100 percent line; direction-adjusted so higher is better), flagged on or
+      off target. Hover shows the slice share, or the target and actual values.
+    - Strategy channel split journey: hover (or focus) a number in the AI proposal or Current column to see the
+      model's reasoning for that share.
+    - Optimization: **Proposed changes** right after the executive summary: each budget move as a numbered item
+      with the amount and currency, the line item it comes from and the one it goes to (remaining budget before and
+      after for each), and its justification beside it; then settings changes and dimension actions, each with its
+      evidence. Moves are paired by code from the plan's line-item amounts (largest first); nothing is re-allocated.
+      The guardrails table shows the metric, the rule (for example "≥ 70%"), what it applies to, the result, and the
+      failing line items or the note. Historical memory shows only domain, checkpoint, verdict, situation and
+      action (no brand, company or subdomain). Then "What is working and what is not", the analysis, verdict, reasoning, new assignment
+      matrix, pivots and memory. Strategy: split journey, matrices, justifications, line items, brief changes,
+      memory.
+    - The four layers as a 2 × 2 grid of cards (observed, analysed, proposed, justified), each with a coloured
+      top edge and a one-line hint; labels and values line up in two columns. Layer labels throughout are small
+      coloured eyebrow text with a dot, not pills.
+    - V1: output that failed validation (for example, shares not summing to 100) is shown as returned, under a
+      warning that lists the failed checks; approval stays blocked. If the output cannot be laid out, it is
+      shown as raw JSON.
+  - **Review and approval** is closed by default: a floating chat-icon button at the bottom right opens it as the
+    right 30 percent column (upload and stages then take 35 percent each). Its close button minimizes it again;
+    the chat keeps its state. Inside: chat bubbles (planner on the right, assistant on the left), suggestion
+    chips when the chat is empty, each reply's four layers (collapsed; hidden when the reply has none, for example
+    a greeting) and a "new plan version" tag. The message box floats at the bottom of the column. While the model is answering, a "Thinking..." bubble with a spinner shows and the Send button
+    spins. The approve button opens the approval pop-up: Approve, or "Let me review once again" (closes, no
+    call). After approval: Download Excel and a 1 to 5 rating.
 - **Admin tab** (admins only): analytics, AI ops (LLM calls, providers, errors, fallbacks), governance (audit
   events, uploads with PII findings, approvals), users (list and create).

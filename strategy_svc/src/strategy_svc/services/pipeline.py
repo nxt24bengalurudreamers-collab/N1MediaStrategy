@@ -166,7 +166,8 @@ def run_pipeline(ctx: RunContext, case: dict) -> None:
     ctx.start("parsing_llm_output", "matrix to 100%, budgets from the total, cell changes against the file")
     plan, warnings = assemble(body, ref, brief, provider_info(result), ctx.run_id, cfg)
     warnings = brief_warnings + warnings
-    ctx.update_params({"reference": ref, "ai_initial_split": plan["split_journey"]["current"]})
+    ctx.update_params({"reference": ref, "ai_initial_split": plan["split_journey"]["current"],
+                       "ai_initial_reasoning": plan["split_journey"]["current_reasoning"]})
     ctx.done("parsing_llm_output", f"{len(plan['insertion_orders'])} insertion orders, "
                                    f"{sum(len(io['line_items']) for io in plan['insertion_orders'])} line items, "
                                    f"{len(plan['refined_brief']['cell_changes'])} brief cells changed")

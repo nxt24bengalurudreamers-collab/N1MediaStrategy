@@ -33,14 +33,6 @@ function clearAppSession() {
   }
 }
 
-function Banner() {
-  return (
-    <div className="demo-banner" role="note">
-      Synthetic demo data · AI proposes only · nothing is sent to an ad platform
-    </div>
-  );
-}
-
 export default function App() {
   const [phase, setPhase] = useState(() => (getToken() ? 'checking' : 'anonymous'));
   const [user, setUser] = useState(null);
@@ -143,7 +135,6 @@ export default function App() {
   if (phase === 'anonymous') {
     return (
       <div className="app-shell">
-        <Banner />
         <Login onLogin={handleLogin} />
       </div>
     );
@@ -160,29 +151,15 @@ export default function App() {
         envBusy={envBusy}
         onSwitchEnvironment={handleSwitchEnvironment}
         onLogout={handleLogout}
+        tabs={tabs}
+        activeTab={tab}
+        onSelectTab={setSavedTab}
       />
-      <Banner />
       {envError && (
         <div className="page-alert">
           <ErrorAlert error={envError} title="Environment" />
         </div>
       )}
-      <div className="tabs" role="tablist" aria-label="Sections">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`tab-${t.id}`}
-            aria-selected={tab === t.id}
-            aria-controls={`panel-${t.id}`}
-            className="tab"
-            onClick={() => setSavedTab(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
       <main className="app-main">
         {/* Both workspaces stay mounted so a running stage strip keeps polling when the tab is hidden. */}
         {WORKSPACES.map((ws) => (

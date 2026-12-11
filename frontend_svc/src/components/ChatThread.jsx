@@ -1,7 +1,12 @@
 import { useEffect, useId, useState } from 'react';
 import { api } from '../api/client.js';
 import { ErrorAlert } from './Alert.jsx';
-import FourLayers from './FourLayers.jsx';
+import FourLayers, { layersEmpty } from './FourLayers.jsx';
+
+const SUGGESTIONS = {
+  strategy: ['Why this channel split?', 'What does the memory say for this domain?', 'Move 5 points from search to social'],
+  optimization: ['Why is this change necessary?', 'Which line items lose budget, and why?', 'Keep prospecting flat and re-run'],
+};
 
 export default function ChatThread({ service, runId, historyReady, enabled, blockedReason, onPlanChanged }) {
   const [items, setItems] = useState([]);
@@ -70,12 +75,26 @@ export default function ChatThread({ service, runId, historyReady, enabled, bloc
     <div className="chat">
       <div className="chat-log-wrap">
         {items.length === 0 && enabled && (
-          <p className="muted small">Ask a question about the plan, or request a change.</p>
+          <div className="chat-empty">
+            <p className="chat-empty-title">Ask about the plan or request a change</p>
+            <div className="chips">
+              {(SUGGESTIONS[service] ?? []).map((s) => (
+                <button key={s} type="button" className="chip" onClick={() => setDraft(s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
         <ol className="chat-log" aria-live="polite" aria-label="Chat with the assistant">
           {items.map((m, index) => (
             <li key={m.message_id ?? index} className={`msg msg-${m.role}`}>
-              <div className="msg-role">{m.role === 'user' ? 'You' : 'Assistant'}</div>
+              <div className="msg-role">
+                <span className={`msg-avatar msg-avatar-${m.role}`} aria-hidden="true">
+                  {m.role === 'user' ? 'You' : 'AI'}
+                </span>
+                {m.role === 'user' ? 'You' : 'Assistant'}
+              </div>
               <p className="msg-text">{m.content}</p>
               {m.regenerated && <span className="tag">New plan version v{m.plan_version}</span>}
               {m.warnings?.length > 0 && (
@@ -85,20 +104,36 @@ export default function ChatThread({ service, runId, historyReady, enabled, bloc
                   ))}
                 </ul>
               )}
-              {m.role === 'assistant' && m.layers && (
+              {m.role === 'assistant' && !layersEmpty(m.layers) && (
                 <details className="layer-block">
                   <summary>Four layers</summary>
-                  <FourLayers layers={m.layers} />
+                  <FourLayers layers={m.layers} compact />
                 </details>
               )}
             </li>
           ))}
+          {sending && (
+            <li className="msg msg-assistant msg-thinking" role="status">
+              <div className="msg-role">
+                <span className="msg-avatar msg-avatar-assistant" aria-hidden="true">AI</span>
+                Assistant
+              </div>
+              <span className="thinking">
+                <span className="spinner" aria-hidden="true" /> Thinking
+                <span className="dots" aria-hidden="true">
+                  <span>.</span>
+                  <span>.</span>
+                  <span>.</span>
+                </span>
+              </span>
+            </li>
+          )}
         </ol>
       </div>
       {!enabled && blockedReason && <p className="note-box">{blockedReason}</p>}
       <ErrorAlert error={error} />
       <form
-        className="composer"
+        className="composer composer-floating"
         onSubmit={(e) => {
           e.preventDefault();
           send();
@@ -117,7 +152,7 @@ export default function ChatThread({ service, runId, historyReady, enabled, bloc
           onKeyDown={handleKeyDown}
         />
         <button type="submit" className="btn" disabled={!enabled || sending || !draft.trim()}>
-          {sending ? 'Sending...' : 'Send'}
+          {sending ? <span className="spinner spinner-light" aria-label="Waiting for the reply" /> : 'Send'}
         </button>
       </form>
     </div>

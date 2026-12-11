@@ -78,6 +78,23 @@ Return one JSON object with exactly these keys. No prose outside JSON, no markdo
 }
 ```
 
+## Data-backed justifications
+
+The planner reads the channel totals as the reasoning behind the channel split journey. Every justification must be
+backed by numbers from your inputs, not by general statements.
+
+- Each `total_search`, `total_social` and `total_programmatic` entry cites at least two numbers: your share against
+  the client share (for example "40% against the client's 0%, +40 pts"), and the memory benchmark share for the same
+  channel and objective from `historical_memory.benchmark_computed_by_code` (for example "memory benchmark 36% for
+  awareness campaigns in this domain").
+- Each `evidence` slot names its source and its number: a memory campaign id with the KPI result or learning it
+  showed (for example "HM-2025-014: social CPM 4.10 against 6.80 for programmatic"), or a playbook slide with the
+  rule it states.
+- `change_vs_client` states the move in points and in budget share direction ("+40 pts, from 0% to 40%") and what
+  the client gains, with the number that shows it.
+- A sentence with no number, campaign id or slide is not acceptable in `rationale`, `evidence` or `change_vs_client`.
+  If the inputs hold no number for a claim, label the sentence "ASSUMPTION:".
+
 ## Rules
 
 - Percentages only. Code turns your percentages into amounts that add to `total_budget` exactly.

@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { formatCell, formatNumber, formatPercent } from '../format.js';
+import { formatCell, formatMoney, formatNumber, formatPercent } from '../format.js';
 import { LayerBadge, StatusBadge } from './Badge.jsx';
 import DataTable, { numCol, textCol } from './DataTable.jsx';
 import Stat from './Stat.jsx';
+import { Donut, TargetVsActual } from './Charts.jsx';
 
 // Optimization v1 output in major blocks (doc/data/optimization_v1_pipeline.md section 11):
 // 1 Analysis to date, 2 Verdict, 3 Reasoning, 4 New assignment matrix, then dimension KPIs and memory used.
@@ -82,12 +83,20 @@ const SPLIT_COLUMNS = [
   numCol('nm', 'New remaining', ['new_remaining'], money),
 ];
 
+// Memory rows show the domain only: no brand, company or subdomain of other campaigns.
 const MEMORY_COLUMNS = [
-  textCol('id', 'Memory id', ['memory_id']),
-  textCol('cited', 'Cited', ['cited']),
-  textCol('brand', 'Brand', ['brand_name']),
-  textCol('sub', 'Subdomain', ['subdomain']),
-  textCol('cp', 'Checkpoint', ['checkpoint_label']),
+  textCol('domain', 'Domain', ['domain']),
+  {
+    id: 'cp',
+    header: 'Checkpoint',
+    keys: ['checkpoint_label'],
+    render: (r) => (
+      <>
+        {formatCell(r.checkpoint_label)}
+        {r.cited && <span className="tag tag-cited">cited</span>}
+      </>
+    ),
+  },
   textCol('verdict', 'Verdict', ['verdict_level']),
   textCol('situation', 'Situation', ['situation']),
   textCol('action', 'Action taken', ['action_taken']),
@@ -118,12 +127,230 @@ function Block({ n, title, layer, children }) {
   );
 }
 
+function ItemList({ items }) {
+  if (!items?.length) return <p className="muted small">Nothing listed.</p>;
+  return (
+    <ul className="plain-list">
+      {items.map((w, i) => (
+        <li key={i}>
+          <strong>{w.item}</strong>: {w.evidence}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Executive summary: the verdict, where the campaign stands today, and the headline of what works and what does not.
+function ExecutiveSummary({ plan }) {
+  const c = plan.analysis_to_date?.campaign ?? {};
+  const asOf = plan.analysis_to_date?.as_of ?? {};
+  const v = plan.verdict ?? {};
+  const s = plan.analysis_summary ?? {};
+  const lines = plan.analysis_to_date?.line_items ?? [];
+  const onTarget = lines.filter((l) => l.kpi?.status === 'good').length;
+  const rated = lines.filter((l) => l.kpi?.status && l.kpi.status !== 'not_evaluated').length;
+  return (
+    <section className="plan-section exec-summary" aria-labelledby="exec-title">
+      <h3 id="exec-title">Executive summary</h3>
+      {v.headline && (
+        <div className={`verdict verdict-${v.level}`}>
+          <span className="verdict-label">{v.label}</span>
+          <span className="verdict-headline">{v.headline}</span>
+        </div>
+      )}
+      <dl className="summary-grid">
+        <Stat label="Checkpoint" layer="observed" value={`Day ${asOf.days_elapsed ?? '—'} of ${asOf.flight_days ?? '—'}`} />
+        <Stat label={`Spent (${c.currency ?? ''})`} layer="observed" value={money(c.spend_to_date)} />
+        <Stat label="Remaining" layer="analysed" value={money(c.remaining_budget)} />
+        <Stat label="Pacing" layer="analysed" value={formatPercent(c.pacing_pct)} />
+        <Stat label="Line items on KPI target" layer="analysed" value={rated ? `${onTarget} of ${rated}` : '—'} />
+        <Stat label="Confidence" layer="justified" value={plan.reasoning?.confidence ?? '—'} />
+      </dl>
+      {s.summary_lines?.length > 0 && <p className="exec-lede">{s.summary_lines[0]}</p>}
+    </section>
+  );
+}
+
+// Pairs the line items that lose remaining budget with those that gain it, largest first, so each move reads
+// "amount from A to B". Amounts come from the plan (new_remaining minus baseline_remaining); nothing is re-allocated.
+export function fundingMoves(lineItems) {
+  const deltas = lineItems
+    .map((li) => ({ li, d: (Number(li.new_remaining) || 0) - (Number(li.baseline_remaining) || 0) }))
+    .filter((x) => Math.abs(x.d) >= 0.5);
+  const donors = deltas.filter((x) => x.d < 0).map((x) => ({ ...x, left: -x.d })).sort((a, b) => b.left - a.left);
+  const takers = deltas.filter((x) => x.d > 0).map((x) => ({ ...x, left: x.d })).sort((a, b) => b.left - a.left);
+  const moves = [];
+  let i = 0;
+  let j = 0;
+  while (i < donors.length && j < takers.length) {
+    const amount = Math.min(donors[i].left, takers[j].left);
+    if (amount >= 0.5) moves.push({ amount, from: donors[i].li, to: takers[j].li });
+    donors[i].left -= amount;
+    takers[j].left -= amount;
+    if (donors[i].left < 0.5) i += 1;
+    if (takers[j].left < 0.5) j += 1;
+  }
+  return moves;
+}
+
+function ChangeEnds({ from, to, currency }) {
+  const end = (li, cls, label) => (
+    <span className={`move-node ${cls}`}>
+      <span className="move-label">{label}</span>
+      <span className="move-name" title={li.name}>{li.name}</span>
+      <span className="move-sub">
+        {formatMoney(li.baseline_remaining, currency)} → {formatMoney(li.new_remaining, currency)}
+      </span>
+    </span>
+  );
+  return (
+    <span className="move-ends">
+      {end(from, 'move-from', 'From')}
+      <span className="move-arrow" aria-hidden="true">→</span>
+      {end(to, 'move-to', 'To')}
+    </span>
+  );
+}
+
+// "Proposed changes": every budget move with its amount, source and target, and the justification beside it.
+// Then settings changes and dimension actions, each with its evidence.
+function ProposedChanges({ plan }) {
+  const proposal = plan.proposal ?? {};
+  const currency = plan.campaign?.currency;
+  const lines = (proposal.insertion_orders ?? []).flatMap((io) => io.line_items ?? []);
+  const moves = fundingMoves(lines);
+  const settings = lines.flatMap((li) => (li.settings_changes ?? []).map((s) => ({ li, s })));
+  const dims = proposal.dimension_actions ?? [];
+  const moved = moves.reduce((s, m) => s + m.amount, 0);
+  return (
+    <section className="plan-section proposed-changes" aria-labelledby="changes-title">
+      <div className="changes-head">
+        <h3 id="changes-title">
+          Proposed changes <LayerBadge layer="proposed" />
+        </h3>
+        {moves.length > 0 && (
+          <span className="changes-total">
+            {formatMoney(moved, currency)} moved of {formatMoney(proposal.remaining_budget, currency)} remaining ·{' '}
+            {proposal.days_remaining} days left
+          </span>
+        )}
+      </div>
+      {moves.length === 0 && settings.length === 0 && dims.length === 0 ? (
+        <p className="muted">No change proposed: every line keeps its remaining budget.</p>
+      ) : (
+        <ol className="change-list">
+          {moves.map((m, i) => (
+            <li key={`m${i}`} className="change">
+              <div className="change-what">
+                <span className="change-n">{i + 1}</span>
+                <span className="change-amount">{formatMoney(m.amount, currency)}</span>
+                <ChangeEnds from={m.from} to={m.to} currency={currency} />
+              </div>
+              <div className="change-why">
+                <span className="change-why-label">Why</span>
+                <p>{m.to.reason || '—'}</p>
+                {m.from.reason && m.from.reason !== m.to.reason && <p className="muted small">Source: {m.from.reason}</p>}
+              </div>
+            </li>
+          ))}
+          {settings.map(({ li, s }, i) => (
+            <li key={`s${i}`} className="change">
+              <div className="change-what">
+                <span className="change-n">{moves.length + i + 1}</span>
+                <span className="change-amount change-amount-setting">Setting</span>
+                <span className="move-ends">
+                  <span className="move-node">
+                    <span className="move-name">{li.name}</span>
+                    <span className="move-sub">{s}</span>
+                  </span>
+                </span>
+              </div>
+              <div className="change-why">
+                <span className="change-why-label">Why</span>
+                <p>{li.reason || '—'}</p>
+              </div>
+            </li>
+          ))}
+          {dims.map((d, i) => (
+            <li key={`d${i}`} className="change">
+              <div className="change-what">
+                <span className="change-n">{moves.length + settings.length + i + 1}</span>
+                <span className="change-amount change-amount-setting">{formatCell(d.dimension)}</span>
+                <span className="move-ends">
+                  <span className="move-node">
+                    <span className="move-name">{formatCell(d.value)}</span>
+                    <span className="move-sub">{formatCell(d.change)}</span>
+                  </span>
+                </span>
+              </div>
+              <div className="change-why">
+                <span className="change-why-label">Why</span>
+                <p>{formatCell(d.evidence)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+function ChartsBlock({ plan }) {
+  const split = plan.proposal?.stage_split ?? [];
+  const label = (r) => formatCell(r.stage);
+  const lines = plan.analysis_to_date?.line_items ?? [];
+  return (
+    <Block n="2" title="Allocation and KPIs at a glance" layer="analysed">
+      <div className="chart-grid">
+        <Donut
+          title="Remaining budget by funnel stage: baseline"
+          items={split.map((r) => ({ label: label(r), value: r.baseline_share_pct }))}
+          centerLabel="Baseline"
+        />
+        <Donut
+          title="Remaining budget by funnel stage: proposed"
+          items={split.map((r) => ({ label: label(r), value: r.new_share_pct }))}
+          centerLabel="Proposed"
+        />
+      </div>
+      <TargetVsActual
+        title="KPI performance vs target, to date"
+        rows={lines.map((l) => ({
+          label: l.name,
+          kpi: l.kpi?.name,
+          target: l.kpi?.target,
+          actual: l.kpi?.actual_to_date,
+          index: l.kpi?.index_to_date,
+          status: l.kpi?.status,
+        }))}
+      />
+    </Block>
+  );
+}
+
+function WorkingBlock({ summary }) {
+  return (
+    <Block n="3" title="What is working and what is not" layer="analysed">
+      <div className="opt-two">
+        <div>
+          <h4 className="opt-good">Working well</h4>
+          <ItemList items={summary?.working_well} />
+        </div>
+        <div>
+          <h4 className="opt-bad">Not working</h4>
+          <ItemList items={summary?.not_working} />
+        </div>
+      </div>
+    </Block>
+  );
+}
+
 function AnalysisBlock({ plan }) {
   const an = plan.analysis_to_date;
   const c = an.campaign;
   const s = plan.analysis_summary;
   return (
-    <Block n="1" title="Analysis to date" layer="analysed">
+    <Block n="4" title="Analysis to date" layer="analysed">
       <dl className="summary-grid">
         <Stat label="Checkpoint" layer="observed" value={`Day ${an.as_of.days_elapsed} of ${an.as_of.flight_days}`} />
         <Stat label={`Spent (${c.currency})`} layer="observed" value={money(c.spend_to_date)} />
@@ -138,24 +365,6 @@ function AnalysisBlock({ plan }) {
           <li key={i}>{line}</li>
         ))}
       </ul>
-      <div className="opt-two">
-        <div>
-          <h4 className="opt-good">Working well</h4>
-          <ul className="plain-list">
-            {s.working_well.length ? s.working_well.map((w, i) => (
-              <li key={i}><strong>{w.item}</strong>: {w.evidence}</li>
-            )) : <li className="muted">Nothing listed.</li>}
-          </ul>
-        </div>
-        <div>
-          <h4 className="opt-bad">Not working</h4>
-          <ul className="plain-list">
-            {s.not_working.length ? s.not_working.map((w, i) => (
-              <li key={i}><strong>{w.item}</strong>: {w.evidence}</li>
-            )) : <li className="muted">Nothing listed.</li>}
-          </ul>
-        </div>
-      </div>
       <details className="opt-details">
         <summary>Insertion orders, funnel stages and line items (computed by code)</summary>
         <DataTable columns={IO_COLUMNS} rows={an.insertion_orders} />
@@ -168,7 +377,7 @@ function AnalysisBlock({ plan }) {
 
 function VerdictBlock({ verdict }) {
   return (
-    <Block n="2" title="Is a strategy change necessary?" layer="proposed">
+    <Block n="5" title="Is a strategy change necessary?" layer="proposed">
       <div className={`verdict verdict-${verdict.level}`}>
         <span className="verdict-label">{verdict.label}</span>
         <span className="verdict-headline">{verdict.headline}</span>
@@ -183,7 +392,7 @@ function VerdictBlock({ verdict }) {
 
 function ReasoningBlock({ reasoning }) {
   return (
-    <Block n="3" title="Reasoning (data, playbook and memory)" layer="justified">
+    <Block n="6" title="Reasoning (data, playbook and memory)" layer="justified">
       <ol className="opt-reasoning">
         {reasoning.lines.map((line, i) => (
           <li key={i}>{line}</li>
@@ -203,7 +412,7 @@ function ReasoningBlock({ reasoning }) {
 
 function MatrixBlock({ proposal, currency }) {
   return (
-    <Block n="4" title={`New assignment matrix (remaining ${money(proposal.remaining_budget)} ${currency}, ${proposal.days_remaining} days)`} layer="proposed">
+    <Block n="7" title={`New assignment matrix (remaining ${money(proposal.remaining_budget)} ${currency}, ${proposal.days_remaining} days)`} layer="proposed">
       {proposal.insertion_orders.map((io) => (
         <article key={io.io_id} className="io-block">
           <h4>
@@ -244,7 +453,7 @@ function PivotBlock({ pivots }) {
     ...kpis.map((k) => numCol(k, k.toUpperCase(), [k], PIVOT_FORMAT[k] ?? formatCell)),
   ];
   return (
-    <Block n="5" title="Pivot KPIs by dimension (no cross-dimension merge)" layer="observed">
+    <Block n="8" title="Pivot KPIs by dimension" layer="observed">
       <div className="tabs-inline" role="tablist">
         {names.map((n) => (
           <button key={n} type="button" role="tab" aria-selected={n === active}
@@ -260,9 +469,9 @@ function PivotBlock({ pivots }) {
 }
 
 function MemoryBlock({ memory, cited }) {
-  const rows = (memory?.rows ?? []).map((r) => ({ ...r, cited: cited.includes(r.memory_id) ? 'yes' : '' }));
+  const rows = (memory?.rows ?? []).map((r) => ({ ...r, cited: cited.includes(r.memory_id) }));
   return (
-    <Block n="6" title={`Historical memory used (${memory?.basis ?? ''})`} layer="observed">
+    <Block n="9" title="Historical memory used" layer="observed">
       <DataTable columns={MEMORY_COLUMNS} rows={rows} empty="No memory rows matched this domain." />
     </Block>
   );
@@ -274,6 +483,10 @@ export default function OptimizationOutput({ plan }) {
   }
   return (
     <>
+      <ExecutiveSummary plan={plan} />
+      <ProposedChanges plan={plan} />
+      <ChartsBlock plan={plan} />
+      <WorkingBlock summary={plan.analysis_summary} />
       <AnalysisBlock plan={plan} />
       <VerdictBlock verdict={plan.verdict} />
       <ReasoningBlock reasoning={plan.reasoning} />

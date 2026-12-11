@@ -179,7 +179,7 @@ Read by `optimization_svc/src/optimization_svc/config.py` at every run. Details:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `CAMPAIGN_FOLDERS_ROOT` | `localOnly/general/inputs/CH031_DV360_Synthetic_Datasets` (local `.env`) | Folder of campaign folders (test pack: DS01 simplified) |
+| `CAMPAIGN_FOLDERS_ROOT` | `localOnly/general/inputs` (local `.env`) | Folder of campaign folders (test pack: DS01 simplified). Folders without a media brief (for example `archive/`) are skipped |
 | `OPTIMIZATION_DIMENSION_FILES` | `creative=*Creative*.csv,device=*Device*.csv,geography=*Geography*.csv` | Dimension → file glob |
 | `OPTIMIZATION_DIMENSION_COLUMNS` | `creative=Creative\|Creative Size\|Creative Type,device=Device Type\|Environment,geography=Country\|Region` | Group-by columns per dimension |
 | `OPTIMIZATION_LINE_ITEM_SOURCE` | `creative` | Dimension file for line pacing and KPIs |

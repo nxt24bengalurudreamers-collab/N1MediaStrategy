@@ -64,6 +64,11 @@ Channels and stages come from config (`STRATEGY_CHANNELS` default `search,social
 | `split_journey.client` | `{search, social, programmatic, basis}` | The client's channel split as read from the brief, normalised to 100 | Model → code | O |
 | `split_journey.ai_initial` | `{channel: pct}` | Channel split of version 1 (kept across chat versions) | Code | A |
 | `split_journey.current` | `{channel: pct}` | Channel split of this version | Code | P |
+| `split_journey.ai_initial_reasoning` | `{channel: text}` | The model's reasoning for each version-1 channel total (from `matrix_justification.total_<channel>`); kept across chat versions in run params | Model → code | J |
+| `split_journey.current_reasoning` | `{channel: text}` | The model's reasoning for each channel total of this version; shown on hover next to the number | Model → code | J |
+| `split_journey.stage_reasoning` | `{stage: text}` | The model's reasoning for each funnel-stage total of this version | Model → code | J |
+| `split_journey.confidence_score` | number 0–100 or null | Closeness of the proposed channel split to the client split: 100 minus half the summed absolute gap in points. Null when the client split is empty. Display bands from `VITE_CONFIDENCE_HIGH` / `VITE_CONFIDENCE_MEDIUM` | Code | A |
+| `layers.justified.split_reasoning` | `{channels, stages}` | Same reasoning as above, so it is also written to `reasoning_traces` (run_id, plan_version, layer `justified`); the user is `runs.created_by`, the model call is in `llm_calls` | Code | J |
 | `channel_split[]` | `{channel, share_pct, amount, role}` | Row totals of the matrix; `role` = `lead` for the largest channel, else `support` | Code | P |
 | `matrix.pct.<channel>.<stage>` | number | Cell percent, 2 decimals, the 9 cells add to exactly 100 (rounding goes to the largest cell) | Model → code | P |
 | `matrix.budget.<channel>.<stage>` | number | Cell budget = total x pct, adds to the total exactly | Code | P |

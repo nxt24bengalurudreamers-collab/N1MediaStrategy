@@ -243,8 +243,21 @@ def check_cell_changes(changes: list, extract, budget_cell: str | None) -> tuple
 
 
 # ---- assembly ---------------------------------------------------------------------------------------------
+def alignment_score(proposal: dict, client: dict, channels) -> float | None:
+    """Confidence score, 0 to 100: how close the proposed channel split is to the client brief's split.
+
+    100 minus half the summed absolute gap in percentage points (the share of budget that moved). 100 means the
+    same split; 0 means no overlap. None when the client split is empty.
+    """
+    if sum(float(client.get(c) or 0.0) for c in channels) <= 0:
+        return None
+    moved = sum(abs(float(proposal.get(c) or 0.0) - float(client.get(c) or 0.0)) for c in channels) / 2
+    return round(max(0.0, 100.0 - moved), 1)
+
+
 def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: StrategyConfig,
-             ai_initial: dict | None = None, client: dict | None = None) -> tuple[dict, list[str]]:
+             ai_initial: dict | None = None, client: dict | None = None,
+             ai_initial_reasoning: dict | None = None) -> tuple[dict, list[str]]:
     """Returns (plan document, warnings from assembly). `ref` is the code-made reference saved in run params."""
     total = float(ref["total_budget"])
     pct = matrix_pct(_lower_keys(body["matrix_pct"]), cfg)
@@ -295,6 +308,11 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
     client = _split_pct(client_in, cfg)
     current = dict(row_pct)
     initial = ai_initial or current
+    # The model's reasoning per channel and per stage total, shown on hover next to each proposed number.
+    channel_reasoning = {c: as_text(just[f"total_{c}"]) for c in cfg.channels}
+    stage_reasoning = {st: as_text(just[f"total_{st}"]) for st in cfg.stages}
+    initial_reasoning = ai_initial_reasoning or channel_reasoning
+    score = alignment_score(current, client, cfg.channels)
     lead = max(row_pct, key=row_pct.get)
     channel_split = [{"channel": c, "share_pct": row_pct[c], "amount": row_budget[c],
                       "role": "lead" if c == lead else "support"} for c in cfg.channels]
@@ -322,7 +340,9 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
                    "source_cell": ref["profile"]["sources"].get("total_budget"), "allocated": allocated,
                    "unallocated": round(total - allocated, 2), "within_budget": allocated <= total + TOLERANCE},
         "split_journey": {"client": {**client, "basis": str(client_in.get("basis") or "")},
-                          "ai_initial": initial, "current": current},
+                          "ai_initial": initial, "current": current,
+                          "ai_initial_reasoning": initial_reasoning, "current_reasoning": channel_reasoning,
+                          "stage_reasoning": stage_reasoning, "confidence_score": score},
         "channel_split": channel_split,
         "matrix": {"channels": list(cfg.channels), "stages": list(cfg.stages),
                    "pct": {c: {s: pct[f"{c}_{s}"] for s in cfg.stages} for c in cfg.channels},
@@ -345,12 +365,15 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
             "analysed": {"memory_benchmark_pct": (ref["memory"].get("benchmark") or {}),
                          "client_split_pct": client, "ai_initial_split_pct": initial, "current_split_pct": current,
                          "change_vs_client_points": {c: round(current[c] - client[c], 2) for c in cfg.channels},
+                         "confidence_score": {"value": score, "basis": "100 minus half the summed absolute gap "
+                                              "between the proposed and the client channel split, in points"},
                          "stage_totals_pct": col_pct,
                          "budget_check": f"9 cells add to {sum(pct.values()):.2f}% and {allocated:,.2f} of {total:,.2f}",
                          "cells_changed_in_brief": len(changes)},
             "proposed": proposed,
-            "justified": {**justified, "evidence_summary": body.get("evidence_summary")}
-            if body.get("evidence_summary") else justified,
+            "justified": {**justified,
+                          **({"evidence_summary": body.get("evidence_summary")} if body.get("evidence_summary") else {}),
+                          "split_reasoning": {"channels": channel_reasoning, "stages": stage_reasoning}},
         },
         "validation": {"schema_valid": True, "budget_check": False, "grounding_check": True, "warnings": [],
                        "checked_by": "code"},

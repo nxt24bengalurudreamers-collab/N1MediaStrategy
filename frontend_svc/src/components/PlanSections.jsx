@@ -13,15 +13,43 @@ const LINE_ITEM_COLUMNS = [
   numCol('share', 'Share', ['share_pct', 'share'], formatPercent),
 ];
 
+const OPERATORS = { '>=': '≥', '<=': '≤', '>': '>', '<': '<', '==': '=' };
+
+// "≥ 70%" from operator ">=" and threshold 0.7. Thresholds up to 1 are rates, shown as percentages.
+function guardrailRule(row) {
+  const threshold = pick(row, ['threshold', 'limit']);
+  if (threshold === undefined || threshold === null) return '—';
+  const op = OPERATORS[row.operator] ?? row.operator ?? '';
+  const value = typeof threshold === 'number' && threshold <= 1 ? formatPercent(threshold * 100) : formatCell(threshold);
+  return `${op} ${value}`.trim();
+}
+
+// Failing line items when the guardrail fails, otherwise the note (for example why it was not evaluated).
+function guardrailDetail(row) {
+  const failing = row.failing_line_items ?? [];
+  if (failing.length) {
+    return (
+      <ul className="guardrail-failing">
+        {failing.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+    );
+  }
+  return pick(row, ['detail', 'message', 'note']) ?? '—';
+}
+
 const GUARDRAIL_COLUMNS = [
-  textCol('name', 'Guardrail', ['name', 'label', 'guardrail_id']),
+  textCol('name', 'Guardrail', ['metric', 'name', 'label', 'guardrail_id']),
+  { id: 'rule', header: 'Rule', keys: ['threshold'], render: guardrailRule },
+  textCol('applies', 'Applies to', ['applies_to']),
   {
     id: 'status',
     header: 'Result',
     keys: ['status'],
     render: (row) => <StatusBadge status={pick(row, ['status']) || 'not_evaluated'} />,
   },
-  textCol('detail', 'Detail', ['detail', 'message']),
+  { id: 'detail', header: 'Detail', keys: ['failing_line_items', 'note'], render: guardrailDetail },
 ];
 
 const DIAGNOSIS_COLUMNS = [

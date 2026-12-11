@@ -110,7 +110,7 @@ Insertion order ids: `IO-<CHANNEL>-<STAGE>` (for example `IO-SEARCH-AWARENESS`).
 
 ## 5. Stored plan document (`strategy_plan.v2`)
 
-Same envelope as plan.v1 so the run engine works unchanged: `plan_meta` (with `source_upload` uri), `budget` (`total`, `allocated`, `unallocated`, `within_budget`, `source_cell`), `channel_split` (channel totals, used by the approval preview), `layers` (four), `validation`. New parts: `campaign`, `split_journey` (`client`, `ai_initial`, `current`), `matrix` (`pct`, `budget`, row and column totals), `matrix_explanations` (15 rows), `insertion_orders` (9, each with 2 `line_items`), `refined_brief.cell_changes`, `memory` (match basis and campaigns), `projections`.
+Same envelope as plan.v1 so the run engine works unchanged: `plan_meta` (with `source_upload` uri), `budget` (`total`, `allocated`, `unallocated`, `within_budget`, `source_cell`), `channel_split` (channel totals, used by the approval preview), `layers` (four), `validation`. New parts: `campaign`, `split_journey` (`client`, `ai_initial`, `current`, `ai_initial_reasoning`, `current_reasoning`, `stage_reasoning`, `confidence_score`), `matrix` (`pct`, `budget`, row and column totals), `matrix_explanations` (15 rows), `insertion_orders` (9, each with 2 `line_items`), `refined_brief.cell_changes`, `memory` (match basis and campaigns), `projections`.
 
 Four layers:
 

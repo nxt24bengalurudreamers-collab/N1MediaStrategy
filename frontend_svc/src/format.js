@@ -20,6 +20,22 @@ export function formatPercent(value) {
   return text === '—' ? text : `${text}%`;
 }
 
+// Money with the currency symbol when the code is a valid ISO currency ("GBP" gives £2,578). Missing values show a dash.
+export function formatMoney(value, currency, digits = 0) {
+  const n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
+  if (!isNumber(n)) return '—';
+  try {
+    return n.toLocaleString('en-US', {
+      style: 'currency',
+      currency: String(currency || '').toUpperCase(),
+      maximumFractionDigits: digits,
+      minimumFractionDigits: 0,
+    });
+  } catch {
+    return `${formatNumber(n, digits)}${currency ? ` ${currency}` : ''}`;
+  }
+}
+
 const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 
 export function formatCell(value) {
@@ -43,4 +59,14 @@ export function pick(row, keys) {
     if (row[key] !== undefined && row[key] !== null) return row[key];
   }
   return undefined;
+}
+
+// Display bands for the confidence score (0 to 100). Set in the environment; the defaults apply when unset.
+const CONF_HIGH = Number(import.meta.env?.VITE_CONFIDENCE_HIGH ?? 75);
+const CONF_MEDIUM = Number(import.meta.env?.VITE_CONFIDENCE_MEDIUM ?? 50);
+
+export function confidenceBand(score) {
+  if (score >= CONF_HIGH) return { key: 'high', label: 'High: close to the client brief' };
+  if (score >= CONF_MEDIUM) return { key: 'medium', label: 'Medium: moderate changes to the client brief' };
+  return { key: 'low', label: 'Low: differs a lot from the client brief' };
 }
