@@ -1,4 +1,4 @@
-"""ML timing settings from environment variables (doc/architecture/20_ml_timing_forecast_v1.md section 9)."""
+"""ML timing settings from environment variables (doc/architecture/21_ml_timing_forecast_v1.md section 9)."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

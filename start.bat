@@ -3,6 +3,7 @@ setlocal
 cd /d "%~dp0"
 title Media Strategy and Optimization Engine: start
 
+
 rem Run setup on the first start, or when a piece is missing (venv, npm packages, env files).
 set NEED_SETUP=0
 if not exist ".venv\Scripts\python.exe" set NEED_SETUP=1

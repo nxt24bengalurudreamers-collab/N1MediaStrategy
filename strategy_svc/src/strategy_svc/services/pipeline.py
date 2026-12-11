@@ -1,7 +1,7 @@
 """Strategy pipeline: uploaded media brief to plan version 1 (doc/flowDetails/strategy_run_flow.md).
 
 Stages after 'uploading' (which the route marks done): extracting_text, loading_context, calling_llm,
-parsing_llm_output, validating, saved. The ML timing forecast (decision D-097) starts right after
+parsing_llm_output, validating, saved. The ML timing forecast (decision D-102) starts right after
 extraction and runs in parallel with the playbook and memory load; its result joins the model payload. Three model
 calls (decision D-066): the plan (evidence, matrix, justifications,
 client split, layers); then, in parallel, the line items (one slot per line item) and the refined brief cells for the

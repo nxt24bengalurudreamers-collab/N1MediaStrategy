@@ -6,7 +6,7 @@ import Why from './Why.jsx';
 import { confidenceBand } from '../format.js';
 
 // Strategy plan (strategy_plan.v2): split journey, 3x3 matrices, justifications, line items,
-// refined brief cells and the memory used. Values are shown as the API returns them.
+// the ML timing forecast, refined brief cells and the memory used. Values are shown as the API returns them.
 
 const title = (s) => humanize(s ?? '');
 
@@ -193,6 +193,114 @@ function LineItems({ orders, currency }) {
           </tbody>
         </table>
       </div>
+    </details>
+  );
+}
+
+// Timing (plan.timing): the ML forecast is a projection from synthetic history, shown apart from the timing the
+// plan adopts. Three models (LightGBM, random forest, neural network) and their agreement are shown side by side.
+function TimingForecast({ timing }) {
+  if (!timing) return null;
+  const ml = timing.ml ?? {};
+  const rec = timing.recommendation;
+  const list = (v) => (Array.isArray(v) ? v.map(title).join(', ') : title(v));
+  const why = rec?.justification;
+  const whyText = why && typeof why === 'object' ? Object.values(why).join(' ') : why;
+  return (
+    <details className="plan-details" open>
+      <summary>
+        Timing (ML forecast) <LayerBadge layer="proposed" /> <LayerBadge layer="projected" />
+      </summary>
+      {rec ? (
+        <div className="table-wrap">
+          <table className="data-table">
+            <tbody>
+              <tr>
+                <th scope="row">Flight</th>
+                <td>
+                  {rec.start_date} to {rec.end_date} · {rec.decision === 'shift'
+                    ? `move ${Math.abs(rec.shift_days)} days ${rec.shift_days < 0 ? 'earlier' : 'later'}`
+                    : 'keep the brief date'}
+                  {ml.inputs?.flight_start ? ` (brief: ${ml.inputs.flight_start})` : ''}
+                </td>
+              </tr>
+              <tr><th scope="row">Days of week</th><td>{list(rec.days_of_week)}</td></tr>
+              <tr><th scope="row">Dayparts</th><td>{list(rec.dayparts)}</td></tr>
+              <tr><th scope="row">Devices</th><td>{list(rec.devices)}</td></tr>
+              <tr><th scope="row">Geographies</th><td>{list(rec.geo_regions)}</td></tr>
+              <tr>
+                <th scope="row">Why</th>
+                <td className="justify-text">
+                  {whyText}
+                  <div className="small muted">
+                    {rec.source === 'ml_only' ? 'ML proposal as is (the strategy model gave no timing).'
+                      : 'Decided by the strategy model using the ML forecast.'}
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="small muted">ML forecast unavailable: {ml.reason ?? 'not run'}. Timing follows the brief.</p>
+      )}
+      {ml.status === 'ok' && (
+        <>
+          <p className="small muted">
+            Projection, not observed: {ml.dataset_version} (synthetic history). Ensemble holdout R²{' '}
+            {ml.ensemble_holdout?.holdout_r2} · models {ml.models_agree_on_direction ? 'agree' : 'disagree'} on
+            direction · confidence {ml.justified?.confidence} · {(ml.timing_ms?.total ?? 0) / 1000}s
+          </p>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Best start</th>
+                  <th scope="col" className="num">Shift (days)</th>
+                  <th scope="col" className="num">Uplift</th>
+                  <th scope="col" className="num">Holdout R²</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(ml.per_model ?? {}).map(([name, p]) => (
+                  <tr key={name}>
+                    <th scope="row">{p.label}</th>
+                    <td>{p.best_start}</td>
+                    <td className="num">{p.shift_days}</td>
+                    <td className="num">{formatPercent(p.uplift_pct)}</td>
+                    <td className="num">{ml.models?.[name]?.holdout_r2}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Segment</th>
+                  <th scope="col">Strongest (vs average)</th>
+                  <th scope="col">Weakest</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(ml.segments ?? {}).map(([dim, items]) => (
+                  <tr key={dim}>
+                    <th scope="row">{title(dim)}</th>
+                    <td>
+                      {items.slice(0, 2).map((i) => `${title(i.value)} ${i.vs_average_pct > 0 ? '+' : ''}${i.vs_average_pct}%`).join(' · ')}
+                    </td>
+                    <td>
+                      {title(items[items.length - 1]?.value)} {items[items.length - 1]?.vs_average_pct}%
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
     </details>
   );
 }
@@ -410,6 +518,7 @@ export default function StrategyPlan({ plan }) {
       </section>
       <Justifications rows={plan.matrix_explanations ?? []} currency={currency} />
       <LineItems orders={plan.insertion_orders ?? []} currency={currency} />
+      <TimingForecast timing={plan.timing} />
       <BriefChanges refined={plan.refined_brief} />
       <MemoryUsed memory={plan.memory} />
     </>

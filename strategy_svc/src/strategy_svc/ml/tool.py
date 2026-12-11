@@ -1,6 +1,6 @@
 """The ML timing forecast as a tool.
 
-V1 calls it as a fixed step of the strategy pipeline (decision D-097): code builds the arguments from the brief, runs
+V1 calls it as a fixed step of the strategy pipeline (decision D-102): code builds the arguments from the brief, runs
 the tool in parallel with the playbook and memory load, and puts the result into the model's payload. TOOL_SPEC is
 the same function in the OpenAI-compatible tool format, ready for a later version where the model asks for it.
 The tool never raises into the pipeline: any failure or a run past ML_FORECAST_TIMEOUT_SECONDS returns a

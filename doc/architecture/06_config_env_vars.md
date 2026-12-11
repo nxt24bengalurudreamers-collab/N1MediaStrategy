@@ -171,6 +171,22 @@ Read by `strategy_svc` only. Design: `doc/data/strategy_brief_refinement_v1.md` 
 | `LLM_TIMEOUT_SECONDS` | `180` (strategy `.env`) | One full plan answer takes one to two minutes |
 | `LLM_MAX_OUTPUT_TOKENS` | `16000` (strategy `.env`) | Room for the full plan body |
 
+ML timing forecast (`doc/architecture/21_ml_timing_forecast_v1.md` section 9), read by `strategy_svc` only:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `ML_TIMING_ENABLED` | `true` | Switch the ML step off without a deploy |
+| `ML_TIMING_DATA_FILE` | `strategy_svc/data/ml_timing_history_v1.csv` | Training history (synthetic in v1) |
+| `ML_TIMING_MODEL_DIR` | `localOnly/strategy_svc/ml_models` | Saved model bundles |
+| `ML_TIMING_MODELS` | `lightgbm,random_forest,neural_net` | Models in the ensemble |
+| `ML_TIMING_SEED` | `42` | Seed for split, models and segment grid |
+| `ML_TIMING_HOLDOUT_SHARE` | `0.2` | Holdout share for the model card |
+| `ML_START_SHIFT_MAX_DAYS` | `14` | Largest start shift considered, either way |
+| `ML_MIN_UPLIFT_PCT` | `2` | Smallest projected uplift that justifies a shift |
+| `ML_SHIFT_PENALTY_PCT_PER_DAY` | `0.1` | Score cost per day of shift |
+| `ML_SEGMENT_SAMPLES` | `48` | Segments per insertion order in the scoring grid |
+| `ML_FORECAST_TIMEOUT_SECONDS` | `10` | Most a run waits for the forecast |
+
 `CHANNEL_MIX_PRIORS_FILE` is no longer read by the strategy pipeline (the playbook and memory replace the priors).
 
 ## 11. Optimization v1 variables (2026-12-11, D-076 to D-084)

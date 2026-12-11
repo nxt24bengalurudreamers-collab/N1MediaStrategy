@@ -199,6 +199,8 @@ Behaviour that applies to the shared routes:
 | Method | Path | Role | Purpose | Request body | Success | Errors |
 |---|---|---|---|---|---|---|
 | GET | `/runs/{run_id}/brief-facts` | user | The `strategy_brief_facts` row of the run (profile and sheet summary in `facts`) | none | 200 | 404 (run, or facts not yet written) |
+| GET | `/ml/timing-forecast/spec` | user | ML timing tool definition (OpenAI-compatible function) and active settings | none | 200 `{tool, enabled, models, start_shift_max_days, min_uplift_pct, timeout_seconds}` | 401 |
+| POST | `/ml/timing-forecast` | user | Run the ML timing forecast (doc `21_ml_timing_forecast_v1.md`). Synthetic history; nothing stored | `{domain, flight_start, subdomain?, objective?, market?, flight_end? or flight_days?, channels?, stages?}` | 200 `{tool, tool_version, status, inputs, layers: {observed, analysed, proposed, justified}, timing_ms}` | 401, 422 `ML_INPUT_INVALID`, 503 `ML_UNAVAILABLE` |
 
 Strategy stages (`runs.stages_json`): `uploading`, `extracting_text`, `loading_context`, `calling_llm`,
 `parsing_llm_output`, `validating`, `saved`. Model calls per run: `strategy_plan`, then `strategy_line_items` (each

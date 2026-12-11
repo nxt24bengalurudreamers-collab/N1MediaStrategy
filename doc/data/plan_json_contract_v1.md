@@ -25,6 +25,7 @@ The model does not produce the whole document. Code produces the parts that must
 | `channel_split`, `insertion_orders` (strategy) | Model (may be resized by code rules) | Judgement: how to split the budget |
 | `actions` (optimization) | Model, inside the envelope from code | Judgement within a step-size and remaining-budget envelope |
 | `projections` | Model, labelled `assumption` | Projected outcomes stay separate from observed (I-18, challenge rule) |
+| `timing` (strategy) | Code: `ml` block from the ML timing tool (`kind: "projection"`); `recommendation` from the model's `timing_recommendation`, else the ML proposal (`source: ml_only`) | `doc/architecture/21_ml_timing_forecast_v1.md` section 8 |
 | `layers.proposed` and `layers.justified` | Model | Reasoning, assumptions, confidence, risks, what would change the answer |
 | `validation` | Code | Checks are run by code only (`checked_by: "code"`) |
 

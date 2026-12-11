@@ -1,4 +1,4 @@
-"""ML timing forecast: tool result, gates, latency budget and its place in the plan (doc/architecture/20).
+"""ML timing forecast: tool result, gates, latency budget and its place in the plan (doc/architecture/21).
 
 Uses the committed synthetic history (strategy_svc/data/ml_timing_history_v1.csv). No HTTP for the unit part.
 """

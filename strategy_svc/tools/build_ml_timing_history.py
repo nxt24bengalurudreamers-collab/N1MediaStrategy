@@ -1,4 +1,4 @@
-"""Write the synthetic ML timing history (doc/architecture/20_ml_timing_forecast_v1.md section 3).
+"""Write the synthetic ML timing history (doc/architecture/21_ml_timing_forecast_v1.md section 3).
 
 Run from the repository root:
     .venv\\Scripts\\python.exe strategy_svc\\tools\\build_ml_timing_history.py [--rows 1000] [--seed 42]

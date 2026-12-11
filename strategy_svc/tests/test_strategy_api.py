@@ -79,7 +79,7 @@ def test_ds01_plan_carries_the_ml_timing_forecast(strategy_client, planner, ds01
     assert timing["ml"]["inputs"]["flight_start"] == "2026-11-15"
     assert timing["recommendation"]["source"] == "strategy_model_using_ml"
     assert plan["layers"]["observed"]["ml_timing"]["dataset_version"] == "ml_timing_history.v1"
-    assert "ML timing" in next(s["message"] for s in final["stages"] if s["name"] == "loading_context")
+    assert "ML timing" in next(s["detail"] for s in final["stages"] if s["name"] == "loading_context")
 
 
 def test_ml_tool_route_returns_four_layers_and_rejects_bad_input(strategy_client, planner):

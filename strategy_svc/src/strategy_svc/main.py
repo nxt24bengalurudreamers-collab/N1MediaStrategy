@@ -12,7 +12,7 @@ from .ml.tool import warm_up
 
 def _startup() -> None:
     recover_interrupted("strategy")
-    warm_up()          # load or train the ML timing models in the background (decision D-097)
+    warm_up()          # load or train the ML timing models in the background (decision D-102)
 
 
 app = create_service_app(service="strategy_svc", title="Media Strategy & Optimization Engine: strategy API",

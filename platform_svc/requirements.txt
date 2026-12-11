@@ -13,3 +13,7 @@ pytest>=8.0
 # Cloud PostgreSQL only (DATABASE_URL=postgresql+psycopg://...): psycopg[binary]>=3.2
 google-auth>=2.30
 pandas>=2.2
+# ML timing forecast in strategy_svc (doc/architecture/21_ml_timing_forecast_v1.md, decision D-102)
+scikit-learn>=1.5
+lightgbm>=4.3
+joblib>=1.4

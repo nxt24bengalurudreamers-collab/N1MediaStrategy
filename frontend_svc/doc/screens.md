@@ -45,8 +45,11 @@ Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
       The guardrails table shows the metric, the rule (for example "≥ 70%"), what it applies to, the result, and the
       failing line items or the note. Historical memory shows only domain, checkpoint, verdict, situation and
       action (no brand, company or subdomain). Then "What is working and what is not", the analysis, verdict, reasoning, new assignment
-      matrix, pivots and memory. Strategy: split journey, matrices, justifications, line items, brief changes,
-      memory.
+      matrix, pivots and memory. Strategy: split journey, matrices, justifications, line items, **Timing (ML
+      forecast)** (badges "proposed" and "projected": the adopted flight dates, days of week, dayparts, devices and
+      geographies with the reason; the three models side by side with their best start, uplift and holdout R²;
+      strongest and weakest value per segment; "ML forecast unavailable" when the step did not run; doc
+      `doc/architecture/21_ml_timing_forecast_v1.md`), brief changes, memory.
     - The four layers, always shown (not collapsible): one full-width card per layer (observed, analysed,
       proposed, justified) with a coloured left edge and a one-line hint. Inside a layer, each top-level item
       (for example dataset, source files, line items, campaign pacing) is a sub-heading; lists of records show as
