@@ -40,6 +40,7 @@ Each guardrail is a row in `platform.guardrail_policies`. `severity`: `blocking`
 | G-18 | Market and channel availability | Channel must be available in the market (for example TikTok not in India) | `UNSUPPORTED_CHANNELS` | blocking | UC-1 | Playbook availability |
 | G-19 | Currency consistency | All money in one currency per run; conversion is not done silently | Currency of IO | blocking | All | Product rule |
 | G-20 | Kill switch | Platform-wide switch that stops new AI runs and keeps the approval queue | `AI_RUNS_ENABLED` (default true) | blocking | All | Governance |
+| G-21 | Usage quotas (Proposed, D-095) | Per-user and per-client token and cost quotas, daily and monthly, set by the admin. 80%: warning to user and admin. 100%: new runs and chat turns refused with `QUOTA_EXCEEDED` (429); approvals and exports still allowed. Admin override needs a written reason and is audited | `QUOTA_USER_DAILY_TOKENS`, `QUOTA_USER_DAILY_USD`, `QUOTA_ENV_MONTHLY_USD`, `QUOTA_SOFT_PCT` | warning at soft limit, blocking at hard limit | All | Product owner I-63 |
 
 ## 3. Approval matrix (V1 defaults, from the playbook)
 

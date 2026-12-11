@@ -1,0 +1,320 @@
+{
+  "service": "utm_tracking_checker",
+  "version": "v0.1-sample",
+  "run_at_utc": "2026-12-11 02:29:57",
+  "observed": {
+    "input_file": "campaign_urls.csv",
+    "input_sha256": "04c6f65e5c8c0145d0a23bee65ae66edbd0fcdf44bc84d652cc8028436a835e6",
+    "rules_version": "northwind_snacks_2026_12_v1",
+    "rows_read": 26,
+    "unique_ad_urls": 25,
+    "row_ids": [
+      "U001",
+      "U002",
+      "U003",
+      "U004",
+      "U005",
+      "U006",
+      "U007",
+      "U008",
+      "U009",
+      "U010",
+      "U011",
+      "U012",
+      "U013",
+      "U014",
+      "U015",
+      "U016",
+      "U017",
+      "U018",
+      "U019",
+      "U020",
+      "U021",
+      "U022",
+      "U023",
+      "U024",
+      "U025",
+      "U026"
+    ],
+    "platforms": [
+      "DV360",
+      "Google Ads",
+      "LinkedIn",
+      "Meta",
+      "Microsoft Ads",
+      "The Trade Desk",
+      "TikTok"
+    ]
+  },
+  "analysed": {
+    "tracking_health_score": 72.4,
+    "status_counts": {
+      "pass": 6,
+      "warn": 3,
+      "fail": 17
+    },
+    "issue_counts": {
+      "ALIAS_NOT_STANDARD": 10,
+      "MISSING_REQUIRED": 4,
+      "CAMPAIGN_INCONSISTENT": 3,
+      "CASE_MISMATCH": 2,
+      "SPACES_OR_SYMBOLS": 2,
+      "CAMPAIGN_PATTERN": 2,
+      "CONTENT_MISSING": 2,
+      "HTTP_NOT_HTTPS": 1,
+      "CONTENT_NOT_AD_NAME": 1,
+      "CONTENT_COLLISION": 1,
+      "PLATFORM_MISMATCH": 1,
+      "VALUE_NOT_APPROVED": 1,
+      "UTM_IN_FRAGMENT": 1,
+      "DUPLICATE_PARAM": 1,
+      "DOMAIN_NOT_APPROVED": 1
+    },
+    "by_platform": {
+      "DV360": {
+        "urls": 6,
+        "fail": 5,
+        "avg_score": 66.7
+      },
+      "Google Ads": {
+        "urls": 7,
+        "fail": 5,
+        "avg_score": 70.3
+      },
+      "LinkedIn": {
+        "urls": 2,
+        "fail": 1,
+        "avg_score": 87.5
+      },
+      "Meta": {
+        "urls": 6,
+        "fail": 4,
+        "avg_score": 64.0
+      },
+      "Microsoft Ads": {
+        "urls": 2,
+        "fail": 1,
+        "avg_score": 83.5
+      },
+      "The Trade Desk": {
+        "urls": 2,
+        "fail": 1,
+        "avg_score": 75.0
+      },
+      "TikTok": {
+        "urls": 1,
+        "fail": 0,
+        "avg_score": 92.0
+      }
+    },
+    "fix_type_counts": {
+      "auto": 18,
+      "suggested": 14,
+      "manual": 1
+    }
+  },
+  "proposed": {
+    "urls_to_fix": 20,
+    "auto_fixable_issues": 18,
+    "suggested_fixes_to_confirm": 14,
+    "manual_review_rows": [
+      "U022"
+    ],
+    "fixes": [
+      {
+        "row_id": "U002",
+        "status": "fail",
+        "changed_params": [
+          "utm_source",
+          "utm_medium"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/?utm_source=google&utm_medium=cpc&utm_campaign=northwind_us_awareness_202612&utm_content=rsa_brand_02"
+      },
+      {
+        "row_id": "U003",
+        "status": "fail",
+        "changed_params": [
+          "utm_medium"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/snacks?utm_source=google&utm_medium=cpc&utm_campaign=northwind_us_awareness_202612&utm_content=rsa_generic_01"
+      },
+      {
+        "row_id": "U004",
+        "status": "fail",
+        "changed_params": [
+          "utm_medium"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/snacks?utm_source=google&utm_medium=cpc&utm_campaign=northwind_us_awareness_202612&utm_content=rsa_generic_02"
+      },
+      {
+        "row_id": "U005",
+        "status": "fail",
+        "changed_params": [
+          "utm_source"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/?utm_source=bing&utm_medium=cpc&utm_campaign=northwind_us_awareness_202612&utm_content=bing_rsa_brand_01"
+      },
+      {
+        "row_id": "U006",
+        "status": "warn",
+        "changed_params": [],
+        "suggested_url": "https://www.northwindsnacks.com/?utm_source=bing&utm_medium=cpc&utm_campaign=northwind_us_awareness_202612&utm_content=bing_rsa_brand_02"
+      },
+      {
+        "row_id": "U007",
+        "status": "fail",
+        "changed_params": [
+          "utm_source",
+          "utm_medium"
+        ],
+        "suggested_url": "https://shop.northwindsnacks.com/crunch?utm_source=facebook&utm_medium=paid_social&utm_campaign=northwind_us_consideration_202612&utm_content=video_crunch_15s"
+      },
+      {
+        "row_id": "U008",
+        "status": "fail",
+        "changed_params": [
+          "utm_campaign"
+        ],
+        "suggested_url": "https://shop.northwindsnacks.com/crunch?utm_source=facebook&utm_medium=paid_social&utm_campaign=northwind_us_consideration_202612&utm_content=carousel_flavours"
+      },
+      {
+        "row_id": "U010",
+        "status": "warn",
+        "changed_params": [
+          "utm_content"
+        ],
+        "suggested_url": "https://shop.northwindsnacks.com/offer?utm_source=instagram&utm_medium=paid_social&utm_campaign=northwind_us_consideration_202612&utm_content=static_offer_02"
+      },
+      {
+        "row_id": "U011",
+        "status": "fail",
+        "changed_params": [
+          "utm_source"
+        ],
+        "suggested_url": "https://shop.northwindsnacks.com/offer?utm_source=facebook&utm_medium=paid_social&utm_campaign=northwind_us_consideration_202612&utm_content=static_offer_03"
+      },
+      {
+        "row_id": "U013",
+        "status": "fail",
+        "changed_params": [
+          "utm_source"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/wholesale?utm_source=linkedin&utm_medium=paid_social&utm_campaign=northwind_us_consideration_202612&utm_content=sponsored_post_02"
+      },
+      {
+        "row_id": "U015",
+        "status": "fail",
+        "changed_params": [
+          "utm_source",
+          "utm_medium"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/?utm_source=dv360&utm_medium=display&utm_campaign=northwind_us_awareness_202612&utm_content=li_display_desktop_728x90"
+      },
+      {
+        "row_id": "U016",
+        "status": "fail",
+        "changed_params": [],
+        "suggested_url": "https://www.northwindsnacks.com/?utm_source=dv360&utm_medium=video&utm_campaign=northwind_us_awareness_202612&utm_content=li_olv_ctv_30s"
+      },
+      {
+        "row_id": "U017",
+        "status": "fail",
+        "changed_params": [],
+        "suggested_url": "https://www.northwindsnacks.com/?utm_source=dv360&utm_medium=video&utm_campaign=northwind_us_awareness_202612&utm_content=li_olv_mobile_15s"
+      },
+      {
+        "row_id": "U018",
+        "status": "fail",
+        "changed_params": [
+          "utm_campaign"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/offer?utm_source=dv360&utm_medium=programmatic&utm_campaign=northwind_us_conversion_202612&utm_content=li_native_offer"
+      },
+      {
+        "row_id": "U019",
+        "status": "fail",
+        "changed_params": [
+          "utm_content"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/offer?utm_source=dv360&utm_medium=programmatic&utm_campaign=northwind_us_conversion_202612&utm_content=li_display_retarget"
+      },
+      {
+        "row_id": "U020",
+        "status": "fail",
+        "changed_params": [
+          "utm_source",
+          "utm_medium"
+        ],
+        "suggested_url": "https://www.northwindsnacks.com/offer?utm_source=tradedesk&utm_medium=programmatic&utm_campaign=northwind_us_conversion_202612&utm_content=li_audio_spotify_30s"
+      },
+      {
+        "row_id": "U022",
+        "status": "fail",
+        "changed_params": [],
+        "suggested_url": "https://www.northwind-snacks-deals.com/?utm_source=google&utm_medium=cpc&utm_campaign=northwind_us_conversion_202612&utm_content=pmax_asset_group_01"
+      },
+      {
+        "row_id": "U023",
+        "status": "fail",
+        "changed_params": [
+          "utm_source",
+          "utm_medium",
+          "utm_campaign",
+          "utm_content"
+        ],
+        "suggested_url": "https://shop.northwindsnacks.com/?utm_source=google&utm_medium=cpc&utm_campaign=northwind_us_conversion_202612&utm_content=shopping_all_products"
+      },
+      {
+        "row_id": "U024",
+        "status": "fail",
+        "changed_params": [
+          "utm_source",
+          "utm_medium"
+        ],
+        "suggested_url": "https://shop.northwindsnacks.com/crunch?utm_source=facebook&utm_medium=paid_social&utm_campaign=northwind_us_consideration_202612&utm_content=video_crunch_15s"
+      },
+      {
+        "row_id": "U025",
+        "status": "warn",
+        "changed_params": [
+          "utm_content"
+        ],
+        "suggested_url": "https://shop.northwindsnacks.com/crunch?utm_source=tiktok&utm_medium=paid_social&utm_campaign=northwind_us_awareness_202612&utm_content=spark_ad_01"
+      }
+    ]
+  },
+  "justified": {
+    "why_each_issue_matters": {
+      "CASE_MISMATCH": "UTM values are case-sensitive in analytics: 'Google' and 'google' become two separate rows in reports.",
+      "ALIAS_NOT_STANDARD": "A known alias (for example 'fb' or 'ppc') is used instead of the approved value; reports split by source or medium.",
+      "MISSING_REQUIRED": "A required UTM tag is missing; the session falls into (not set) or the wrong channel group.",
+      "HTTP_NOT_HTTPS": "Plain http may redirect and drop query parameters on some browsers; approved rule is https.",
+      "SPACES_OR_SYMBOLS": "Spaces or symbols are encoded differently by each platform and split the same campaign into several rows.",
+      "CAMPAIGN_PATTERN": "utm_campaign does not follow the naming pattern, so it cannot be joined back to the media plan.",
+      "CAMPAIGN_INCONSISTENT": "The same platform campaign is tagged with more than one utm_campaign value across ads.",
+      "CONTENT_NOT_AD_NAME": "utm_content does not match the ad name, so ad-level sessions cannot be tied to ad-level cost.",
+      "CONTENT_COLLISION": "Two different ads in the same campaign share one utm_content value; their results merge.",
+      "PLATFORM_MISMATCH": "The tag contradicts the platform that serves the ad (for example a Meta ad tagged utm_source=google), so spend and sessions do not reconcile.",
+      "VALUE_NOT_APPROVED": "Value is not in the approved list for this tag; it will not map to the right channel group.",
+      "UTM_IN_FRAGMENT": "UTM tags after '#' are never sent to the server; analytics ignores them and the session shows as direct.",
+      "DUPLICATE_PARAM": "The same UTM tag appears twice with different values; analytics keeps only one, unpredictably.",
+      "DOMAIN_NOT_APPROVED": "Destination domain is not on the client's approved list; traffic may land on a site the analytics tag does not cover.",
+      "CONTENT_MISSING": "utm_content is recommended so ad-level performance can be read in analytics."
+    },
+    "assumptions": [
+      "ASSUMPTION: the approved naming rules file is the single source of truth for allowed values.",
+      "ASSUMPTION: the platform column is correct, so a tag that contradicts it is the error.",
+      "ASSUMPTION: utm_content should equal the ad name so ad cost and ad sessions can be joined."
+    ],
+    "confidence": "high for auto fixes (deterministic rules); medium for suggested fixes (alias, fuzzy or platform inference); none for manual rows",
+    "risks": [
+      "Changing live URLs resets platform learning on some ad types; apply fixes at the next creative refresh where possible.",
+      "Fuzzy matches (for example 'linkdin' -> 'linkedin') must be confirmed by a person."
+    ],
+    "what_would_change_the_answer": [
+      "A different naming-rules file (new allowed values or campaign pattern).",
+      "A corrected platform column in the export."
+    ],
+    "human_approval": "Suggested URLs are not pushed to any ad platform. A person copies or approves them."
+  }
+}

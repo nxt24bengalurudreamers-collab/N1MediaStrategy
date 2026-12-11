@@ -537,7 +537,7 @@ Notation: **PK** primary key, **FK** foreign key (declared), **UK** unique, **NN
 | purpose | TEXT | NN | | `strategy_plan`, `strategy_line_items`, `strategy_chat`, `optimization_plan`, `optimization_chat` |
 | provider_name | TEXT | NN | | `mock`, `openrouter`, `dentsu_gpt`, `bedrock`, `gcp_vertex`, `none` |
 | model | TEXT | NN | | Served model name |
-| prompt_version | TEXT | NN | | `strategy.v2`, `optimization.v3` |
+| prompt_version | TEXT | NN | | `strategy.v2`, `optimization.v3` (before D-097), `optimization.v4` |
 | prompt_sha256 | TEXT | NN | | sha256 of `system + "\n---\n" + user` |
 | prompt_uri, response_uri | TEXT | null | | Object store copies (never logged) |
 | status | TEXT | NN | | `ok`, `fallback`, `error` |

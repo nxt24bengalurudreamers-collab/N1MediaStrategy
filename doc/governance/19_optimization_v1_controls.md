@@ -72,7 +72,7 @@ Table `audit_events` (actor, environment, action, entity, request id, detail). O
 | PII | Folder selection scans every CSV; flagged files excluded and listed (`excluded_files`), never read; the model gets aggregates only |
 | Configuration, not code | Every threshold, file pattern, model and provider is an environment variable (`config.py`, `06_config_env_vars.md`) |
 | Secrets | Provider keys only in git-ignored `.env` files; prompts and logs never contain keys |
-| Model governance | Prompt files versioned (`optimization.v3`), prompt hash per call, provider and model per version, fallback labelled |
+| Model governance | Prompt files versioned (`optimization.v4`), prompt hash per call, provider and model per version, fallback labelled |
 | Data provenance of memory | Seed rows labelled `synthetic_seed`; pipeline rows carry run, approval, version and approver |
 | Failure isolation | A failure in the post-approval memory step never undoes the approval; it is logged and audited |
 

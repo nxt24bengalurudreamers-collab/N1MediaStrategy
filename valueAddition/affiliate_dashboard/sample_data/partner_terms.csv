@@ -1,0 +1,11 @@
+partner_id,partner_name,partner_type,contract_commission_rate,fixed_fee_inr,cookie_window_days
+P01,SaveMore Cashback,cashback,0.08,25000,30
+P02,DealDhamaka Coupons,coupon,0.06,0,7
+P03,SnackStories Blog,content,0.1,0,30
+P04,FitFoodie Creator,influencer,0.12,40000,14
+P05,PriceCompare Hub,comparison,0.07,15000,30
+P06,CampusBuzz Network,sub_network,0.08,0,30
+P07,MomsKitchen Creator,influencer,0.12,30000,14
+P08,LoyaltyPoints Club,loyalty,0.07,20000,30
+P09,TechDeals Forum,coupon,0.06,0,7
+P10,NightOwl Traffic,sub_network,0.07,0,30

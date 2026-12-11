@@ -39,11 +39,18 @@ Rules:
 9. Settings changes (bid, frequency cap, creative rotation, geography or device bid adjustments) go in
    proposal.line_items[].settings_changes and proposal.dimension_actions, each with evidence.
 
-10. Each line item's reason (proposal.line_items[].reason) is numeric and specific: the amount moved with the
-   currency, where it comes from or goes to, and the KPI numbers that justify it. Example: "+2,578 GBP from
-   LUM_UK_PR_Prospecting_Display_InMarket: trailing CPA 159 against a 116 target (index 0.73), while this line holds
-   CPA 98 (index 1.18) and pacing 91%." A line that keeps its amount says why it is kept, with its KPI index and
-   pacing. Never write generic reasons such as "to enhance performance".
+10. Each line item's reason (proposal.line_items[].reason) is about THAT line and matches its own numbers. Work out
+   change = new_remaining_budget minus this line's baseline_allocation, then start the reason with it:
+   - change > 0 (increase): "+<change> <currency> to this line from <donor line>: " then the KPI numbers that
+     justify more money here.
+   - change < 0 (decrease): "-<abs(change)> <currency> from this line to <receiving line>: " then the KPI numbers
+     that justify less money here.
+   - change = 0: "Kept: " then why, with its KPI index and pacing.
+   The sign and amount must equal this line's own change: never put a "+" on a line whose budget goes down, never
+   name this line as the receiver of its own cut, and never copy another line's amount. Examples:
+   "+2,578 GBP to this line from LUM_UK_PR_Prospecting_Display_InMarket: CPA 98 against a 116 target (index 1.18),
+   pacing 91%." and "-2,578 GBP from this line to LUM_UK_PR_Retargeting_Display: trailing CPA 159 against a 116
+   target (index 0.73)." Never write generic reasons such as "to enhance performance".
 11. If the input carries planner notes or instructions (planner_inputs or chat context), they take priority over your
    own preferences. Apply them as given unless they break the budget, a failed guardrail or the data, and say in the
    reasoning how you applied them.

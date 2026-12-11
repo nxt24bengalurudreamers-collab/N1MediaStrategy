@@ -97,7 +97,7 @@ Stored: `optimization_analysis` (one row per run), `analysis_to_date.json` in th
 - **Playbook**: the whole playbook text (`OPTIMIZATION_PLAYBOOK_FILE`, default the `.pptx` in `platform_svc/doc`), read slide by slide by `platform_svc.services.playbook`, capped at `OPTIMIZATION_PLAYBOOK_MAX_CHARS`. The model cites it as "Playbook slide N".
 - **Historical memory**: table `optimization_memory` (details in `doc/data/optimization_memory_v1.md`). Seeded once with 50 synthetic checkpoints; rows of the same domain as the brief vertical are fetched (rank: same subdomain, same objective, nearest checkpoint day, newest), at most `OPTIMIZATION_MEMORY_MAX_ROWS` (8). Each fetched row is linked to the run (`trace_links` relation `used_memory`).
 
-## 7. Model contract (prompt `optimization_plan.md`, version `optimization.v3`)
+## 7. Model contract (prompt `optimization_plan.md`, version `optimization.v4`)
 
 Payload (aggregates only, no raw rows, no personal data): `campaign`, `analysis_to_date`, `dimension_pivots`, `dimension_highlights`, `historical_memory`, `playbook_text`, `constraints` (total budget, fixed spend, remaining to allocate, days left, line item ids, `baseline_allocation`, step guideline, verdict levels, reasoning line range, no new line items, approval required), `output_contract`.
 
@@ -110,7 +110,7 @@ Answer (one JSON object):
   "reasoning": {"lines": ["5-10 lines"], "playbook_refs": ["Slide N: ..."], "memory_refs": ["OM-SEED-005"],
                 "assumptions": [], "confidence": "high | medium | low", "risks": [], "what_would_change": []},
   "proposal": {"line_items": [{"line_item_id": "449510515", "new_remaining_budget": 33985.0,
-                               "settings_changes": ["Active View targeting 70%"], "reason": "2-4 sentences"}],
+                               "settings_changes": ["Active View targeting 70%"], "reason": "+X CUR to this line from ... | -X CUR from this line to ... | Kept: ..., then 2-4 sentences"}],
                "dimension_actions": [{"dimension": "geography", "value": "US | Texas", "change": "+10% bid", "evidence": ""}]},
   "projections": [{"metric": "", "value": "", "basis": "assumption"}]
 }
@@ -124,6 +124,8 @@ Checks on the answer (`services/proposal.py`):
 | Every line item listed; amounts add to the remaining budget within `OPTIMIZATION_RESCALE_WARN_PCT` (1%) | strict (first answer) | one repair turn |
 | Verdict is not `no_need` but nothing changes (no money moved, no settings or dimension action) | strict | one repair turn |
 | A guardrail-failing line gets neither a budget cut nor a settings change | strict | one repair turn |
+| A line's reason opens with a signed amount whose sign is opposite to that line's own change (D-097) | strict | one repair turn |
+| After reconcile, each reason's opening signed amount is set to the line's final change; a wrong sign also drops the model's opening "to / from" clause (`align_reason`, D-097) | always | warning when the sign was wrong |
 | After repair: sums off → **intent-preserving reconcile** (a shortfall goes to the lines the model increased, an excess comes out of its increases; cuts stay) | lenient | warning |
 | Line change beyond `MAX_STEP_SIZE_PCT` (20%), line paused (0), verdict differs from the code signal, `no_need` with money moved, uncited or unknown memory, no playbook citation, reasoning outside 5..10 lines | — | warning (shown before approval) |
 | New allocations = remaining budget; IO = sum of its lines; plan total = total budget; no negative line | blocking | version saved invalid, run `needs_review` `BUDGET_EXCEEDED` |
@@ -168,7 +170,7 @@ Observed performance and projections are kept apart: projections live only in `p
 
 ## 11. UI (frontend_svc, Optimization tab)
 
-Left 70%: folder selection and run, stage strip, then the output in numbered blocks (`components/OptimizationOutput.jsx`): 1 Analysis to date (stat tiles, narrative, working / not working, expandable IO, stage and line tables), 2 Verdict banner (colour by level, code-signal agreement), 3 Reasoning (numbered lines, playbook, memory, assumptions, risks), 4 New assignment matrix (per IO: line items old vs new, settings changes, reason; funnel split; dimension actions), 5 Pivot KPIs by dimension (tabs), 6 Historical memory used (cited rows marked); then budget bar, guardrails, projections (separate box) and the four layers. Right 30%: review and approval chat; **Approve** opens the preview pop-up; after approval **Download** appears.
+Left 70%: folder selection and run, stage strip, then **Proposed changes** (D-096: "Needs increase" in red and "Can decrease" in blue, top `VITE_OPT_TOP_CHANGES` line items each, default 4, every row with remaining now → proposed and its justification), then the output in numbered blocks (`components/OptimizationOutput.jsx`): 1 Analysis to date (stat tiles, narrative, working / not working, expandable IO, stage and line tables), 2 Verdict banner (colour by level, code-signal agreement), 3 Reasoning (numbered lines, playbook, memory, assumptions, risks), 4 New assignment matrix (per IO: line items old vs new, settings changes, reason; funnel split; dimension actions), 5 Pivot KPIs by dimension (tabs), 6 Historical memory used (cited rows marked); then budget bar, guardrails, projections (separate box) and the four layers. Right 30%: review and approval chat; **Approve** opens the preview pop-up; after approval **Download** appears.
 
 ## 12. Verified (2026-12-11)
 

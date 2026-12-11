@@ -26,6 +26,7 @@ docker-volumes/
 Thumbs.db
 .vscode/
 .idea/
+**/**.zip
 # Decide before committing (open item, see doc/decisions/decision_log.md)
 # **/_answer_key/
 

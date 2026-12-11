@@ -10,6 +10,7 @@ observed and analysed layers. The model never changes the total budget or the mo
 from __future__ import annotations
 
 import json
+import re
 
 from platform_svc.common.helpers import new_id, now_iso
 from platform_svc.llm import extract_json
@@ -17,7 +18,7 @@ from platform_svc.llm import extract_json
 from ..config import VERDICT_LABELS, VERDICTS, OptimizationConfig
 
 SCHEMA_VERSION = "optimization.v1"
-PROMPT_VERSION = "optimization.v3"
+PROMPT_VERSION = "optimization.v4"
 TOLERANCE = 0.5
 
 OUTPUT_CONTRACT = {
@@ -33,7 +34,9 @@ OUTPUT_CONTRACT = {
                   "risks": ["risk"], "what_would_change": ["signal that would change the answer"]},
     "proposal": {"line_items": [{"line_item_id": "an id from line_items", "new_remaining_budget": 0.0,
                                  "settings_changes": ["bid, frequency cap, creative rotation, targeting change"],
-                                 "reason": "2 to 4 sentences with numbers"}],
+                                 "reason": "starts with this line's own signed change ('+X CUR to this line from ...', "
+                                           "'-X CUR from this line to ...' or 'Kept: '), then 2 to 4 sentences "
+                                           "with KPI numbers"}],
                  "dimension_actions": [{"dimension": "geography | device | creative", "value": "pivot value",
                                         "change": "bid adjustment, exclusion, rotation weight", "evidence": "numbers"}]},
     "projections": [{"metric": "name", "value": "projected value", "basis": "assumption"}],
@@ -51,6 +54,42 @@ def _lines(value) -> list[str]:
     if isinstance(value, str):
         value = [v for v in value.split("\n")]
     return [str(v).strip() for v in (value or []) if str(v).strip()]
+
+
+# A reason that opens with a signed amount, for example "+1,000,000 JPY to ..." or "-2,578 GBP from ...".
+_LEAD = re.compile(r"^\s*([+\-\u2212\u2013])\s*([\d][\d,]*(?:\.\d+)?)")
+
+
+def reason_lead(reason: str) -> tuple[int, float] | None:
+    """(sign, amount) of a reason that opens with a signed amount, else None."""
+    m = _LEAD.match(reason or "")
+    if not m:
+        return None
+    amount = _num(m.group(2))
+    return (1 if m.group(1) == "+" else -1, amount) if amount is not None else None
+
+
+def align_reason(reason: str, delta: float, currency: str) -> tuple[str, bool]:
+    """Make a reason's opening signed amount agree with the line's final change (delta = new minus baseline).
+
+    Code reconciles the model's amounts, so the opening number is replaced by the final one. When the sign is wrong
+    the model's opening clause (up to the first colon) is dropped, because its "to" or "from" no longer holds.
+    Returns (reason, sign_was_wrong). A reason without an opening signed amount is left as written."""
+    lead = reason_lead(reason)
+    if lead is None:
+        return reason, False
+    sign, amount = lead
+    moved = abs(delta) >= TOLERANCE
+    right_sign = moved and sign == (1 if delta > 0 else -1)
+    fact = f"{'+' if delta > 0 else '-'}{abs(delta):,.0f} {currency}".strip() if moved else "Kept"
+    if right_sign:
+        if abs(amount - abs(delta)) <= max(abs(delta) * 0.005, 1):
+            return reason, False
+        m = _LEAD.match(reason)
+        return f"{'+' if delta > 0 else '-'}{abs(delta):,.0f}{reason[m.end():]}", False
+    head, sep, rest = reason.partition(":")
+    body = rest.strip() if sep and len(head) <= 160 else _LEAD.sub("", reason).strip()
+    return f"{fact}: {body}" if body else fact, True
 
 
 def body_errors(body: dict, known_lines: set[str], cfg: OptimizationConfig, remaining: float | None = None,
@@ -96,6 +135,15 @@ def body_errors(body: dict, known_lines: set[str], cfg: OptimizationConfig, rema
         amounts = {str(li.get("line_item_id", "")).strip(): _num(li.get("new_remaining_budget")) or 0.0 for li in items}
         changes = {str(li.get("line_item_id", "")).strip(): _lines(li.get("settings_changes")) for li in items}
         if baseline:
+            for li in items:
+                lid = str(li.get("line_item_id", "")).strip()
+                lead = reason_lead(str(li.get("reason") or ""))
+                delta = (_num(li.get("new_remaining_budget")) or 0.0) - baseline.get(lid, 0.0)
+                if lead and abs(delta) >= TOLERANCE and lead[0] != (1 if delta > 0 else -1):
+                    errors.append(f"line item {lid}: the reason opens with {'+' if lead[0] > 0 else '-'}"
+                                  f"{lead[1]:,.0f} but new_remaining_budget is {abs(delta):,.0f} "
+                                  f"{'above' if delta > 0 else 'below'} its baseline; open the reason with this "
+                                  f"line's own signed change (rule 10)")
             moved = sum(abs(amounts.get(k, v) - v) for k, v in baseline.items()) / 2
             touched = moved > max(remaining * 0.005, 1) or any(changes.values()) \
                 or bool(body["proposal"].get("dimension_actions"))
@@ -227,6 +275,11 @@ def assemble(body: dict, ref: dict, provider: dict, run_id: str, cfg: Optimizati
                 warnings.append(f"{l['name']}: remaining budget changes {change:+.1f}%, above the "
                                 f"{settings.max_step_size_pct:g}% step guideline; review before approval")
             item = proposed.get(lid, {})
+            reason = str(item.get("reason") or "").strip() or "No change proposed; baseline kept."
+            reason, flipped = align_reason(reason, new - base, ref["campaign"].get("currency") or "")
+            if flipped:
+                warnings.append(f"{l['name']}: the model's reason had the wrong direction for this line; code "
+                                f"replaced its opening with the final change")
             io_lines.append({
                 "line_item_id": lid, "name": l["name"], "type": l["type"], "stage": l["stage"],
                 "kpi": l["kpi"], "pacing_pct": l["pacing_pct"],
@@ -235,7 +288,7 @@ def assemble(body: dict, ref: dict, provider: dict, run_id: str, cfg: Optimizati
                 "new_total_budget": round(l["spend_to_date"] + new, 2), "change_pct": change,
                 "share_of_remaining_pct": round(new / remaining * 100, 2) if remaining else 0.0,
                 "settings_changes": _lines(item.get("settings_changes")),
-                "reason": str(item.get("reason") or "").strip() or "No change proposed; baseline kept.",
+                "reason": reason,
             })
         base_io = round(sum(x["baseline_remaining"] for x in io_lines), 2)
         new_io = round(sum(x["new_remaining"] for x in io_lines), 2)

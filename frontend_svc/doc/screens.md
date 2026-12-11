@@ -31,10 +31,13 @@ Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
       off target. Hover shows the slice share, or the target and actual values.
     - Strategy channel split journey: hover (or focus) a number in the AI proposal or Current column to see the
       model's reasoning for that share.
-    - Optimization: **Proposed changes** right after the executive summary: each budget move as a numbered item
-      with the amount and currency, the line item it comes from and the one it goes to (remaining budget before and
-      after for each), and its justification beside it; then settings changes and dimension actions, each with its
-      evidence. Moves are paired by code from the plan's line-item amounts (largest first); nothing is re-allocated.
+    - Optimization: **Proposed changes** right after the executive summary, in two lists. **Needs increase**
+      (red: needs attention) holds the line items whose remaining budget goes up; **Can decrease** (blue: budget
+      released) holds those whose remaining budget goes down. Each row shows the line item, two numbers (remaining
+      budget now → proposed), the signed change, and its justification beside it. Each list shows the largest
+      changes first, at most `VITE_OPT_TOP_CHANGES` rows (default 4), fewer when fewer lines change, with "top n of m"
+      when some are left out (they stay in the assignment matrix). Amounts come from the plan's line-item numbers;
+      nothing is re-allocated. Then settings changes and dimension actions, each with its evidence.
       The new assignment matrix shows one card per insertion order: name and stage, remaining before and
       after, the change and the new flight budget in the header; below, a fixed-column table of its line items
       (original, spent, remaining now, proposed, change, new flight), with each line's reason and settings under
@@ -59,5 +62,11 @@ Source: `doc/architecture/12_v1_demo_build_spec.md` section 4.
     none, for example a greeting) and a "new plan version" tag. The message box floats at the bottom of the column. While the model is answering, a "Thinking..." bubble with a spinner shows and the Send button
     spins. The approve button opens the approval pop-up: Approve, or "Let me review once again" (closes, no
     call). After approval: Download Excel and a 1 to 5 rating.
-- **Admin tab** (admins only): analytics, AI ops (LLM calls, providers, errors, fallbacks), governance (audit
-  events, uploads with PII findings, approvals), users (list and create).
+- **Admin tab** (admins only), restyled per D-101 (same API): a pill sub-tab bar; each view opens with a blue hero
+  header and KPI tiles. **Analytics**: runs, approvals, LLM calls, fallbacks, average latency, feedback stars; ring
+  meters (runs approved, LLM success, fallback share), runs-by-use-case donut, runs-by-status bars. **AI Ops**:
+  success rate, p95 latency, input and output volume; calls by purpose (count and average latency), provider-mix
+  donut, errors by code (or a "no errors" state), latency timeline (fallback and error bars coloured), call log with
+  filter chips (all, issues only, per purpose). **Governance**: audit events, uploads scanned, PII findings,
+  approvals; activity by event family, top actions, audit timeline with family filter, upload cards with PII
+  findings and SHA-256, approval cards with plan SHA-256. **Users**: list and create (unchanged).

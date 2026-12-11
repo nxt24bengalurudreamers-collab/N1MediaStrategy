@@ -12,6 +12,7 @@ import re
 from platform_svc.common.helpers import new_id, now_iso
 from platform_svc.llm import extract_json
 
+from ..ml.tool import plan_section
 from ..models.constants import PROMPT_VERSION, SCHEMA_VERSION, TOLERANCE
 from .config import StrategyConfig
 
@@ -260,6 +261,7 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
              ai_initial_reasoning: dict | None = None) -> tuple[dict, list[str]]:
     """Returns (plan document, warnings from assembly). `ref` is the code-made reference saved in run params."""
     total = float(ref["total_budget"])
+    ml = ref.get("ml_forecast") or {"status": "not_run", "reason": "run made before the ML step"}
     pct = matrix_pct(_lower_keys(body["matrix_pct"]), cfg)
     budget = split_amount(total, pct)
     row_pct = {c: round(sum(pct[f"{c}_{s}"] for s in cfg.stages), 2) for c in cfg.channels}
@@ -355,13 +357,16 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
                           "cell_changes": changes},
         "memory": ref["memory"],
         "projections": body.get("projections") or [],
+        "timing": plan_section(ml, body.get("timing_recommendation")),
         "layers": {
             "observed": {"brief_file": ref["source_upload"].get("filename"), "sheets": ref["sheets"],
                          "profile": {k: v for k, v in ref["profile"].items() if k != "sources"},
                          "profile_sources": ref["profile"]["sources"],
                          "memory": {"basis": ref["memory"]["basis"], "domains": ref["memory"]["domains"],
                                     "campaign_ids": [m["campaign_id"] for m in ref["memory"]["campaigns"]]},
-                         "playbook": ref["playbook"]},
+                         "playbook": ref["playbook"],
+                         "ml_timing": ml.get("layers", {}).get("observed") or {"status": ml.get("status"),
+                                                                                "reason": ml.get("reason")}},
             "analysed": {"memory_benchmark_pct": (ref["memory"].get("benchmark") or {}),
                          "client_split_pct": client, "ai_initial_split_pct": initial, "current_split_pct": current,
                          "change_vs_client_points": {c: round(current[c] - client[c], 2) for c in cfg.channels},
@@ -369,11 +374,16 @@ def assemble(body: dict, ref: dict, extract, provider: dict, run_id: str, cfg: S
                                               "between the proposed and the client channel split, in points"},
                          "stage_totals_pct": col_pct,
                          "budget_check": f"9 cells add to {sum(pct.values()):.2f}% and {allocated:,.2f} of {total:,.2f}",
-                         "cells_changed_in_brief": len(changes)},
+                         "cells_changed_in_brief": len(changes),
+                         **({"ml_timing": {k: ml["layers"]["analysed"][k] for k in (
+                             "kpi_index_planned_start", "kpi_index_best_start", "per_model",
+                             "models_agree_on_direction", "ensemble_holdout")}} if ml.get("status") == "ok" else {})},
             "proposed": proposed,
             "justified": {**justified,
                           **({"evidence_summary": body.get("evidence_summary")} if body.get("evidence_summary") else {}),
-                          "split_reasoning": {"channels": channel_reasoning, "stages": stage_reasoning}},
+                          "split_reasoning": {"channels": channel_reasoning, "stages": stage_reasoning},
+                          **({"timing": as_text((body.get("timing_recommendation") or {}).get("justification"))}
+                             if body.get("timing_recommendation") else {})},
         },
         "validation": {"schema_valid": True, "budget_check": False, "grounding_check": True, "warnings": [],
                        "checked_by": "code"},

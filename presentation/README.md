@@ -10,3 +10,14 @@ these, and copy again if they change.
 | `Media_Strategy_and_Optimization_Playbook_v2.pptx` | The playbook both services pass to the model | `platform_svc/doc/Media_Strategy_and_Optimization_Playbook_v2.pptx` (`STRATEGY_PLAYBOOK_FILE`, `OPTIMIZATION_PLAYBOOK_FILE`) |
 
 Copied on 2026-12-11. At that time the `optimization_memory` table held only the 50 seed rows, the same as the CSV.
+
+## Uniqueness slides (`uniqueness/`)
+
+| File | What it is |
+|---|---|
+| `01_privacy_pii_legal_compliance.png` | Slide image: PII, data privacy, legal, compliance |
+| `02_data_security_cyber_security.png` | Slide image: identity, data security, AI and application security, cyber |
+| `judge_questions_and_answer_hints.xlsx` | 20 likely judge questions with answer hints; 16 presentation sections; usage-quota proposal |
+
+Generated 2026-12-11. Green dot = built in V1; amber ring = designed, next release.
+

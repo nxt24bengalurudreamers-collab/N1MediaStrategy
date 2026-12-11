@@ -1,0 +1,432 @@
+{
+  "service": "affiliate_dashboard",
+  "version": "v0.1-sample",
+  "run_at_utc": "2026-12-11 02:29:58",
+  "observed": {
+    "report_file": "affiliate_network_report.csv",
+    "report_sha256": "3e4826c6f02554bab4c9994f16741841348c427a46f911a25596c8229d034a0c",
+    "terms_file": "partner_terms.csv",
+    "rules_version": "affiliate_rules_2026_12_v1",
+    "period": {
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "days": 30
+    },
+    "partners": 10,
+    "data_quality": {
+      "rows_in": 300,
+      "rows_dropped": [],
+      "pii_columns_dropped": [],
+      "unknown_partners": [],
+      "missing_columns": [],
+      "rows_used": 300
+    },
+    "totals": {
+      "clicks": 534401.0,
+      "orders": 17949.0,
+      "approved_orders": 16506.0,
+      "approved_revenue_inr": 13617902.23,
+      "commission_inr": 1109073.48,
+      "fixed_fee_inr": 130000.0,
+      "total_cost_inr": 1239073.48,
+      "reversed_orders": 1443.0,
+      "new_customer_orders": 4775.0
+    }
+  },
+  "analysed": {
+    "kpis": {
+      "conversion_rate": 0.03358713774861948,
+      "reversal_rate": 0.0803944509443423,
+      "aov_inr": 825.0273979159094,
+      "roas": 10.990391167116256,
+      "effective_commission_rate": 0.08144231477567304,
+      "new_customer_share": 0.2892887434872168,
+      "cpa_inr": 75.06806494608021,
+      "top3_revenue_share": 0.521738939669271
+    },
+    "revenue_by_partner_type": {
+      "coupon": 3899481.4899999998,
+      "cashback": 2388074.0000000005,
+      "influencer": 2220239.84,
+      "sub_network": 1874663.3100000003,
+      "loyalty": 1251867.7500000002,
+      "comparison": 1216174.27,
+      "content": 767401.57
+    },
+    "tiers": {
+      "Optimise": [
+        "DealDhamaka Coupons",
+        "LoyaltyPoints Club",
+        "PriceCompare Hub"
+      ],
+      "Maintain": [
+        "SaveMore Cashback"
+      ],
+      "Review": [
+        "CampusBuzz Network",
+        "NightOwl Traffic"
+      ],
+      "Scale": [
+        "MomsKitchen Creator",
+        "FitFoodie Creator",
+        "SnackStories Blog"
+      ],
+      "Pause": [
+        "TechDeals Forum"
+      ]
+    },
+    "flags": [
+      {
+        "partner_id": "P02",
+        "partner_name": "DealDhamaka Coupons",
+        "code": "LOW_NEW_CUSTOMERS",
+        "detail": "only 11.9% new customers; likely capturing sales that would happen anyway"
+      },
+      {
+        "partner_id": "P06",
+        "partner_name": "CampusBuzz Network",
+        "code": "CR_OUTLIER",
+        "detail": "conversion 11.6% vs partner median 2.9% (4.1x); check for cookie stuffing or forced clicks"
+      },
+      {
+        "partner_id": "P08",
+        "partner_name": "LoyaltyPoints Club",
+        "code": "LOW_NEW_CUSTOMERS",
+        "detail": "only 17.9% new customers; likely capturing sales that would happen anyway"
+      },
+      {
+        "partner_id": "P05",
+        "partner_name": "PriceCompare Hub",
+        "code": "TREND_DECLINE",
+        "detail": "revenue last 7 days -42.7% vs the 7 days before"
+      },
+      {
+        "partner_id": "P09",
+        "partner_name": "TechDeals Forum",
+        "code": "HIGH_REVERSAL",
+        "detail": "26.6% of orders reversed (limit 15%)"
+      },
+      {
+        "partner_id": "P09",
+        "partner_name": "TechDeals Forum",
+        "code": "COMMISSION_OVER_CONTRACT",
+        "detail": "paid 8.50% vs contract 6.00%: ₹20,519 above contract"
+      },
+      {
+        "partner_id": "P09",
+        "partner_name": "TechDeals Forum",
+        "code": "LOW_NEW_CUSTOMERS",
+        "detail": "only 14.4% new customers; likely capturing sales that would happen anyway"
+      },
+      {
+        "partner_id": "P10",
+        "partner_name": "NightOwl Traffic",
+        "code": "CLICK_SPIKE",
+        "detail": "clicks above 4x the daily median with no matching orders on 2026-11-18, 2026-11-19, 2026-11-20; possible bot traffic"
+      }
+    ],
+    "partners": [
+      {
+        "partner_id": "P02",
+        "partner_name": "DealDhamaka Coupons",
+        "partner_type": "coupon",
+        "tier": "Optimise",
+        "clicks": 104437.0,
+        "orders": 4347.0,
+        "approved_orders": 4082.0,
+        "approved_revenue_inr": 3078738.9,
+        "commission_inr": 184724.32,
+        "total_cost_inr": 184724.32,
+        "roas": 16.666667929810217,
+        "incremental_roas": 4.166666982452554,
+        "reversal_rate": 0.060961582700713134,
+        "new_customer_share": 0.11930426261636452,
+        "conversion_rate": 0.041623179524498025,
+        "trend_7d": -0.017804464393490194
+      },
+      {
+        "partner_id": "P01",
+        "partner_name": "SaveMore Cashback",
+        "partner_type": "cashback",
+        "tier": "Maintain",
+        "clicks": 91173.0,
+        "orders": 3113.0,
+        "approved_orders": 2895.0,
+        "approved_revenue_inr": 2388074.0000000005,
+        "commission_inr": 191045.93999999997,
+        "total_cost_inr": 216045.93999999997,
+        "roas": 11.0535472224102,
+        "incremental_roas": 3.8687415278435697,
+        "reversal_rate": 0.07002891101831031,
+        "new_customer_share": 0.29844559585492225,
+        "conversion_rate": 0.03414388031544426,
+        "trend_7d": 0.04402005795501914
+      },
+      {
+        "partner_id": "P06",
+        "partner_name": "CampusBuzz Network",
+        "partner_type": "sub_network",
+        "tier": "Review",
+        "clicks": 24335.0,
+        "orders": 2825.0,
+        "approved_orders": 2578.0,
+        "approved_revenue_inr": 1638176.9700000002,
+        "commission_inr": 131054.16999999997,
+        "total_cost_inr": 131054.16999999997,
+        "roas": 12.499998817282965,
+        "incremental_roas": 6.249999408641482,
+        "reversal_rate": 0.08743362831858408,
+        "new_customer_share": 0.22420480993017844,
+        "conversion_rate": 0.11608793918224779,
+        "trend_7d": -0.009310320568210555
+      },
+      {
+        "partner_id": "P08",
+        "partner_name": "LoyaltyPoints Club",
+        "partner_type": "loyalty",
+        "tier": "Optimise",
+        "clicks": 50909.0,
+        "orders": 1533.0,
+        "approved_orders": 1453.0,
+        "approved_revenue_inr": 1251867.7500000002,
+        "commission_inr": 87630.73000000001,
+        "total_cost_inr": 107630.73000000001,
+        "roas": 11.631136850971838,
+        "incremental_roas": 4.070897897840143,
+        "reversal_rate": 0.05218525766470972,
+        "new_customer_share": 0.17894012388162422,
+        "conversion_rate": 0.03011255377241745,
+        "trend_7d": -0.13732454987116477
+      },
+      {
+        "partner_id": "P05",
+        "partner_name": "PriceCompare Hub",
+        "partner_type": "comparison",
+        "tier": "Optimise",
+        "clicks": 55838.0,
+        "orders": 1418.0,
+        "approved_orders": 1345.0,
+        "approved_revenue_inr": 1216174.27,
+        "commission_inr": 85132.23,
+        "total_cost_inr": 100132.23,
+        "roas": 12.145682464077751,
+        "incremental_roas": 7.2874094784466505,
+        "reversal_rate": 0.05148095909732017,
+        "new_customer_share": 0.3769516728624535,
+        "conversion_rate": 0.02539489236720513,
+        "trend_7d": -0.4272035809122325
+      },
+      {
+        "partner_id": "P07",
+        "partner_name": "MomsKitchen Creator",
+        "partner_type": "influencer",
+        "tier": "Scale",
+        "clicks": 37602.0,
+        "orders": 931.0,
+        "approved_orders": 901.0,
+        "approved_revenue_inr": 1112714.95,
+        "commission_inr": 133525.8,
+        "total_cost_inr": 163525.8,
+        "roas": 6.804522283333884,
+        "incremental_roas": 5.443617826667108,
+        "reversal_rate": 0.0322234156820623,
+        "new_customer_share": 0.6892341842397336,
+        "conversion_rate": 0.024759321312696134,
+        "trend_7d": -0.05450085328875235
+      },
+      {
+        "partner_id": "P04",
+        "partner_name": "FitFoodie Creator",
+        "partner_type": "influencer",
+        "tier": "Scale",
+        "clicks": 46986.0,
+        "orders": 1029.0,
+        "approved_orders": 989.0,
+        "approved_revenue_inr": 1107524.89,
+        "commission_inr": 132902.97999999998,
+        "total_cost_inr": 172902.97999999998,
+        "roas": 6.405470223821475,
+        "incremental_roas": 5.1243761790571805,
+        "reversal_rate": 0.038872691933916424,
+        "new_customer_share": 0.7057633973710818,
+        "conversion_rate": 0.02190014046737326,
+        "trend_7d": 0.011242781983471362
+      },
+      {
+        "partner_id": "P09",
+        "partner_name": "TechDeals Forum",
+        "partner_type": "coupon",
+        "tier": "Pause",
+        "clicks": 43930.0,
+        "orders": 1556.0,
+        "approved_orders": 1142.0,
+        "approved_revenue_inr": 820742.59,
+        "commission_inr": 69763.11,
+        "total_cost_inr": 69763.11,
+        "roas": 11.764707594027845,
+        "incremental_roas": 2.9411768985069613,
+        "reversal_rate": 0.2660668380462725,
+        "new_customer_share": 0.14448336252189142,
+        "conversion_rate": 0.03541998634190758,
+        "trend_7d": 0.08719657614621139
+      },
+      {
+        "partner_id": "P03",
+        "partner_name": "SnackStories Blog",
+        "partner_type": "content",
+        "tier": "Scale",
+        "clicks": 29768.0,
+        "orders": 809.0,
+        "approved_orders": 780.0,
+        "approved_revenue_inr": 767401.57,
+        "commission_inr": 76740.17,
+        "total_cost_inr": 76740.17,
+        "roas": 9.999998305971957,
+        "incremental_roas": 7.999998644777566,
+        "reversal_rate": 0.03584672435105068,
+        "new_customer_share": 0.6538461538461539,
+        "conversion_rate": 0.027176834184359042,
+        "trend_7d": 0.07424482230320294
+      },
+      {
+        "partner_id": "P10",
+        "partner_name": "NightOwl Traffic",
+        "partner_type": "sub_network",
+        "tier": "Review",
+        "clicks": 49423.0,
+        "orders": 388.0,
+        "approved_orders": 341.0,
+        "approved_revenue_inr": 236486.34,
+        "commission_inr": 16554.03,
+        "total_cost_inr": 16554.03,
+        "roas": 14.285726194769492,
+        "incremental_roas": 7.142863097384746,
+        "reversal_rate": 0.1211340206185567,
+        "new_customer_share": 0.24926686217008798,
+        "conversion_rate": 0.007850595876413815,
+        "trend_7d": 0.08938008783724445
+      }
+    ]
+  },
+  "proposed": {
+    "actions": [
+      {
+        "partner_id": "P02",
+        "partner_name": "DealDhamaka Coupons",
+        "tier": "Optimise",
+        "action": "Move to a new-customer commission (full rate on new customers, reduced rate on returning)",
+        "projected_cost_saved_inr": 81342.96060754532,
+        "projected_revenue_at_risk_inr": 67785.80564367956
+      },
+      {
+        "partner_id": "P06",
+        "partner_name": "CampusBuzz Network",
+        "tier": "Review",
+        "action": "Ask the network for a traffic-quality audit (the whole period); withhold commission on suspect days",
+        "projected_cost_saved_inr": 0,
+        "projected_revenue_at_risk_inr": 0
+      },
+      {
+        "partner_id": "P08",
+        "partner_name": "LoyaltyPoints Club",
+        "tier": "Optimise",
+        "action": "Move to a new-customer commission (full rate on new customers, reduced rate on returning)",
+        "projected_cost_saved_inr": 35975.03815898143,
+        "projected_revenue_at_risk_inr": 35975.04329060565
+      },
+      {
+        "partner_id": "P05",
+        "partner_name": "PriceCompare Hub",
+        "tier": "Optimise",
+        "action": "Check placement and ranking with the partner; refresh offer and creatives",
+        "projected_cost_saved_inr": 0,
+        "projected_revenue_at_risk_inr": 0
+      },
+      {
+        "partner_id": "P07",
+        "partner_name": "MomsKitchen Creator",
+        "tier": "Scale",
+        "action": "Raise commission budget by 20% (priority placement or a higher creator tier)",
+        "projected_added_cost_inr": 32705.16,
+        "projected_added_revenue_inr": 155780.093
+      },
+      {
+        "partner_id": "P04",
+        "partner_name": "FitFoodie Creator",
+        "tier": "Scale",
+        "action": "Raise commission budget by 20% (priority placement or a higher creator tier)",
+        "projected_added_cost_inr": 34580.596,
+        "projected_added_revenue_inr": 155053.4846
+      },
+      {
+        "partner_id": "P09",
+        "partner_name": "TechDeals Forum",
+        "tier": "Pause",
+        "action": "Pause the partner and hold pending payouts until traffic is validated",
+        "projected_cost_saved_inr": 69763.11,
+        "projected_revenue_at_risk_inr": 205185.6475
+      },
+      {
+        "partner_id": "P09",
+        "partner_name": "TechDeals Forum",
+        "tier": "Pause",
+        "action": "Recover commission paid above contract (₹20,519) and fix the network rate card",
+        "projected_cost_saved_inr": 20518.554600000003,
+        "projected_revenue_at_risk_inr": 0
+      },
+      {
+        "partner_id": "P03",
+        "partner_name": "SnackStories Blog",
+        "tier": "Scale",
+        "action": "Raise commission budget by 20% (priority placement or a higher creator tier)",
+        "projected_added_cost_inr": 15348.034,
+        "projected_added_revenue_inr": 107436.21979999998
+      },
+      {
+        "partner_id": "P10",
+        "partner_name": "NightOwl Traffic",
+        "tier": "Review",
+        "action": "Ask the network for a traffic-quality audit (2026-11-18, 2026-11-19, 2026-11-20); withhold commission on suspect days",
+        "projected_cost_saved_inr": 0,
+        "projected_revenue_at_risk_inr": 0
+      }
+    ],
+    "constraint": "No partner budget increases beyond the configured uplift; payout holds and rate changes go through the network, never automatically."
+  },
+  "projected": {
+    "_label": "PROJECTED. Not observed. Based on the assumptions listed under justified.",
+    "cost_saved_inr": 207599.66336652674,
+    "revenue_at_risk_inr": 308946.4964342852,
+    "added_cost_inr": 82633.79,
+    "added_revenue_inr": 418269.7974,
+    "programme_cost_after_inr": 1114107.6066334732,
+    "programme_revenue_after_inr": 13727225.530965716,
+    "roas_before": 10.990391167116256,
+    "roas_after": 12.321274398660302
+  },
+  "justified": {
+    "reasoning": [
+      "Last-click ROAS ranks coupon and cashback partners highly, but they show low new-customer shares; tiering uses estimated incremental ROAS so these partners are not over-rewarded.",
+      "Top three partners bring 52% of approved revenue, so their health drives the programme.",
+      "Risk flags (reversals, conversion outliers, click spikes, over-contract commission) point to payout leakage rather than performance; they lead to review or pause before any scale decision.",
+      "Partners that bring mostly new customers at a healthy incremental ROAS are the ones where extra commission most likely buys extra sales."
+    ],
+    "assumptions": [
+      "ASSUMPTION: incrementality by partner type = {\"cashback\": 0.35, \"coupon\": 0.25, \"loyalty\": 0.35, \"comparison\": 0.6, \"content\": 0.8, \"influencer\": 0.8, \"sub_network\": 0.5}",
+      "ASSUMPTION: scaled budget returns 70% of current ROAS (diminishing returns).",
+      "ASSUMPTION: a new-customer commission model saves 50% of the commission now paid on returning customers and loses 10% of their incremental revenue.",
+      "ASSUMPTION: fixed fees in partner_terms.csv are monthly."
+    ],
+    "confidence": "high for observed totals and flags (direct arithmetic); medium for tiers (depend on incrementality assumptions); low-to-medium for projected numbers",
+    "risks": [
+      "Incrementality by type is a planning assumption, not a measured holdout result.",
+      "Pausing a partner mid-season can affect relationships and network standing; confirm with the account lead."
+    ],
+    "what_would_change_the_answer": [
+      "A holdout or geo test that measures real incrementality per partner.",
+      "Network confirmation that flagged traffic is valid.",
+      "Different thresholds in affiliate_rules.json."
+    ],
+    "human_approval": "Nothing is sent to the affiliate network. Every action needs a person to approve and carry it out."
+  }
+}

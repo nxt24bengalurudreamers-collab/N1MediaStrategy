@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from platform_svc.common.settings import PROJECT_ROOT
 
+from ..ml.tool import for_prompt as ml_for_prompt
 from ..models.constants import PROMPT_VERSION
 from .config import StrategyConfig
 
@@ -40,6 +41,8 @@ def plan_payload(ref: dict, brief_text: str, playbook_text: str, cfg: StrategyCo
         "historical_memory": {"match_basis": ref["memory"]["basis"], "domains": ref["memory"]["domains"],
                               "benchmark_computed_by_code": ref["memory"].get("benchmark"),
                               "campaigns": _memory_for_prompt(ref["memory"]["campaigns"])},
+        "ml_timing_forecast": ml_for_prompt(ref.get("ml_forecast") or {"status": "not_run",
+                                                                         "reason": "run made before the ML step"}),
         "output_contract": "Return one JSON object with the keys shown in the system prompt. No line items and no "
                            "brief cell changes in this answer. Percentages only; code computes every amount.",
     }
@@ -117,6 +120,7 @@ def current_plan_for_prompt(plan: dict) -> dict:
         "cell_changes": [{k: c[k] for k in ("sheet", "cell", "old_value", "new_value", "reasoning")}
                          for c in plan["refined_brief"]["cell_changes"]],
         "projections": plan.get("projections"),
+        "timing": (plan.get("timing") or {}).get("recommendation"),
         "layers": {"proposed": plan["layers"]["proposed"], "justified": plan["layers"]["justified"]},
     }
 

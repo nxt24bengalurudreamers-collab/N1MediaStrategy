@@ -1,0 +1,65 @@
+{
+  "_comment": "Thresholds for the affiliate dashboard rules. Edit here (or point AFFILIATE_RULES_PATH at another file) instead of changing code.",
+  "rules_version": "affiliate_rules_2026_12_v1",
+  "currency_symbol": "₹",
+  "required_columns": [
+    "date",
+    "partner_id",
+    "partner_name",
+    "partner_type",
+    "clicks",
+    "orders",
+    "gross_revenue_inr",
+    "reversed_orders",
+    "reversed_revenue_inr",
+    "approved_revenue_inr",
+    "commission_inr"
+  ],
+  "pii_column_patterns": [
+    "email",
+    "phone",
+    "mobile",
+    "customer_name",
+    "address",
+    "ip_address",
+    "user_id"
+  ],
+  "flags": {
+    "high_reversal_rate": 0.15,
+    "conversion_rate_outlier_multiple": 3.0,
+    "commission_over_contract_tolerance": 0.005,
+    "click_spike_multiple": 4.0,
+    "click_spike_max_cr_ratio": 0.5,
+    "trend_decline_pct": -0.3,
+    "low_new_customer_share": 0.2,
+    "low_new_customer_types": [
+      "coupon",
+      "cashback",
+      "loyalty"
+    ]
+  },
+  "tiers": {
+    "_comment": "Tiering uses estimated incremental ROAS (approved revenue x incrementality assumption / total cost), not last-click ROAS, so coupon and cashback partners are not over-rewarded.",
+    "tier_metric": "incremental_roas",
+    "scale_min": 5.0,
+    "maintain_min": 3.5,
+    "pause_below": 2.5,
+    "scale_min_new_customer_share": 0.4
+  },
+  "projection": {
+    "_comment": "Assumptions used only for the projected layer. Change them and the projection changes; observed numbers do not.",
+    "incrementality_by_type": {
+      "cashback": 0.35,
+      "coupon": 0.25,
+      "loyalty": 0.35,
+      "comparison": 0.6,
+      "content": 0.8,
+      "influencer": 0.8,
+      "sub_network": 0.5
+    },
+    "scale_budget_uplift": 0.2,
+    "scale_diminishing_return": 0.7,
+    "new_customer_model_cost_shift": 0.5,
+    "new_customer_model_revenue_loss": 0.1
+  }
+}

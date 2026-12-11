@@ -70,6 +70,28 @@ def test_full_run_on_ds01_succeeds(strategy_client, planner, ds01_run):
     assert facts["advertiser"] == "Northwind Snacks" and facts["total_budget"] == 235300
 
 
+def test_ds01_plan_carries_the_ml_timing_forecast(strategy_client, planner, ds01_run):
+    """ML step ran in parallel with context loading; plan.timing keeps the projection apart from the decision."""
+    run_id, final = ds01_run
+    plan = strategy_client.get(f"/api/strategy/v1/runs/{run_id}/plan", headers=planner).json()
+    timing = plan["timing"]
+    assert timing["kind"] == "projection" and timing["ml"]["status"] == "ok"
+    assert timing["ml"]["inputs"]["flight_start"] == "2026-11-15"
+    assert timing["recommendation"]["source"] == "strategy_model_using_ml"
+    assert plan["layers"]["observed"]["ml_timing"]["dataset_version"] == "ml_timing_history.v1"
+    assert "ML timing" in next(s["message"] for s in final["stages"] if s["name"] == "loading_context")
+
+
+def test_ml_tool_route_returns_four_layers_and_rejects_bad_input(strategy_client, planner):
+    spec = strategy_client.get("/api/strategy/v1/ml/timing-forecast/spec", headers=planner).json()
+    assert spec["tool"]["function"]["name"] == "ml_timing_forecast"
+    ok = strategy_client.post("/api/strategy/v1/ml/timing-forecast", headers=planner,
+                              json={"domain": "Retail", "flight_start": "2026-11-10", "flight_days": 28})
+    assert ok.status_code == 200 and set(ok.json()["layers"]) == {"observed", "analysed", "proposed", "justified"}
+    bad = strategy_client.post("/api/strategy/v1/ml/timing-forecast", headers=planner, json={"domain": "Retail"})
+    assert bad.status_code == 422
+
+
 def test_question_keeps_version_1_and_change_request_makes_version_2(strategy_client, planner, ds01_run):
     run_id, _ = ds01_run
     question = strategy_client.post(f"/api/strategy/v1/runs/{run_id}/chat", headers=planner,

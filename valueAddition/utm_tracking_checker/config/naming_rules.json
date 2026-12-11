@@ -1,0 +1,37 @@
+{
+  "_comment": "Approved UTM naming rules for one client. Edit this file (or point UTM_RULES_PATH at another one) instead of changing code.",
+  "rules_version": "northwind_snacks_2026_12_v1",
+  "required_params": ["utm_source", "utm_medium", "utm_campaign"],
+  "recommended_params": ["utm_content"],
+  "allowed_sources": ["google", "bing", "youtube", "facebook", "instagram", "linkedin", "tiktok", "dv360", "tradedesk"],
+  "allowed_mediums": ["cpc", "paid_social", "display", "video", "programmatic", "email", "affiliate"],
+  "source_aliases": {
+    "googleads": "google", "google_ads": "google", "adwords": "google", "gads": "google",
+    "msn": "bing", "microsoft": "bing", "microsoft_ads": "bing",
+    "yt": "youtube",
+    "fb": "facebook", "face_book": "facebook", "meta": "facebook",
+    "ig": "instagram", "insta": "instagram",
+    "dbm": "dv360", "display_video_360": "dv360",
+    "ttd": "tradedesk", "the_trade_desk": "tradedesk"
+  },
+  "medium_aliases": {
+    "ppc": "cpc", "paid_search": "cpc", "paidsearch": "cpc", "paid-search": "cpc", "sem": "cpc",
+    "paidsocial": "paid_social", "paid-social": "paid_social", "social_paid": "paid_social", "social": "paid_social",
+    "banner": "display", "olv": "video", "prog": "programmatic"
+  },
+  "platform_expectations": {
+    "Google Ads": {"sources": ["google", "youtube"], "mediums": ["cpc", "video"], "default_source": "google", "default_medium": "cpc"},
+    "Microsoft Ads": {"sources": ["bing"], "mediums": ["cpc"], "default_source": "bing", "default_medium": "cpc"},
+    "Meta": {"sources": ["facebook", "instagram"], "mediums": ["paid_social"], "default_source": "facebook", "default_medium": "paid_social"},
+    "LinkedIn": {"sources": ["linkedin"], "mediums": ["paid_social"], "default_source": "linkedin", "default_medium": "paid_social"},
+    "DV360": {"sources": ["dv360", "youtube"], "mediums": ["display", "video", "programmatic"], "default_source": "dv360", "default_medium": "programmatic"},
+    "The Trade Desk": {"sources": ["tradedesk"], "mediums": ["display", "video", "programmatic"], "default_source": "tradedesk", "default_medium": "programmatic"}
+  },
+  "campaign_pattern": "^[a-z0-9]+_[a-z]{2}_(awareness|consideration|conversion)_[0-9]{6}$",
+  "campaign_pattern_hint": "brand_market_objective_yyyymm, for example northwind_us_awareness_202612",
+  "value_pattern": "^[a-z0-9_\\-]+$",
+  "require_https": true,
+  "allowed_domains": ["www.northwindsnacks.com", "shop.northwindsnacks.com"],
+  "fuzzy_match_cutoff": 0.75,
+  "score_penalty": {"error": 25, "warning": 8, "info": 0}
+}

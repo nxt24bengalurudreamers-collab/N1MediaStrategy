@@ -118,8 +118,11 @@ def build_body(payload: dict, nudges: dict[str, float] | None = None, planner_no
         if (l.get("viewability_guardrail") or {}).get("status") == "fail":
             changes.append(f"set Active View viewability targeting to {l['viewability_guardrail']['threshold']:.0%}")
         items.append({"line_item_id": l["line_item_id"], "new_remaining_budget": new, "settings_changes": changes,
-                      "reason": f"Baseline remaining {base:,.0f}; proposed {new:,.0f}. KPI index "
-                                f"{l['kpi']['index_to_date']}, pacing {l['pacing_pct']}%."})
+                      "reason": (f"{'+' if new > base else '-'}{abs(new - base):,.0f} "
+                                 f"{cur} {'to' if new > base else 'from'} this line: "
+                                 if abs(new - base) >= 0.5 else "Kept: ")
+                                + f"baseline remaining {base:,.0f}, proposed {new:,.0f}. KPI index "
+                                  f"{l['kpi']['index_to_date']}, pacing {l['pacing_pct']}%."})
     headline = {"very_necessary": "Fix the failing guardrail and move budget toward the strongest lines now.",
                 "can_optimize": "The plan works; a measured re-allocation can lift results.",
                 "no_need": "Every line is on track; keep the plan and watch the next checkpoint."}[level]

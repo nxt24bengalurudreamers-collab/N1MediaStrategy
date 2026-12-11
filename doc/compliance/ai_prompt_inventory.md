@@ -14,8 +14,8 @@ Every prompt the services send to an LLM, read from the code on 2026-12-11. The 
 | P2 | `strategy_svc/prompts/strategy_line_items.md` | `strategy_line_items`: 2 line items per insertion order with justifications | `strategy.v2` | strategy.v2 | `pipeline.py:64` |
 | P3 | `strategy_svc/prompts/strategy_brief_changes.md` | `strategy_brief_changes`: refined brief cells with reasoning | `strategy.v2` | strategy.v2 | `pipeline.py:88` |
 | P4 | `strategy_svc/prompts/strategy_chat.md` | `strategy_chat`: answer, or regenerated plan body | `strategy.v2` | strategy.v2 | `strategy_svc/src/strategy_svc/services/chat.py:52` |
-| P5 | `optimization_svc/prompts/optimization_plan.md` | `optimization_plan`: analysis summary, verdict, reasoning, proposal, projections | `optimization.v3` (`optimization_svc/src/optimization_svc/services/proposal.py:20`) | none in file | `optimization_svc/src/optimization_svc/services/pipeline.py:292` |
-| P6 | `optimization_svc/prompts/optimization_chat.md` | `optimization_chat`: answer, or regenerated proposal | `optimization.v3` | none in file | `optimization_svc/src/optimization_svc/services/chat.py:29` |
+| P5 | `optimization_svc/prompts/optimization_plan.md` | `optimization_plan`: analysis summary, verdict, reasoning, proposal, projections | `optimization.v4` (`optimization_svc/src/optimization_svc/services/proposal.py:20`) | none in file | `optimization_svc/src/optimization_svc/services/pipeline.py:292` |
+| P6 | `optimization_svc/prompts/optimization_chat.md` | `optimization_chat`: answer, or regenerated proposal | `optimization.v4` | none in file | `optimization_svc/src/optimization_svc/services/chat.py:29` |
 | — | `optimization_svc/prompts/recommendations_hints.txt` | Not sent to any model (no reference in code) | — | — | none |
 
 Older versions seen in stored calls (`strategy.v1`, `optimization.v1`, `optimization.v2`; DB check 8 in `doc/compliance/2026-12-11_evidence_db_and_code_checks.md`) have no archived prompt file; only the per-call prompt text in the run folder keeps them.

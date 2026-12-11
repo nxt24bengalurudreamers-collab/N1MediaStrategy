@@ -169,7 +169,7 @@ money moved (more than 1% of remaining), reasoning line count, missing playbook 
 | `proposed` | `summary` (verdict headline), `verdict`, `highlights[]` (verdict, one line per IO, spend and re-allocation; first 5 go to the approval dialog), `allocation[] {io_id, name, new_remaining, new_total_budget}`, `dimension_actions`, `constraints[]` (total unchanged, spend fixed, allocations add to remaining, no change pushed to DV360 without approval) | Code from model body |
 | `justified` | `why[]` (reasoning lines), `playbook_refs`, `memory_refs`, `assumptions`, `confidence`, `risks`, `what_would_change` | Model |
 
-### 4.4 Model output contract (`OUTPUT_CONTRACT`, prompt `optimization.v3`)
+### 4.4 Model output contract (`OUTPUT_CONTRACT`, prompt `optimization.v4`)
 
 The model returns one JSON object with `analysis_summary`, `verdict`, `reasoning`, `proposal` (`line_items[]` with
 `line_item_id`, `new_remaining_budget`, `settings_changes`, `reason`; `dimension_actions[]`) and `projections`. It is

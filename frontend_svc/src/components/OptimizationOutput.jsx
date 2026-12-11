@@ -154,92 +154,97 @@ function ExecutiveSummary({ plan }) {
   );
 }
 
-// Pairs the line items that lose remaining budget with those that gain it, largest first, so each move reads
-// "amount from A to B". Amounts come from the plan (new_remaining minus baseline_remaining); nothing is re-allocated.
-export function fundingMoves(lineItems) {
-  const deltas = lineItems
+// How many line items each of the "Needs increase" and "Can decrease" lists shows (env, default 4).
+const TOP_CHANGES = Math.max(1, Number(import.meta.env?.VITE_OPT_TOP_CHANGES ?? 4) || 4);
+
+// Splits line items into those whose remaining budget goes up and those whose goes down, largest change first,
+// at most `top` each. Amounts come from the plan (new_remaining minus baseline_remaining); nothing is re-allocated.
+export function budgetShifts(lineItems, top = TOP_CHANGES) {
+  const rows = lineItems
     .map((li) => ({ li, d: (Number(li.new_remaining) || 0) - (Number(li.baseline_remaining) || 0) }))
     .filter((x) => Math.abs(x.d) >= 0.5);
-  const donors = deltas.filter((x) => x.d < 0).map((x) => ({ ...x, left: -x.d })).sort((a, b) => b.left - a.left);
-  const takers = deltas.filter((x) => x.d > 0).map((x) => ({ ...x, left: x.d })).sort((a, b) => b.left - a.left);
-  const moves = [];
-  let i = 0;
-  let j = 0;
-  while (i < donors.length && j < takers.length) {
-    const amount = Math.min(donors[i].left, takers[j].left);
-    if (amount >= 0.5) moves.push({ amount, from: donors[i].li, to: takers[j].li });
-    donors[i].left -= amount;
-    takers[j].left -= amount;
-    if (donors[i].left < 0.5) i += 1;
-    if (takers[j].left < 0.5) j += 1;
-  }
-  return moves;
+  const increases = rows.filter((x) => x.d > 0).sort((a, b) => b.d - a.d);
+  const decreases = rows.filter((x) => x.d < 0).sort((a, b) => a.d - b.d);
+  return {
+    increases: increases.slice(0, top),
+    decreases: decreases.slice(0, top),
+    increaseCount: increases.length,
+    decreaseCount: decreases.length,
+  };
 }
 
-function ChangeEnds({ from, to, currency }) {
-  const end = (li, cls, label) => (
-    <span className={`move-node ${cls}`}>
-      <span className="move-label">{label}</span>
-      <span className="move-name" title={li.name}>{li.name}</span>
-      <span className="move-sub">
-        {formatMoney(li.baseline_remaining, currency)} → {formatMoney(li.new_remaining, currency)}
-      </span>
-    </span>
-  );
+// One side of the proposal: a list of line items, each with its remaining budget before and after, and why.
+function ShiftList({ kind, title, hint, rows, total, currency }) {
+  if (!rows.length) return null;
+  const m = (v) => formatMoney(v, currency);
   return (
-    <span className="move-ends">
-      {end(from, 'move-from', 'From')}
-      <span className="move-arrow" aria-hidden="true">→</span>
-      {end(to, 'move-to', 'To')}
-    </span>
+    <div className={`shift-group shift-${kind}`}>
+      <h4 className="shift-head">
+        <span className="shift-icon" aria-hidden="true">{kind === 'up' ? '▲' : '▼'}</span>
+        {title}
+        <span className="shift-hint">{hint}</span>
+        {total > rows.length && <span className="shift-more">top {rows.length} of {total}</span>}
+      </h4>
+      <ol className="shift-list">
+        {rows.map(({ li, d }) => (
+          <li key={li.line_item_id ?? li.name} className="shift">
+            <div className="shift-what">
+              <span className="shift-name" title={li.name}>{li.name}</span>
+              <span className="shift-nums">
+                <span className="shift-old">{m(li.baseline_remaining)}</span>
+                <span className="shift-arrow" aria-hidden="true">→</span>
+                <span className="shift-new">{m(li.new_remaining)}</span>
+              </span>
+              <span className="shift-delta">{d > 0 ? '+' : '−'}{m(Math.abs(d))}</span>
+            </div>
+            <p className="shift-why">{li.reason || '—'}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
-// "Proposed changes": every budget move with its amount, source and target, and the justification beside it.
+// "Proposed changes": line items that need more budget (red, needs attention) and those that can give budget
+// back (blue), top few of each, with remaining budget before and after and the justification.
 // Then settings changes and dimension actions, each with its evidence.
 function ProposedChanges({ plan }) {
   const proposal = plan.proposal ?? {};
   const currency = plan.campaign?.currency;
   const lines = (proposal.insertion_orders ?? []).flatMap((io) => io.line_items ?? []);
-  const moves = fundingMoves(lines);
+  const { increases, decreases, increaseCount, decreaseCount } = budgetShifts(lines);
   const settings = lines.flatMap((li) => (li.settings_changes ?? []).map((s) => ({ li, s })));
   const dims = proposal.dimension_actions ?? [];
-  const moved = moves.reduce((s, m) => s + m.amount, 0);
+  const shifted = increases.length + decreases.length > 0;
   return (
     <section className="plan-section proposed-changes" aria-labelledby="changes-title">
       <div className="changes-head">
         <h3 id="changes-title">
           Proposed changes <LayerBadge layer="proposed" />
         </h3>
-        {moves.length > 0 && (
+        {shifted && (
           <span className="changes-total">
-            {formatMoney(moved, currency)} moved of {formatMoney(proposal.remaining_budget, currency)} remaining ·{' '}
-            {proposal.days_remaining} days left
+            {formatMoney(proposal.remaining_budget, currency)} remaining · {proposal.days_remaining} days left
           </span>
         )}
       </div>
-      {moves.length === 0 && settings.length === 0 && dims.length === 0 ? (
+      {!shifted && settings.length === 0 && dims.length === 0 && (
         <p className="muted">No change proposed: every line keeps its remaining budget.</p>
-      ) : (
+      )}
+      {shifted && (
+        <div className="shift-groups">
+          <ShiftList kind="up" title="Needs increase" hint="needs attention" rows={increases}
+            total={increaseCount} currency={currency} />
+          <ShiftList kind="down" title="Can decrease" hint="budget released" rows={decreases}
+            total={decreaseCount} currency={currency} />
+        </div>
+      )}
+      {(settings.length > 0 || dims.length > 0) && (
         <ol className="change-list">
-          {moves.map((m, i) => (
-            <li key={`m${i}`} className="change">
-              <div className="change-what">
-                <span className="change-n">{i + 1}</span>
-                <span className="change-amount">{formatMoney(m.amount, currency)}</span>
-                <ChangeEnds from={m.from} to={m.to} currency={currency} />
-              </div>
-              <div className="change-why">
-                <span className="change-why-label">Why</span>
-                <p>{m.to.reason || '—'}</p>
-                {m.from.reason && m.from.reason !== m.to.reason && <p className="muted small">Source: {m.from.reason}</p>}
-              </div>
-            </li>
-          ))}
           {settings.map(({ li, s }, i) => (
             <li key={`s${i}`} className="change">
               <div className="change-what">
-                <span className="change-n">{moves.length + i + 1}</span>
+                <span className="change-n">{i + 1}</span>
                 <span className="change-amount change-amount-setting">Setting</span>
                 <span className="move-ends">
                   <span className="move-node">
@@ -257,7 +262,7 @@ function ProposedChanges({ plan }) {
           {dims.map((d, i) => (
             <li key={`d${i}`} className="change">
               <div className="change-what">
-                <span className="change-n">{moves.length + settings.length + i + 1}</span>
+                <span className="change-n">{settings.length + i + 1}</span>
                 <span className="change-amount change-amount-setting">{formatCell(d.dimension)}</span>
                 <span className="move-ends">
                   <span className="move-node">

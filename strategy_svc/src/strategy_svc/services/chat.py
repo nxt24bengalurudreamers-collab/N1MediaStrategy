@@ -79,6 +79,9 @@ def run_chat(ctx, case: dict, message: str, history: list[dict], current: dict) 
         return {**base, "reply": answer["reply"] + " (The new plan was incomplete, so the current version stays.)",
                 "layers": layers, "warnings": errors[:3]}
     totals_note = apply_requested_totals(body, cfg)
+    earlier = (current.get("timing") or {}).get("recommendation") or {}
+    if not isinstance(body.get("timing_recommendation"), dict) and earlier.get("source") == "strategy_model_using_ml":
+        body["timing_recommendation"] = {k: v for k, v in earlier.items() if k != "source"}   # keep the timing
     try:
         previous = current_plan_for_prompt(current)
         client = {k: v for k, v in current["split_journey"]["client"].items() if k != "basis"}

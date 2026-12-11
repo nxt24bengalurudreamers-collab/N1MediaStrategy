@@ -54,7 +54,7 @@ This is the proposed entry for the enterprise AI inventory. Nothing here is appr
 | Demo route | OpenRouter, model `openai/gpt-4o-mini` (from `.env.example`) | `strategy_svc/.env.example`, `optimization_svc/.env.example`; decision D-058 |
 | Fallback in demo | `LLM_FALLBACK_PROVIDER=none` in the examples; `mock` is for tests | same files |
 | Settings | Temperature 0 (hard-coded in each adapter); max output tokens `LLM_MAX_OUTPUT_TOKENS` | `platform_svc/src/platform_svc/llm/openrouter.py:58`, `dentsu.py:37`, `bedrock.py:36`, `gcp.py:60` |
-| Prompts | 6 prompt files, versions `strategy.v2` and `optimization.v3` | `doc/compliance/ai_prompt_inventory.md` |
+| Prompts | 6 prompt files, versions `strategy.v2` and `optimization.v4` | `doc/compliance/ai_prompt_inventory.md` |
 | Domain SLM | Designed, built, not run; not in the serving path | `doc/architecture/18_domain_slm_finetuning_v1.md` |
 
 ## 6. Data used

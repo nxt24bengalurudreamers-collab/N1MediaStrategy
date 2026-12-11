@@ -1,7 +1,9 @@
 """Strategy pipeline: uploaded media brief to plan version 1 (doc/flowDetails/strategy_run_flow.md).
 
 Stages after 'uploading' (which the route marks done): extracting_text, loading_context, calling_llm,
-parsing_llm_output, validating, saved. Three model calls (decision D-066): the plan (evidence, matrix, justifications,
+parsing_llm_output, validating, saved. The ML timing forecast (decision D-097) starts right after
+extraction and runs in parallel with the playbook and memory load; its result joins the model payload. Three model
+calls (decision D-066): the plan (evidence, matrix, justifications,
 client split, layers); then, in parallel, the line items (one slot per line item) and the refined brief cells for the
 decided matrix. Each call has one repair retry.
 A plan that fails the code checks is saved as an invalid version and the run ends in needs_review.
@@ -16,6 +18,7 @@ from platform_svc.llm import LLMFailed, call_llm
 from platform_svc.services.plan_runs import NeedsReview, RunContext
 
 from ..ingest.brief_reader import ingest_brief
+from ..ml import tool as ml_tool
 from ..models.constants import PROMPT_VERSION
 from . import mock_responder
 from .config import StrategyConfig, strategy_config
@@ -134,16 +137,21 @@ def run_pipeline(ctx: RunContext, case: dict) -> None:
                    if profile["total_budget"] else "total budget not found by label")
     ctx.done("extracting_text", f"{len(brief.sheets)} worksheets, {cells} cells; {budget_note}")
 
-    ctx.start("loading_context", "playbook and historical memory")
+    ctx.start("loading_context", "playbook, historical memory and ML timing forecast (in parallel)")
+    ml_args = ml_tool.args_from_brief(profile, brief)
+    ml_future = ml_tool.submit(ml_args)
     playbook = load_playbook(cfg.playbook_file)
     brief_text = brief.text()
     memory = fetch(load_memory(cfg.memory_file), profile, brief_text, cfg.memory_max_rows)
+    ml_forecast = ml_tool.collect(ml_future, args=ml_args)
     ref = {"profile": profile, "sheets": [s.summary() for s in brief.sheets], "total_budget": profile["total_budget"],
            "source_upload": upload, "memory": memory,
-           "playbook": {"file": playbook["file"], "slides": playbook["slides"], "chars": playbook["chars"]}}
+           "playbook": {"file": playbook["file"], "slides": playbook["slides"], "chars": playbook["chars"]},
+           "ml_forecast": ml_forecast}
     ctx.update_params({"reference": ref})
     ctx.done("loading_context", f"playbook {playbook['slides']} slides; memory {len(memory['campaigns'])} campaigns "
-                                f"({', '.join(memory['domains']) or 'no domain match'})")
+                                f"({', '.join(memory['domains']) or 'no domain match'}); "
+                                f"{ml_tool.stage_note(ml_forecast)}")
 
     ctx.start("calling_llm", f"provider {ctx.settings.llm_provider}: plan, then line items and refined brief")
     user_text = json.dumps(plan_payload(ref, brief_text, playbook["text"], cfg), default=str, ensure_ascii=False)
@@ -188,4 +196,5 @@ def run_pipeline(ctx: RunContext, case: dict) -> None:
     ctx.set_status("succeeded", stage="saved", provider=result.provider, model=result.model, fallback=result.fallback)
     ctx.audit("plan_generated", "run", ctx.run_id, {"version": version, "provider": result.provider,
                                                      "fallback": result.fallback,
-                                                     "memory_campaigns": len(memory["campaigns"])})
+                                                     "memory_campaigns": len(memory["campaigns"]),
+                                                     "ml_timing": ml_forecast.get("status")})

@@ -9,7 +9,7 @@ request breaks a playbook rule, a guardrail or the budget, and explain trade-off
 
 - `user_message`: what the planner wrote now. `history`: the last messages.
 - `current_plan`: the latest version: `split_journey` (client, AI first proposal, current), `matrix_pct`, `matrix_budget`, `matrix_justification`, `line_items`, `cell_changes`, `projections`, and the proposed and justified layers.
-- `media_brief_text`, `brief_profile_read_by_code`, `total_budget`, `matrix_definition`, `playbook`, `historical_memory`: the same sources used for the plan.
+- `media_brief_text`, `brief_profile_read_by_code`, `total_budget`, `matrix_definition`, `playbook`, `historical_memory`, `ml_timing_forecast`: the same sources used for the plan. `current_plan.timing` is the timing the plan adopted.
 
 ## Planner first
 
@@ -43,7 +43,7 @@ Return one JSON object, no prose outside JSON:
 }
 ```
 
-When `regenerate_plan` is true, `plan` has exactly the keys of the plan prompt: `brief_profile`, `client_split`, `matrix_pct` (9 percentages adding to 100), `requested_channel_totals` (or null), `matrix_justification` (9 cells with the slots `role`, `audience_and_format`, `evidence`, `measurement`, `trade_off`; 6 totals with the slots `rationale`, `evidence`, `balance`, `change_vs_client`; one full sentence per slot), `evidence_summary`, `projections`, and `layers` with `proposed` (`summary`, `highlights`) and `justified` (`reasoning`, `assumptions`, `confidence`, `risks`, `what_would_change`, `memory_campaigns_cited`, `playbook_slides_cited`). Do not write line items or brief cell changes: further steps split each insertion order of your new matrix into line items and refine the brief's cells, keeping earlier ones where they still apply.
+When `regenerate_plan` is true, `plan` has exactly the keys of the plan prompt: `brief_profile`, `client_split`, `matrix_pct` (9 percentages adding to 100), `requested_channel_totals` (or null), `matrix_justification` (9 cells with the slots `role`, `audience_and_format`, `evidence`, `measurement`, `trade_off`; 6 totals with the slots `rationale`, `evidence`, `balance`, `change_vs_client`; one full sentence per slot), `evidence_summary`, `projections`, `timing_recommendation` (as in the plan prompt; keep the current one unless the planner asks to change the timing), and `layers` with `proposed` (`summary`, `highlights`) and `justified` (`reasoning`, `assumptions`, `confidence`, `risks`, `what_would_change`, `memory_campaigns_cited`, `playbook_slides_cited`). Do not write line items or brief cell changes: further steps split each insertion order of your new matrix into line items and refine the brief's cells, keeping earlier ones where they still apply.
 
 ## Rules
 

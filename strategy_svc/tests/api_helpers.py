@@ -8,7 +8,10 @@ from platform_svc.common.settings import PROJECT_ROOT
 from platform_svc.testing import TEST_ENV
 
 PACK = PROJECT_ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/CH031_DV360_Synthetic_Datasets"
-SIMPLIFIED = PROJECT_ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets/DS01_NorthwindSnacks_US_Awareness_simplified"
+_PACK = "DS01_NorthwindSnacks_US_Awareness_simplified"
+SIMPLIFIED = next((p for p in (PROJECT_ROOT / "localOnly/general/inputs/CH031_DV360_Synthetic_Datasets" / _PACK,
+                               PROJECT_ROOT / "localOnly/general/inputs" / _PACK) if p.exists()),
+                  PROJECT_ROOT / "localOnly/general/inputs" / _PACK)
 DS01_BRIEF = SIMPLIFIED / "00_Media_Brief_IO.xlsx"
 DS02_BRIEF = PACK / "DS02_LumoraSkincare_UK_Conversion/00_Media_Brief_IO.xlsx"
 DS01_CASE = "strategy_ds01_northwind_us_awareness"

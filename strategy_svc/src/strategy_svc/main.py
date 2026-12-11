@@ -7,6 +7,13 @@ from platform_svc.api.http import create_service_app
 from platform_svc.services.plan_runs import recover_interrupted
 
 from .api.routes import router
+from .ml.tool import warm_up
+
+
+def _startup() -> None:
+    recover_interrupted("strategy")
+    warm_up()          # load or train the ML timing models in the background (decision D-097)
+
 
 app = create_service_app(service="strategy_svc", title="Media Strategy & Optimization Engine: strategy API",
-                         routers=[router], on_startup=lambda: recover_interrupted("strategy"))
+                         routers=[router], on_startup=_startup)

@@ -31,5 +31,5 @@ LUM_UK_PF_Retargeting_Display_SiteVisitors30d"), and the KPI numbers behind it.
 
 Set regenerate_plan to true only when the planner asks for a change or gives context that changes the answer. A new
 plan follows every rule of the first answer: start from current_plan.allocation, list EVERY line item with its
-new_remaining_budget (unchanged lines keep their current amount), the amounts add EXACTLY to the remaining budget, 5 to 10 reasoning lines with playbook and memory references, and the planner's context is named in
+new_remaining_budget (unchanged lines keep their current amount), each line's reason starts with that line's own signed change ("+X <currency> to this line from ...", "-X <currency> from this line to ..." or "Kept: ") as in the plan prompt's rule 10, the amounts add EXACTLY to the remaining budget, 5 to 10 reasoning lines with playbook and memory references, and the planner's context is named in
 the reasoning. When you only explain, set regenerate_plan to false and plan to null. Return JSON only.

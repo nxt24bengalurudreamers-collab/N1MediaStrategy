@@ -161,3 +161,41 @@ def test_memory_fetch_never_reads_another_environment(ds01_inputs, ref, engine):
     assert memory_id in ids("target")
     assert memory_id not in ids("nike")
     assert any(i.startswith("OM-SEED") for i in ids("nike"))
+
+
+def test_align_reason_keeps_a_matching_reason_and_fixes_amount_or_direction():
+    from optimization_svc.services.proposal import align_reason
+    ok = "+1,000 JPY to this line from A: CPA 98 (index 1.18)."
+    assert align_reason(ok, 1000.2, "JPY") == (ok, False)
+    assert align_reason("No change proposed; baseline kept.", -500, "JPY") == ("No change proposed; baseline kept.", False)
+    # code reconciled the amount: the opening number follows the final change, the rest stays
+    assert align_reason(ok, 1070.7, "JPY") == ("+1,071 JPY to this line from A: CPA 98 (index 1.18).", False)
+    # wrong sign: the "to / from" clause no longer holds and is replaced by the final change
+    text, flipped = align_reason("+1,000,000 JPY to KTM_OpenWeb: CPCV 2.28 vs target 2.41.", -306569.4, "JPY")
+    assert flipped and text == "-306,569 JPY: CPCV 2.28 vs target 2.41."
+    text, flipped = align_reason("+1 JPY from X: strong CPC 272.", 0.1, "JPY")
+    assert flipped and text == "Kept: strong CPC 272."
+
+
+def test_reason_direction_is_checked_in_strict_mode_and_fixed_on_assembly(ds01_inputs, ref):
+    from optimization_svc.services.proposal import strict_context
+    cfg = ds01_inputs["cfg"]
+    body = mock_body(ref, cfg)
+    baseline, failing = strict_context(ref["analysis"])
+    known = set(baseline)
+    assert not [e for e in body_errors(body, known, cfg, sum(baseline.values()), baseline, failing) if "reason" in e]
+    cut = next(li for li in body["proposal"]["line_items"]
+               if li["new_remaining_budget"] < baseline[li["line_item_id"]] - 1)
+    cut["reason"] = "+5,000 USD to OtherLine: CPM 4.1 against a 5.0 target."
+    errors = body_errors(body, known, cfg, sum(baseline.values()), baseline, failing)
+    assert any(cut["line_item_id"] in e and "opens with +5,000" in e for e in errors)
+    plan, warnings = assemble(body, ref, {"name": "mock", "model": "m", "fallback": False}, "r", cfg, Settings())
+    li = next(x for io in plan["proposal"]["insertion_orders"] for x in io["line_items"]
+              if x["line_item_id"] == cut["line_item_id"])
+    assert li["reason"].startswith("-") and "OtherLine" not in li["reason"] and li["reason"].endswith("5.0 target.")
+    assert any("wrong direction" in w for w in warnings)
+    for io in plan["proposal"]["insertion_orders"]:
+        for x in io["line_items"]:
+            d = x["new_remaining"] - x["baseline_remaining"]
+            if abs(d) >= 0.5 and x["reason"][:1] in "+-":
+                assert (x["reason"][0] == "+") == (d > 0)

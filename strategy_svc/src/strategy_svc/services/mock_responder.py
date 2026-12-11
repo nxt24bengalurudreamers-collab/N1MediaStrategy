@@ -85,6 +85,20 @@ def _text(n: int, subject: str) -> str:
     return " ".join(base[:n])
 
 
+def _timing(payload: dict) -> dict | None:
+    ml = payload.get("ml_timing_forecast") or {}
+    if ml.get("status") != "ok":
+        return None
+    p = ml["proposed"]
+    return {"decision": "shift" if p["shift_days"] else "keep", "start_date": p["recommended_start"],
+            "end_date": p["recommended_end"], "shift_days": p["shift_days"], "days_of_week": p["best_days_of_week"],
+            "dayparts": p["best_dayparts"], "devices": p["best_devices"], "geo_regions": p["best_geo_regions"],
+            "justification": {"ml_evidence": f"The ML ensemble projects {p['projected_uplift_pct']:+.1f}% at "
+                                             f"{p['recommended_start']}.",
+                              "strategy_fit": "The timing follows the objective and the playbook's flighting rules.",
+                              "risk": "This is a projection from synthetic history, not observed delivery."}}
+
+
 def _body(payload: dict, matrix: dict) -> dict:
     channels = payload["matrix_definition"]["channels"]
     stages = payload["matrix_definition"]["funnel_stages"]
@@ -100,6 +114,7 @@ def _body(payload: dict, matrix: dict) -> dict:
                           "total_budget_cell": payload["brief_profile_cells"].get("total_budget")},
         "client_split": _client_split(payload["media_brief_text"]),
         "matrix_pct": matrix,
+        **({"timing_recommendation": _timing(payload)} if _timing(payload) else {}),
         "matrix_justification": just,
         "projections": [{"metric": "Blended CPM", "value": "about 8 in the brief currency",
                          "basis": "assumption: memory campaigns in the same domain"}],
